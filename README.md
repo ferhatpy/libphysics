@@ -1,4 +1,4 @@
-# libphysics
+# libphysics 000
 
 A physics formulary library written in Python for solving problems in symbolic and numerical ways.
 
