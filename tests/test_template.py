@@ -61,6 +61,18 @@ from template import *
 # print(sys.version)
 # print(sys.path)
 
+#### USAGE
+"""
+# oqmec
+oqmec1 = quantum_mechanics()
+oqmec2 = quantum_mechanics()
+myh1 = oqmec1.hydrogen
+myh2 = oqmec2.hydrogen
+myh1.name = "H"
+myh2.name -> 'Hydrogen-like atom' # Returns default value.
+"""
+
+
 # ### Settings
 
 ### Settings

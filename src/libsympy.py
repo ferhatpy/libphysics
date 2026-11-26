@@ -355,6 +355,15 @@ def eq_solve(eqs, x, ptype="LUsolve"):
         # todo not working
         nonlinsolve(eqs, x)
     return(x)
+
+def simplify_kronecker_delta(expr, n, m):
+    """
+    expr = libsympy.simplify_kronecker_delta(expr, n, m)
+    """
+    total = 0
+    for term in expr.args:
+        total = total + term.subs(m, next((d.args[1] if d.args[0] == m else d.args[0] for d in term.args if isinstance(d, KroneckerDelta) and m in d.args), m))
+    return total
     
 def solve_2x2_matrix(lhsM, coeffsM, rhsM):
     """
@@ -673,6 +682,13 @@ def meanT(pfunc, pvar=t, pint=[t,t+T]):
     res = 1/T*integrate(pfunc, (pvar, pint[0], pint[1]))
     return res            
 
+
+
+
+#### SNIPPETS todo
+"""
+psi_p = Psi_p.replace(lambda x: isinstance(x, TensorProduct), lambda x: Mul(*x.args)) # Replace tensor product with multiplication.
+"""
 
 print("libsympy is loaded.")
 
