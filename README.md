@@ -45,8 +45,8 @@ sudo apt install pandoc # Converts a *.ipynb file to a *.pdf file via latex.
 ```
 
 ## Used Tools
-- 
 - FreeFileSync
+- Gittyup
 - Kompare
 - Spyder
 - ?
