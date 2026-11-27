@@ -75,12 +75,12 @@ class electromagnetics(branch):
             self.vA = Ax*C.i + Ay*C.j + Az*C.k
             self.vS = Sx*C.i + Sy*C.j + Sz*C.k
 
-            self.Maxwell_rotE = Eq(UnevaluatedExpr(Del().cross(self.vE)), Derivative(self.vB, t))
+            self.Maxwell_rotE = Eq(UnevaluatedExpr(Del().cross(self.vE)), -Derivative(self.vB, t))
             self.Maxwell_rotB = Eq(UnevaluatedExpr(Del().cross(self.vB)), mu0*eps0*Derivative(self.vE, t))
             self.Maxwell_divE = Eq(UnevaluatedExpr(Del().dot(self.vE)), 0)
             self.Maxwell_divB = Eq(UnevaluatedExpr(Del().dot(self.vB)), 0)
 
-            self.Maxwell_rotE2 = Eq(UnevaluatedExpr(curl(self.vE, doit=False)), Derivative(self.vB, t))
+            self.Maxwell_rotE2 = Eq(UnevaluatedExpr(curl(self.vE, doit=False)), -Derivative(self.vB, t))
             self.Maxwell_rotB2 = Eq(UnevaluatedExpr(curl(self.vB, doit=False)), mu0*eps0*Derivative(self.vE, t))
             self.Maxwell_divE2 = Eq(UnevaluatedExpr(gradient(self.vE, doit=False)), 0)
             self.Maxwell_divB2 = Eq(UnevaluatedExpr(gradient(self.vB, doit=False)), 0)

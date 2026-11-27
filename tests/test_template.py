@@ -43,10 +43,8 @@ otemp2 = copy.deepcopy(otemp)
 
 assert euler_equations(D(x, t)**2/2, {x}) == [Eq(-D(x, t, t), 0)]
 """
-import copy
-import sys
-import os
-lstPaths = ["../src"]
+import copy, sys, os
+lstPaths = ["../../src"]
 for ipath in lstPaths:
     if ipath not in sys.path:
         sys.path.append(ipath)
