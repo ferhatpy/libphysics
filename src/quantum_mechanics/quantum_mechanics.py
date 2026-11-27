@@ -486,16 +486,16 @@ class quantum_mechanics(branch):
             self.qdefho = self.qdeformed_oscillator = qdeformed_oscillator(self)
 #### Delta Function Quantum Well
             delta_quantum_well = include_class("delta_quantum_well.py", globals()) # Class definition: quantum_mechanics/dqw.py
-            self.dqw = self.delta_quantum_well = delta_quantum_well()
+            self.dqw = self.delta_quantum_well = delta_quantum_well(self)
 #### Infinite Square Quantum Well
             infinite_quantum_well = include_class("infinite_quantum_well.py", globals()) # Class definition: quantum_mechanics/iqw.py
-            self.iqw = self.infinite_quantum_well = infinite_quantum_well()
+            self.iqw = self.infinite_quantum_well = infinite_quantum_well(self)
 #### Finite Square Quantum Well            
             finite_quantum_well = include_class("finite_quantum_well.py", globals()) # Class definition: quantum_mechanics/fqw.py
-            self.fqw = self.finite_quantum_well = finite_quantum_well()
+            self.fqw = self.finite_quantum_well = finite_quantum_well(self)
 #### Hydrogen Atom
             hydrogen = include_class("hydrogen.py", globals()) # Class definition: quantum_mechanics/hydrogen.py
-            self.hydrogen = hydrogen()
+            self.hydrogen = hydrogen(self)
 #### Perturbation Theory
             perturbation = include_class("perturbation.py", globals()) # Class definition: quantum_mechanics/perturbation.py
             self.perturbation = perturbation(self)

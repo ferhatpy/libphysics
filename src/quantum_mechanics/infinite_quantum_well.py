@@ -13,7 +13,7 @@ class infinite_quantum_well(branch):
     """
     Sub class for Infinite Square Quantum Well
     """
-    def __init__(self):
+    def __init__(self, parent):
         super().__init__()
         self.name = "Infinite Square Quantum Well"
         self.psix =lambda n=n: Eq(var(rf'psi_{n}(x)'), sqrt(2/a)*sin(n*pi*x/a))

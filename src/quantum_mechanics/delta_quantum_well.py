@@ -17,7 +17,7 @@ class delta_quantum_well(branch):
     2.129
     2.141
     """
-    def __init__(self):
+    def __init__(self, parent):
         super().__init__()
         self.name = "Delta Function Quantum Well"
 #                    2.114 use sympy delta function

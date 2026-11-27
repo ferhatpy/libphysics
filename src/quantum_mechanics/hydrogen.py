@@ -18,7 +18,7 @@ class hydrogen(branch):
     global e
     e = symbols('e', positive=True, real=True)
     
-    def __init__(self):
+    def __init__(self, parent):
         super().__init__()
         self.name = "Hydrogen-like atom"
         self.a0 = self.bohr_radius = S('a_0')

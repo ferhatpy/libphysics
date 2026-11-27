@@ -16,9 +16,15 @@ try:
 except NameError:
     pass
 
-from libreflection import *
+
 import libphyscon as pc
+from sympy.abc import *
+from sympy import*
+
+from libsympy import *
+from libreflection import *
 from libinclude import include_class
+from electromagnetic import *
 from quantum_mechanics import *
 
 class quantum_optics(branch):
@@ -28,30 +34,31 @@ class quantum_optics(branch):
     _name = "quantum_optics"
     
     def define_symbols(self):
-                
         """
         Common global symbols, functions.
-        a: 
-        F: 
         """
-        global alpha,beta,gamma,phi,theta
-        global a,b,c,d,r
-        global k,m,t,w
-        global F,M,T
-        global vA,vB,vC,vD
-        global Ax,Ay,Az,Bx,By,Bz,Cx,Cy,Cz,Dx,Dy,Dz
-        global x
-        global U
-        global _U
         
-        alpha,beta,gamma,phi,theta = symbols('alpha beta gamma phi theta', real=True)
-        a,b,c,d,r   = symbols('a b c d r', real=True)
-        k,m,t,w = symbols('k m t w', real=True, positive=True)
-        F,M,T = symbols('F M T', real=True)
-        vA,vB,vC,vD = symbols('A B C D', vector=True)
-        Ax,Bx,Cx,Dx = symbols('A_x B_x C_x D_x', real=True)
-        Ay,By,Cy,Dy = symbols('A_y B_y C_y D_y', real=True)
-        Az,Bz,Cz,Dz = symbols('A_z B_z C_z D_z', real=True)
+        global eps0,mu0,w,theta
+        global vE,vB,vA,vS
+        vE,vB,vA,vS = symbols('Ebold Bbold Abold Sbold', vector=True)
+        [eps0,mu0,w,theta]   = symbols('epsilon_0 mu_0 w theta', positive=True, real=True)
+        
+        # Function symbols
+        global q,p
+        q,p       = [Function('q')(t), Function('p')(t)]  # Generalized coordinates
+        
+        
+        """
+        class_type specific global symbols, functions, objects.
+        """ 
+        if self.class_type in ["cartesian"]:
+            global C
+            global Ex,Bx,Ax,Sx, Ey,By,Ay,Sy, Ez,Bz,Az,Sz
+            
+            C           = CoordSys3D('C')
+            Ex,Bx,Ax,Sx = symbols('E_x B_x A_x S_x', real=True)
+            Ey,By,Ay,Sy = symbols('E_y B_y A_y S_y', real=True)
+            Ez,Bz,Az,Sz = symbols('E_z B_z A_z S_z', real=True)
         
         x = Function('x')(t)
         U  = Function('U')(T)  # Function is accesible out of the module.
@@ -62,17 +69,12 @@ class quantum_optics(branch):
         self.class_type = class_type
         self.define_symbols()
         
-        # File settings
-        self.input_dir  = "input/quantum_optics"
-        self.output_dir = "output/quantum_optics"
-        
         subformulary = include_class("subformulary.py", globals()) # Class definition: quantum_optics/subformulary.py
         self.subformulary = subformulary()
         
         if self.class_type == "default":
-            self.NewtonsLaw2 = Eq(F, m*a)
-            self.HookesLaw   = Eq(F, -k*x)
-
+            self.Esingle_mode = Eq(Symbol(r'E_{x}(z,t)'), sqrt(2*w**2/(V*eps0))*q*sin(k*z))
+            self.Bsingle_mode = Eq(Symbol(r'B_{y}(z,t)'), mu0*eps0/k*sqrt(2*w**2/(V*eps0))*Derivative(q,t)*cos(k*z))
         
     @staticmethod
     def __doc__():

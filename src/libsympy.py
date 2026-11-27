@@ -24,7 +24,13 @@ for ipath in lstPaths:
     if ipath not in sys.path:
         sys.path.append(ipath)
 from libsympy import *
+
+
+todo
+====
+Eq_un = lambda lhs, rhs: Eq(UnevaluatedExpr((lhs.doit(False))), rhs)
 """
+
 import matplotlib.pyplot as plt
 import matplotlib.pyplot as plt
 import mpmath as mp

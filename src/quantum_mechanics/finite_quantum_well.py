@@ -19,7 +19,7 @@ class finite_quantum_well(branch):
             2.171
             2.169
     """
-    def __init__(self):
+    def __init__(self, parent):
         super().__init__()
         self.name = "Finite Square Quantum Well"
         self.psix =lambda n=n: Eq(S(f'psi_{n}'), sqrt(2/a)*sin(n*pi*x/a))
