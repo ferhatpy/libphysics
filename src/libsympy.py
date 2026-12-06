@@ -69,7 +69,7 @@ plt.rcParams.update({
 # Import External Libraries
 # from latex2sympy2 import latex2sympy
 
-#----Global definitions
+#----GLOBAL DEFINITIONS
 # Integer symbols
 [i,j,k,n,s] = symbols('i j k n s', integer=True, real=True)
 
@@ -88,6 +88,14 @@ lst_symbols_reals = ['x','y','z','r','t','T','q',
 lst_functions = ['f','g','h']
 [f,g,h] = [Function(ifun) for ifun in lst_functions] # SymPy function definitions.
 # V=symbols('V', cls=Function)
+
+
+#----GLOBAL FUNCTIONS
+# ---------------------------------------------------------------------------
+# Helpers for one-line symbolic equations
+# ---------------------------------------------------------------------------
+eq = lambda lhs, rhs: Eq(lhs, rhs, evaluate=False)
+chain_eq = lambda *exprs: tuple(Eq(exprs[i], exprs[i + 1], evaluate=False) for i in range(len(exprs) - 1))
 
 
 #### ALGEBRA

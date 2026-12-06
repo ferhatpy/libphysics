@@ -342,7 +342,22 @@ class quantum_mechanics(branch):
             self.prSph    = Eq(Operator(r'\hat{p}_r'), hbar/I*(1/r)*D(r*psiSph,r)) # Schwabl2007 (6.6)
             self.pr2Sph   = Eq(Operator(r'\hat{p}_r^2'), qapply(self.prSph.rhs * qapply(self.prSph.rhs*psiSph)) )
             self.p2Sph    = Eq(Operator(r'\hat{p^2}'), self.pr2Sph.rhs + (1/r**2)*self.L2Sph.rhs ) # Schwabl2007 (6.4')
-            self.p2Sph2   = Eq(Operator(r'\hat{p^2}'), -hbar**2*self.nabla2Sph.rhs)       
+            self.p2Sph2   = Eq(Operator(r'\hat{p^2}'), -hbar**2*self.nabla2Sph.rhs)
+            
+            '''
+            def expFspherical(psi, op): todo
+                    """
+                    <psi|r|psi>, <psi|r^n|psi>, etc.
+                    Returns expectation value of the operator, op(r,theta,phi) for given wavefunction 
+                    expressed in spherical coordinates.
+                    """
+                    jacobi = r**2*sin(theta)
+                    res = integrate(conjugate(psi)*op*psi*jacobi, (r,0,oo), (phi,0,2*pi), (theta,0,pi))
+                    return(res)
+            '''
+            
+            
+            
 #### ----> Spin Angular Momentum
             """
             oqmec.Sr.rhs.doit().eigenvals()
@@ -474,10 +489,10 @@ class quantum_mechanics(branch):
 
 #### Hamiltonians
             Hamiltonians = include_class("Hamiltonians.py", globals()) # Class definition: quantum_mechanics/Hamiltonians.py
-            self.Hamiltonians = Hamiltonians()
+            self.Hamiltonians = Hamiltonians(self)
 #### Bell States
             Bell = include_class("Bell.py", globals()) # Class definition: quantum_mechanics/Bell.py
-            self.Bell = Bell()
+            self.Bell = Bell(self)
 #### Quantum Harmonic Oscillator
             quantum_harmonic_oscillator = include_class("quantum_harmonic_oscillator.py", globals()) # Class definition: quantum_mechanics/qho.py
             self.qho = self.quantum_harmonic_oscillator = quantum_harmonic_oscillator(self)

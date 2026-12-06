@@ -22,6 +22,7 @@ Usage:
     oopti.diffraction.Kirchhoff.integral_point_source
     commands = ["xreplace", "oopti.diffraction.Fresnel.integral", xreplaces]
 """
+from libreflection import *
 
 class diffraction(branch):
     """

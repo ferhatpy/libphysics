@@ -37,8 +37,13 @@ class quantum_optics(branch):
         """
         Common global symbols, functions.
         """
+        global eps0,mu0,w,theta,V,k
+        V = symbols('V', real=True, positive=True)
+        k = symbols('k', real=True, nonzero=True)
+
+        global t
+        t = symbols('t', real=True, positive=True)
         
-        global eps0,mu0,w,theta
         global vE,vB,vA,vS
         vE,vB,vA,vS = symbols('Ebold Bbold Abold Sbold', vector=True)
         [eps0,mu0,w,theta]   = symbols('epsilon_0 mu_0 w theta', positive=True, real=True)
@@ -59,12 +64,16 @@ class quantum_optics(branch):
             Ex,Bx,Ax,Sx = symbols('E_x B_x A_x S_x', real=True)
             Ey,By,Ay,Sy = symbols('E_y B_y A_y S_y', real=True)
             Ez,Bz,Az,Sz = symbols('E_z B_z A_z S_z', real=True)
+            vE = Ex*C.i + Ey*C.j + Ez*C.k
+            vB = Bx*C.i + By*C.j + Bz*C.k
+            vA = Ax*C.i + Ay*C.j + Az*C.k
+            vS = Sx*C.i + Sy*C.j + Sz*C.k
         
         x = Function('x')(t)
         U  = Function('U')(T)  # Function is accesible out of the module.
         _U = Function('U')(T)  # Function is not accesible out of the module.
     
-    def __init__(self, class_type='default'):
+    def __init__(self, class_type='cartesian'):
         super().__init__()
         self.class_type = class_type
         self.define_symbols()
@@ -72,7 +81,10 @@ class quantum_optics(branch):
         subformulary = include_class("subformulary.py", globals()) # Class definition: quantum_optics/subformulary.py
         self.subformulary = subformulary()
         
-        if self.class_type == "default":
+        self.q = q
+        self.p = p
+        
+        if self.class_type == "cartesian":
             self.Esingle_mode = Eq(Symbol(r'E_{x}(z,t)'), sqrt(2*w**2/(V*eps0))*q*sin(k*z))
             self.Bsingle_mode = Eq(Symbol(r'B_{y}(z,t)'), mu0*eps0/k*sqrt(2*w**2/(V*eps0))*Derivative(q,t)*cos(k*z))
         

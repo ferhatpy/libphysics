@@ -58,6 +58,10 @@ class electromagnetics(branch):
             Ex,Bx,Ax,Sx = symbols('E_x B_x A_x S_x', real=True)
             Ey,By,Ay,Sy = symbols('E_y B_y A_y S_y', real=True)
             Ez,Bz,Az,Sz = symbols('E_z B_z A_z S_z', real=True)
+            vE = Ex*C.i + Ey*C.j + Ez*C.k
+            vB = Bx*C.i + By*C.j + Bz*C.k
+            vA = Ax*C.i + Ay*C.j + Az*C.k
+            vS = Sx*C.i + Sy*C.j + Sz*C.k
         
         
     def __init__(self, class_type='cartesian', medium={1:"vacuum", 2:"material"}[1]):
@@ -70,20 +74,15 @@ class electromagnetics(branch):
         self.subformulary = subformulary()
         
         if self.medium == "vacuum":
-            self.vE = Ex*C.i + Ey*C.j + Ez*C.k
-            self.vB = Bx*C.i + By*C.j + Bz*C.k
-            self.vA = Ax*C.i + Ay*C.j + Az*C.k
-            self.vS = Sx*C.i + Sy*C.j + Sz*C.k
+            self.Maxwell_rotE = eq(Del().cross(vE), -diff(vB, t, evaluate=False))
+            self.Maxwell_rotB = eq(Del().cross(vB), mu0*eps0*diff(vE, t, evaluate=False))
+            self.Maxwell_divE = eq(Del().dot(vE), 0)
+            self.Maxwell_divB = eq(Del().dot(vB), 0)
 
-            self.Maxwell_rotE = Eq(UnevaluatedExpr(Del().cross(self.vE)), -Derivative(self.vB, t))
-            self.Maxwell_rotB = Eq(UnevaluatedExpr(Del().cross(self.vB)), mu0*eps0*Derivative(self.vE, t))
-            self.Maxwell_divE = Eq(UnevaluatedExpr(Del().dot(self.vE)), 0)
-            self.Maxwell_divB = Eq(UnevaluatedExpr(Del().dot(self.vB)), 0)
-
-            self.Maxwell_rotE2 = Eq(UnevaluatedExpr(curl(self.vE, doit=False)), -Derivative(self.vB, t))
-            self.Maxwell_rotB2 = Eq(UnevaluatedExpr(curl(self.vB, doit=False)), mu0*eps0*Derivative(self.vE, t))
-            self.Maxwell_divE2 = Eq(UnevaluatedExpr(gradient(self.vE, doit=False)), 0)
-            self.Maxwell_divB2 = Eq(UnevaluatedExpr(gradient(self.vB, doit=False)), 0)
+            self.Maxwell_rotE2 = eq(curl(vE, doit=False), -diff(vB, t, evaluate=False))
+            self.Maxwell_rotB2 = eq(curl(vB, doit=False), mu0*eps0*diff(vE, t, evaluate=False))
+            self.Maxwell_divE2 = eq(gradient(vE, doit=False), 0)
+            self.Maxwell_divB2 = eq(gradient(vB, doit=False), 0)
 
             self.Maxwell_Faraday_Law = self.Maxwell_rotE
             self.Ampere_Law          = self.Maxwell_rotB

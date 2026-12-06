@@ -14,8 +14,13 @@ import copy
 import os
 import sys
 # Import path for library functions.
-# lstPaths = ["../../../libphysics/src", "../../../libpython/src"]
-lstPaths = ["../../src", "../../../libpython/src"]
+lstPaths = ["../../src"]
+if "__file__" in globals():
+    _base_dir = os.path.dirname(os.path.abspath(__file__))
+    for ipath in lstPaths:
+        _abs_path = os.path.abspath(os.path.join(_base_dir, ipath))
+        if _abs_path not in sys.path:
+            sys.path.append(_abs_path)
 for ipath in lstPaths:
     if ipath not in sys.path:
         sys.path.append(ipath)
@@ -26,12 +31,11 @@ for ipath in lstPaths:
 from libsympy import *
 from sympy.abc import*
 from quantum_mechanics import *
-import libquantum
+
 # import scienceplots
 # plt.style.use(['science', 'notebook'])
 
 ####--->  Settings
-
 class sets:
     """
     Setttings class.
@@ -54,7 +58,7 @@ class sets:
     
     # Execution settings.
     use_libphysics = {0:False, 1:True}[1]
-    test_all = {0:False, 1:True}[0]
+    test_all = {0:False, 1:True}[1]
     dictflow = dict(
         ch1 = {13:"p1.3",15:"p1.5",19:"p1.9",17:"p1.17"},
         ch2 = {24:"p2.4",27:"p2.7",29:"p2.9",25:"e2.5",211:"p2.11",212:"p2.12",
@@ -77,15 +81,15 @@ print("Test of the {0}.".format(sets.flow))
 ####--->  get_formulary
 
 if "get_formulary" in sets.flow:
-    omec.__init__()
-    omec.get_formulary()
-    omec.get_formulary(style="eq")
+    oqmec.__init__()
+    oqmec.get_formulary()
+    oqmec.get_formulary(style="eq")
 
 ####--->  get_subformulary
 
 if "get_subformulary" in sets.flow:
-    omech.__init__()
-    omech.get_subformulary()
+    oqmec.__init__()
+    oqmec.get_subformulary()
 
 #### Chapter 1 The Wave Function
 
@@ -98,12 +102,12 @@ if "p1.3" in sets.flow:
     oqmec.__init__("position_space")
     oqmec.verbose = True
     
-    [A,a,l] = symbols('A a lambda', real=True, positive=True)
-    psi = Wavefunction(sqrt(A*exp(-l*(x-a)**2)), x)
+    [A_s,a_s,l_s] = symbols('A a lambda', real=True, positive=True)
+    psi = Wavefunction(sqrt(A_s*exp(-l_s*(x-a_s)**2)), x)
     npsi = psi.normalize()
     normconst = psi.norm
     
-    substitutions = {oqmec.Psi:npsi.expr, xmin:-Inf, xmax:Inf}
+    substitutions = {oqmec.Psi:npsi.expr, xmin:-oo, xmax:oo}
     expX_1 = oqmec.exp_x.evalf(subs=substitutions)
     expX_2 = oqmec.exp_x.evalf(subs=substitutions).doit()
     expX2_1 = oqmec.exp_x2.evalf(subs=substitutions)
@@ -117,7 +121,7 @@ if "p1.3" in sets.flow:
             "normalised psi=", npsi.expr,
             "normalization constant=", simplify(normconst),
             "normconst**2=", normconst**2,
-            "|A|^2=", solve(normconst**2-1, A**2),
+            "|A|^2=", solve(normconst**2-1, A_s**2),
             
             "b)",
             "<x>",   oqmec.exp_x, expX_1,  expX_2,
@@ -195,11 +199,11 @@ if "p1.5" in sets.flow:
 if "p1.9" in sets.flow:
     if sets.use_libphysics:
         oqmec.__init__("position_space")
-        [A,a,m] = symbols('A a m', real=True, positive=True)
-        psi = Wavefunction(A*exp(-a*((m*x**2/hbar)+I*t)), x)
+        [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
+        psi = Wavefunction(A_s*exp(-a_s*((m_s*x**2/hbar)+I*t)), x)
         npsi = psi.normalize()
-        solA = solve(psi.norm-1, A)
-        substitutions = {oqmec.Psi:npsi.expr, xmin:-Inf, xmax:Inf}
+        solA = solve(psi.norm-1, A_s)
+        substitutions = {oqmec.Psi:npsi.expr, xmin:-oo, xmax:oo}
         
         schrodingerEq = oqmec.SchrodingerEq.subs(substitutions).doit()
         solV = solve(schrodingerEq, oqmec.V)
@@ -284,13 +288,13 @@ if "p1.17" in sets.flow:
         oqmec.__init__("position_space")
         oqmec.verbose = True
         
-        [A,a,m] = symbols('A a m', real=True, positive=True)
-        f = Piecewise((0, x < -a), (0, x > a), (A*(a**2-x**2), True))
-        psi = Wavefunction(f, x)
+        [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
+        f_pw = Piecewise((0, x < -a_s), (0, x > a_s), (A_s*(a_s**2-x**2), True))
+        psi = Wavefunction(f_pw, x)
         npsi = psi.normalize()
-        solA = solve(psi.norm-1, A)[0]
+        solA = solve(psi.norm-1, A_s)[0]
         
-        substitutions = {oqmec.Psi:npsi.expr, xmin:-a, xmax:a}
+        substitutions = {oqmec.Psi:npsi.expr, xmin:-a_s, xmax:a_s}
         expX_1 = oqmec.exp_x.evalf(subs=substitutions)
         expX_2 = oqmec.exp_x.evalf(subs=substitutions).doit()
         expX2_1 = oqmec.exp_x2.evalf(subs=substitutions)
@@ -330,15 +334,15 @@ if "p1.17" in sets.flow:
                 output_style="display")   
         
     else:
-        [A,a,m] = symbols('A a m', real=True, positive=True)
-        f = Piecewise((0, x < -a), (0, x > a), (A*(a**2-x**2), True))
-        psi = Wavefunction(f, x)
+        [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
+        f_pw = Piecewise((0, x < -a_s), (0, x > a_s), (A_s*(a_s**2-x**2), True))
+        psi = Wavefunction(f_pw, x)
         npsi = psi.normalize()
-        solA = solve(psi.norm-1, A)[0]
-        expX = integrate(conjugate(npsi.expr)*x*npsi.expr,(x,-a, a))
-        expX2 = integrate(conjugate(npsi.expr)*x**2*npsi.expr,(x,-a, a))
-        expP = integrate(conjugate(npsi.expr)*(hbar/I)*diff(npsi.expr, x, 1),(x,-a, a))
-        expP2 = integrate(conjugate(npsi.expr)*(hbar/I)*diff((hbar/I*diff(npsi.expr, x, 1)),x, 1),(x,-a, a))
+        solA = solve(psi.norm-1, A_s)[0]
+        expX = integrate(conjugate(npsi.expr)*x*npsi.expr,(x,-a_s, a_s))
+        expX2 = integrate(conjugate(npsi.expr)*x**2*npsi.expr,(x,-a_s, a_s))
+        expP = integrate(conjugate(npsi.expr)*(hbar/I)*diff(npsi.expr, x, 1),(x,-a_s, a_s))
+        expP2 = integrate(conjugate(npsi.expr)*(hbar/I)*diff((hbar/I*diff(npsi.expr, x, 1)),x, 1),(x,-a_s, a_s))
         sigmaX = sqrt(expX2-expX**2)
         sigmaP = sqrt(expP2-expP**2)
         
@@ -350,30 +354,24 @@ if "p1.17" in sets.flow:
     
                 "b)",
                 "<x>=", expX,
-                "<x>=libquantum.expX(npsi,(-a, a))=", libquantum.expX(npsi,(-a, a)),
                 
                 "c)",
                 "<p>=", expP,
                 
                 "d)",
                 "<x^2>=", expX2,
-                "<x^2>=libquantum.expX2(npsi,(-a, a))=", libquantum.expX2(npsi,(-a, a)),
                 
                 "e)",
                 "<p^2>=", expP2,
-                "<p^2>=libquantum.expP2(npsi,(-a, a))=",libquantum.expP2(npsi,(-a, a)),
                 
                 "f)",
                 r"\sigma_X=<x^2>-<x>^2=", sigmaX,
-                "\sigma_X=<x^2>-<x>^2=", libquantum.sigmaX(npsi,(-a, a)),
                 
                 "g)",
-                "\sigma_p=", sigmaP,
-                "\sigma_p=", libquantum.sigmaP(npsi,(-a, a)),
+                r"\sigma_p=", sigmaP,
                 
                 "h)",
-                "\sigma_X \sigma_P=", sigmaX*sigmaP,
-                "\sigmaX \sigma_P=", libquantum.sigmaXsigmaP(npsi,(-a, a)),
+                r"\sigma_X \sigma_P=", sigmaX*sigmaP,
                 output_style="display")
 
 
@@ -399,7 +397,7 @@ if "p2.4" in sets.flow:
         
         psi = {1:Wavefunction(oqmec.iqw.psix().rhs, x).expr,
                2:oqmec.iqw.psix().rhs}[2]
-        substitutions = {Psi:psi, xmin:0, xmax:a}
+        substitutions = {oqmec.Psi:psi, xmin:0, xmax:a}
         
         # 1. Way: SymPy derivative function used in operator definitions.
         exp_x  = oqmec.exp_x.xreplace(substitutions)
@@ -422,9 +420,9 @@ if "p2.4" in sets.flow:
             "<x^2>=",   exp_x2, exp_x2.doit(), simplify(exp_x2.doit()),
             "<p_x>=",   exp_px, exp_px.doit(), simplify(exp_px.doit()),
             "<p_x^2>=", exp_px2, exp_px2.doit(), simplify(exp_px2.doit()),
-            Math("\sigma_x="), delta_x, delta_x.doit(), simplify(delta_x.doit()), 
-            Math("\sigma_p="), delta_px, delta_px.doit(), simplify(delta_px.doit()), 
-            Math("\sigma_x \sigma_p="), delta_XP, delta_XP.doit(), simplify(delta_XP.doit()),
+            Math(r"\sigma_x="), delta_x, delta_x.doit(), simplify(delta_x.doit()), 
+            Math(r"\sigma_p="), delta_px, delta_px.doit(), simplify(delta_px.doit()), 
+            Math(r"\sigma_x \sigma_p="), delta_XP, delta_XP.doit(), simplify(delta_XP.doit()),
             "At n=1, uncertaninty becomes minimum=", min_deltaXP, simplify(min_deltaXP),
             output_style="display")
         
@@ -456,64 +454,73 @@ if "p2.4" in sets.flow:
                 "At n=1, uncertaninty becomes minimum=", min_deltaXP, simplify(min_deltaXP),
                 output_style="display")
     else:
-        [A,a,m] = symbols('A a m', real=True, positive=True)
-        n = symbols('n', positive = True, integer = True)
+        [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
+        n_s = symbols('n', positive = True, integer = True)
         #global_assumptions.add(Q.is_true(n>0))
-        psi = sqrt(2/a)*sin(n*pi*x/a)
-        bounds=(0, a)
-        expX = libquantum.expX(psi, bounds)
-        expX2 = libquantum.expX2(psi, bounds)
-        expP = libquantum.expP(psi, bounds)
-        expP2 = libquantum.expP2(psi, bounds)
-        (sigmaX, sigmaP)=(libquantum.sigmaX(psi, bounds),libquantum.sigmaP(psi, bounds))
-        uncert = libquantum.sigmaXsigmaP(psi, bounds)
-        minUncert = simplify(uncert).subs({n:1})
+        psi = sqrt(2/a_s)*sin(n_s*pi*x/a_s)
+        expX = integrate(conjugate(psi)*x*psi, (x, 0, a_s))
+        expX2 = integrate(conjugate(psi)*x**2*psi, (x, 0, a_s))
+        expP = integrate(conjugate(psi)*(hbar/I)*diff(psi, x, 1), (x, 0, a_s))
+        expP2 = integrate(conjugate(psi)*(-hbar**2)*diff(psi, x, 2), (x, 0, a_s))
+        sigmaX = simplify(sqrt(expX2 - expX**2))
+        sigmaP = simplify(sqrt(expP2 - expP**2))
+        uncert = simplify(sigmaX*sigmaP)
+        minUncert = simplify(uncert).subs({n_s:1})
+        pprints("p2.4 (without libphysics):",
+                "<x>=", expX,
+                "<x^2>=", expX2,
+                "<p>=", expP,
+                "<p^2>=", expP2,
+                r"\sigma_X=", sigmaX,
+                r"\sigma_P=", sigmaP,
+                r"\sigma_X \sigma_P=", uncert,
+                "min=", minUncert,
+                output_style="display")
 
 #######---> p2.7
 if "p2.7" in sets.flow:
-    [A,a,m] = symbols('A a m', real=True, positive=True)
-    n = symbols('n', positive = True, integer = True)
+    [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
+    n_s = symbols('n', positive = True, integer = True)
     # Wavefuncition at t=0.
-    f = Piecewise( (A*x, ((x >= 0) & (x<=a/2)) ),
-                   (A*(a-x), ((x >= a/2) & (x<=a)) ) )
-    psi = Wavefunction(f, (x, 0, a))
+    f_pw = Piecewise( (A_s*x, ((x >= 0) & (x<=a_s/2)) ),
+                      (A_s*(a_s-x), ((x >= a_s/2) & (x<=a_s)) ) )
+    psi = Wavefunction(f_pw, (x, 0, a_s))
     npsi0 = simplify(psi.normalize())
     # solve(Eq(psi.norm, 1), dic=True)
-    solA = solve(psi.norm-1, A)[0]
+    solA = solve(psi.norm-1, A_s)[0]
     
     # Time dependent normalized wavefunction.
-    cn = simplify(integrate( conjugate(sqrt(2/a)*sin(n*pi*x/a)) * npsi0.expr, (x,0,a) ))
-    Psi = Sum(cn*sqrt(2/a)*sin(n*pi*x/a)*exp(-I*n**2*pi**2*hbar*t/(2*m*a**2)), (n, 1, oo))
+    cn = simplify(integrate( conjugate(sqrt(2/a_s)*sin(n_s*pi*x/a_s)) * npsi0.expr, (x,0,a_s) ))
+    Psi_xt = Sum(cn*sqrt(2/a_s)*sin(n_s*pi*x/a_s)*exp(-I*n_s**2*pi**2*hbar*t/(2*m_s*a_s**2)), (n_s, 1, oo))
     pn = conjugate(cn)*cn
-    En = pi**2*hbar**2*n**2/(2*m*a**2)
+    En_s = pi**2*hbar**2*n_s**2/(2*m_s*a_s**2)
     # 1. way <H>
-    expH1 = summation(conjugate(cn)*cn*En, (n,1,oo)).doit()
+    expH1 = summation(conjugate(cn)*cn*En_s, (n_s,1,oo)).doit()
     
-    # 2. way <H>
-    expP2 = libquantum.expP2(npsi0, (0,a))
-    expH2 = expP2/(2*m)
+    # 2. way <H> via integration by parts (avoids missing Dirac delta at x = a/2)
+    expP2 = hbar**2 * integrate(conjugate(diff(npsi0.expr, x))*diff(npsi0.expr, x), (x, 0, a_s))
+    expH2 = simplify(expP2/(2*m_s))
 
     pprints("p2.7",
             "a)",
             "solve(Eq(psi.norm, 1), dic=True)",
             "solA = solve(psi.norm-1, A)[0]",
             "A=", solA,
-            "\psi(x,0)=", npsi0.expr,
-            "Plot of \psi(x,0)(a=1)=", "todo", "",
+            r"\psi(x,0)=", npsi0.expr,
+            r"Plot of \psi(x,0)(a=1)=", "todo", "",
             
             "b)",
-            "Complex due to piecewise function, omitted"
-            "c_n=", "c_n=integrate(psi_n(x)*f(x)dx=", cn,
-            "\Psi(x,t)=", Psi, "",
+            "c_n=", cn,
+            r"\Psi(x,t)=", Psi_xt, "",
             
-            "c) cannot find exact result",
-            "P_1=|c_1|^2=", pn.subs({n:1}),
+            "c)",
+            "P_1=|c_1|^2=", pn.subs({n_s:1}),
             
             "d)",
             "1. way <H>",
             "<H>=sum(|c_n|^2 E_n, (n,1,oo))=", expH1,
-            "2. way <H> todo WRONG!",
-            "<H>=<psi|H|psi>=", "<npsi|p^2>/(2m)|npsi>=", expH2,
+            "2. way <H> (integration by parts)",
+            "<H>=<psi|H|psi>=<p^2>/(2m)=", expH2,
             output_style="display")
 
 #######---> p2.9
@@ -521,10 +528,10 @@ if "p2.9" in sets.flow:
     if sets.use_libphysics:
         oqmec.__init__("position_space")
         oqmec.verbose = True
-        [A,a,m] = symbols('A a m', real=True, positive=True)
-        psi = Wavefunction(A*x*(a-x), (x, 0, a))
+        [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
+        psi = Wavefunction(A_s*x*(a_s-x), (x, 0, a_s))
         npsi= psi.normalize()
-        substitutions = {oqmec.Psi:npsi.expr, xmin:0, xmax:a, oqmec.V:0}
+        substitutions = {oqmec.Psi:npsi.expr, xmin:0, xmax:a_s, oqmec.V:0}
         
         H = oqmec.H.xreplace(substitutions)
         exp_H = oqmec.exp_H.xreplace(substitutions)
@@ -535,21 +542,20 @@ if "p2.9" in sets.flow:
                 "<npsi|H|npsi>=<npsi|p^2>/(2m)|npsi>=", exp_H, exp_H.doit())
     
     else:
-        [A,a,m] = symbols('A a m', real=True, positive=True)
+        [A_s,a_s,m_s] = symbols('A a m', real=True, positive=True)
         print("p2.9: 1. Way: (old fashion)")
-        psi = Wavefunction(A*x*(a-x), (x, 0, a))
+        psi = Wavefunction(A_s*x*(a_s-x), (x, 0, a_s))
         npsi= psi.normalize()
-        bounds = (0, a)
-        expP2 = libquantum.expP2(npsi, bounds)
-        expH = expP2/(2*m)
+        expP2 = integrate(conjugate(npsi.expr)*(-hbar**2)*diff(npsi.expr, x, 2), (x, 0, a_s))
+        expH = expP2/(2*m_s)
         pprints("psi=", psi,
                 "npsi=", npsi,
                 "<H>=<p^2>/(2m)=", simplify(expH))
         
         print("p2.9: 2. Way:")
-        H = DifferentialOperator(-hbar**2/(2*m)*Derivative(f(x),x, 2), f(x))
+        H = DifferentialOperator(-hbar**2/(2*m_s)*Derivative(f(x),x, 2), f(x))
         cnpsi_H_npsi = conjugate(npsi.expr)*(qapply(H*npsi)).expr
-        expH = integrate(cnpsi_H_npsi, (x, 0, a))
+        expH = integrate(cnpsi_H_npsi, (x, 0, a_s))
         pprints("p2.9",
                 "psi=", psi,
                 "npsi=", npsi,
@@ -564,20 +570,20 @@ if "p2.9" in sets.flow:
 #######---> e2.5
 if "e2.5" in sets.flow:
     ad = RaisingOp('a')
-    a = LoweringOp('a')
+    aop = LoweringOp('a')
     nk = SHOKet('n')
     nb = SHOBra('n')
-    xop = sqrt(hbar/(2*m*w))*(ad+a)
-    pop = I*sqrt(hbar*m*w/2)*(ad-a)
+    xop = sqrt(hbar/(2*m*w))*(ad+aop)
+    pop = I*sqrt(hbar*m*w/2)*(ad-aop)
     x2op = xop*xop
     p2op = pop*pop
-    V = S(1)/2*m*w**2*x2op
-    H = p2op/(2*m) + V
+    V_op = S(1)/2*m*w**2*x2op
+    H_op = p2op/(2*m) + V_op
     
     pprints("e2.5",
-            "1. Way: Using SymPy functions"
+            "1. Way: Using SymPy functions",
             "ad=", ad,
-            "a=", a,
+            "a=", aop,
             "|n>=", nk,
             "<n|=", nb,
             "<n|=", nk.dual, 
@@ -585,13 +591,13 @@ if "e2.5" in sets.flow:
             "x2=", x2op,
             "p=", pop,
             "a+|n>=qapply(ad*n)=", qapply(ad*nk),
-            "a-|n>=qapply(a*m)=", qapply(a*nk),
-            "a+a-|n>=", qapply(ad*qapply(a*nk)),
-            "a-a+|n>=", qapply(a*qapply(ad*nk)),
+            "a-|n>=qapply(a*m)=", qapply(aop*nk),
+            "a+a-|n>=", qapply(ad*qapply(aop*nk)),
+            "a-a+|n>=", qapply(aop*qapply(ad*nk)),
             "<x>=<n|x|n>=", qapply(nb*qapply(xop*nk)),
             "<p>=<n|p|n>=", qapply(nb*pop*nk),
-            "<V>=<n|V|n>=", qapply(nb*qapply(V*nk)),
-            "<H>=<n|H|n>=", qapply(nb*qapply(H*nk)),
+            "<V>=<n|V|n>=", qapply(nb*qapply(V_op*nk)),
+            "<H>=<n|H|n>=", qapply(nb*qapply(H_op*nk)),
             output_style="display")
 
     pprints("e2.5",
@@ -607,48 +613,48 @@ if "e2.5" in sets.flow:
 if "p2.10" in sets.flow:
     oqmec.__init__("position_space")
     oqmec.verbose = True
-    n = 0
-    psi_0 = oqmec.qho.psix(0).rhs
+    n_idx = 0
+    psi_0 = oqmec.qho.psix(n_idx).rhs
     # kaldik1 find psi2
 
 ####---> p2.11
 if "p2.11" in sets.flow:
     oqmec.__init__("position_space")
     oqmec.verbose = True
-    psi = lambda n=n:oqmec.qho.psix(n).rhs
-    V = S(1)/2*m*w**2*x**2
+    psi_ho = lambda n_val=n:oqmec.qho.psix(n_val).rhs
+    V_ho = S(1)/2*m*w**2*x**2
     
     # n=0
-    exp_x_psi0 = oqmec.exp_x.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    exp_x2_psi0 = oqmec.exp_x2.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    exp_px_psi0 = oqmec.exp_px.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    exp_px2_psi0 = oqmec.exp_px2.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    delta_x0 = oqmec.delta_x.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    delta_p0 = oqmec.delta_px.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    delta_xp0= oqmec.delta_xp.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    exp_T0 = oqmec.exp_T.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
-    exp_V0 = oqmec.exp_V.xreplace({oqmec.Psi:psi(0), oqmec.V:V, xmin:-oo, xmax:oo})
-    exp_H0 = oqmec.exp_H.xreplace({oqmec.Psi:psi(0), oqmec.V:V, xmin:-oo, xmax:oo})
+    exp_x_psi0 = oqmec.exp_x.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    exp_x2_psi0 = oqmec.exp_x2.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    exp_px_psi0 = oqmec.exp_px.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    exp_px2_psi0 = oqmec.exp_px2.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    delta_x0 = oqmec.delta_x.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    delta_p0 = oqmec.delta_px.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    delta_xp0= oqmec.delta_xp.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    exp_T0 = oqmec.exp_T.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
+    exp_V0 = oqmec.exp_V.xreplace({oqmec.Psi:psi_ho(0), oqmec.V:V_ho, xmin:-oo, xmax:oo})
+    exp_H0 = oqmec.exp_H.xreplace({oqmec.Psi:psi_ho(0), oqmec.V:V_ho, xmin:-oo, xmax:oo})
     
     # n=1
-    exp_x_psi1 = oqmec.exp_x.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    exp_x2_psi1 = oqmec.exp_x2.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    exp_px_psi1 = oqmec.exp_px.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    exp_px2_psi1 = oqmec.exp_px2.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    delta_x1 = oqmec.delta_x.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    delta_p1 = oqmec.delta_px.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    delta_xp1= oqmec.delta_xp.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    exp_T1 = oqmec.exp_T.xreplace({oqmec.Psi:psi(1), xmin:-oo, xmax:oo})
-    exp_V1 = oqmec.exp_V.xreplace({oqmec.Psi:psi(1), oqmec.V:V, xmin:-oo, xmax:oo})
-    exp_H1 = oqmec.exp_H.xreplace({oqmec.Psi:psi(1), oqmec.V:V, xmin:-oo, xmax:oo})
+    exp_x_psi1 = oqmec.exp_x.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    exp_x2_psi1 = oqmec.exp_x2.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    exp_px_psi1 = oqmec.exp_px.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    exp_px2_psi1 = oqmec.exp_px2.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    delta_x1 = oqmec.delta_x.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    delta_p1 = oqmec.delta_px.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    delta_xp1= oqmec.delta_xp.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    exp_T1 = oqmec.exp_T.xreplace({oqmec.Psi:psi_ho(1), xmin:-oo, xmax:oo})
+    exp_V1 = oqmec.exp_V.xreplace({oqmec.Psi:psi_ho(1), oqmec.V:V_ho, xmin:-oo, xmax:oo})
+    exp_H1 = oqmec.exp_H.xreplace({oqmec.Psi:psi_ho(1), oqmec.V:V_ho, xmin:-oo, xmax:oo})
     
     # Similar methods.
-    exp_x  = oqmec.exp_xop.xreplace({oqmec.Psi:psi(0), xmin:-oo, xmax:oo})
+    exp_x  = oqmec.exp_xop.xreplace({oqmec.Psi:psi_ho(0), xmin:-oo, xmax:oo})
     
     pprints("1. Way: Using oqmec",
             "p2.11: (Harmonic Oscillator)",
-            "psi(0)=", psi(0),
-            "psi(1)=", psi(1),
+            "psi(0)=", psi_ho(0),
+            "psi(1)=", psi_ho(1),
             
             "a)",
             "For n = 0, psi(0):",
@@ -665,9 +671,9 @@ if "p2.11" in sets.flow:
             
             "b)",
             "For n = 0, psi(0)",
-            Math("\sigma_x \sigma_p="), delta_xp0, delta_xp0.doit(),
+            Math(r"\sigma_x \sigma_p="), delta_xp0, delta_xp0.doit(),
             "For n = 1, psi(1):",
-            Math("\sigma_x \sigma_p="), delta_xp1, delta_xp1.doit(),
+            Math(r"\sigma_x \sigma_p="), delta_xp1, delta_xp1.doit(),
 
             "c)",
             
@@ -681,60 +687,22 @@ if "p2.11" in sets.flow:
             "<V>=1/2mw^2<x^2>=", exp_V1, exp_V1.doit(),
             "<H>=<T>+<V>=", exp_H1, exp_H1.doit(),            
             output_style="display")
-    
-    """
-    pprints("2. Way: Using OLD libquantum",
-            "p2.11: (Harmonic Oscillator)",
-            "psi0=", psi(0),
-            "psi(1)=", psi(1),
-            "a)",
-            
-            "For n = 0, psi0:",
-            "<x>=", libquantum.expX(psi(0)),
-            "<x^2>=", libquantum.expX2(psi(0)),
-            "<p>=", libquantum.expP(psi(0)),
-            "<p^2>=", libquantum.expP2(psi(0)),
-            "For n = 1, psi(1):",
-            "<x>=", libquantum.expX(psi(1)),
-            "<x^2>=", libquantum.expX2(psi(1)),
-            "<p>=", libquantum.expP(psi(1)),
-            "<p^2>=", libquantum.expP2(psi(1)),
-             
-            "b)",
-            
-            "For n = 0, psi0:\n",
-            "\sigma_x \sigma_p=", "",
-            "For n = 1, psi(1):",
-            "\sigma_x \sigma_p=", "",
-            
-            "c)",
-            
-            "For n = 0, psi0:\n",
-            "<T>=1/2m<p^2>=", libquantum.expT(psi(0)),
-            "<V>=1/2mw^2<x^2>=", (1/2*m*w**2)*libquantum.expX2(psi(0)),
-            "<H>=<T>+<V>=", simplify(libquantum.expT(psi(0))+(1/2*m*w**2)*libquantum.expX2(psi(0))),
-            
-            "For n = 1, psi(1):\n",
-            "<T>=1/2m<p^2>=", libquantum.expT(psi(1)),
-            "<V>=1/2mw^2<x^2>=", (1/2*m*w**2)*libquantum.expX2(psi(1)),
-            "<H>=<T>+<V>=", simplify(libquantum.expT(psi(1))+(1/2*m*w**2)*libquantum.expX2(psi(1))),
-            output_style="display")
-    """
+
 
 ####---> p2.12
 
 ####---> p2.12
 if "p2.12" in sets.flow:
     ad = RaisingOp('a')
-    a = LoweringOp('a')
+    aop = LoweringOp('a')
     nk = SHOKet('n')
     nb = SHOBra('n')
-    xop = sqrt(hbar/(2*m*w))*(ad+a)
-    pop = I*sqrt(hbar*m*w/2)*(ad-a)
+    xop = sqrt(hbar/(2*m*w))*(ad+aop)
+    pop = I*sqrt(hbar*m*w/2)*(ad-aop)
     x2op = xop*xop
     p2op = pop*pop
-    V = S(1)/2*m*w**2*x2op
-    H = p2op/(2*m) + V
+    V_op = S(1)/2*m*w**2*x2op
+    H_op = p2op/(2*m) + V_op
     
     expX = qapply(nb*xop*nk)
     expX2 = qapply(nb*qapply(x2op*nk))
@@ -749,12 +717,12 @@ if "p2.12" in sets.flow:
             "<p>=<n|p|n>=", expP,
             "<x^2>=<n|x^2|n>=", expX2,
             "<p^2>=<n|x^2|n>=", expP2,
-            "<V>=<n|V|n>=qapply(nb*V*nk)=", qapply(nb*V*nk),
-            "<H>=<n|H|n>=qapply(nb*H*nk)=", qapply(nb*H*nk),
+            "<V>=<n|V|n>=qapply(nb*V*nk)=", qapply(nb*V_op*nk),
+            "<H>=<n|H|n>=qapply(nb*H*nk)=", qapply(nb*H_op*nk),
             
-            Math("\sigma_x="), sigmaX,
-            Math("\sigma_p="), sigmaP,
-            Math("\sigma_x \sigma_p="), simplify(sigmaX*sigmaP),
+            Math(r"\sigma_x="), sigmaX,
+            Math(r"\sigma_p="), sigmaP,
+            Math(r"\sigma_x \sigma_p="), simplify(sigmaX*sigmaP),
             output_style="display")
 
 ####--->  2.4 The Free Particle
@@ -768,13 +736,13 @@ if "e2.6" in sets.flow:
                  Fourier transform, Inverse Fourier transform
           """)
     
-    facts = Q.nonzero(A), Q.nonzero(a)
-    [A,a] = symbols('A a', real=True, positive=True)
+    [A_s,a_s] = symbols('A a', real=True, positive=True)
+    facts = Q.nonzero(A_s), Q.nonzero(a_s)
     with assuming(*facts):
-        f = Piecewise((0, x < -a), (0, x > a), (A, True))
-        psi = Wavefunction(f, x)
+        f_pw = Piecewise((0, x < -a_s), (0, x > a_s), (A_s, True))
+        psi = Wavefunction(f_pw, x)
         npsi = psi.normalize()
-        solA = solve(psi.norm-1, A)[0]
+        solA = solve(psi.norm-1, A_s)[0]
         # Eq. 2.103
         # Multiply with 
         psi_k1 = fourier_transform(1/sqrt(2*pi)*npsi.expr, x, k).subs({k:k/(2*pi)})
@@ -801,36 +769,35 @@ if "e2.6" in sets.flow:
 
 ####---> p2.14
 if "p2.14" in sets.flow:
-    # Salih Yeşil
-    [m,w,x] = symbols('m omega x', real=True, positive=True)
+    [m_s,w_s] = symbols('m omega', real=True, positive=True)
     
-    w_new = 2*w
+    w_new = 2*w_s
     ad = RaisingOp('a')
-    a = LoweringOp('a')
+    aop = LoweringOp('a')
     nk = SHOKet('n')
     nb = SHOBra('n')
-    xop = sqrt(hbar/(2*m*w))*(ad+a)
+    xop = sqrt(hbar/(2*m_s*w_s))*(ad+aop)
     x2op = xop*xop
-    xop_new = sqrt(hbar/(2*m*w_new))*(ad+a)
+    xop_new = sqrt(hbar/(2*m_s*w_new))*(ad+aop)
     x2op_new = xop_new*xop_new
-    pop = I*sqrt(hbar*m*w/2)*(ad-a)
+    pop = I*sqrt(hbar*m_s*w_s/2)*(ad-aop)
     p2op = pop*pop
-    pop_new = I*sqrt(hbar*m*w_new/2)*(ad-a)
+    pop_new = I*sqrt(hbar*m_s*w_new/2)*(ad-aop)
     p2op_new = pop_new*pop_new
-    V = S(1)/2*m*w**2*x2op
-    V_new = S(1)/2*m*w_new**2*x2op_new
-    H = p2op/(2*m) + V
-    H_new = p2op_new/(2*m) + V_new
+    V_op = S(1)/2*m_s*w_s**2*x2op
+    V_new = S(1)/2*m_s*w_new**2*x2op_new
+    H_op = p2op/(2*m_s) + V_op
+    H_new = p2op_new/(2*m_s) + V_new
     
-    psi0 = (((m*w)/(pi*hbar))**Rational(1,4)) * exp(-m*w*x**2/(2*hbar))
-    psi0_new = (((m*w_new)/(pi*hbar))**Rational(1,4)) * exp(-m*w_new*x**2/(2*hbar))
+    psi0 = (((m_s*w_s)/(pi*hbar))**Rational(1,4)) * exp(-m_s*w_s*x**2/(2*hbar))
+    psi0_new = (((m_s*w_new)/(pi*hbar))**Rational(1,4)) * exp(-m_s*w_new*x**2/(2*hbar))
     
     c0 = integrate(psi0*psi0_new, (x, -oo, oo))
     p0 = c0**2
     
     pprints("p2.14",
             "<E> = <H>",
-            "<E> = <n|E|n> = ", qapply(nb*H*nk).simplify(),
+            "<E> = <n|E|n> = ", qapply(nb*H_op*nk).simplify(),
             "<E_new> = <n|E_new|n> =", qapply(nb*H_new*nk).simplify(),
             "Since n starts from 0 the probability of getting hw/2 is impossible P=0, at n=0 E=hw",
             "But getting the energy of E=hw is possible and it is new ground state and we can calculate it with using P_0 = |C_0|^2",
@@ -842,13 +809,12 @@ if "p2.14" in sets.flow:
 
 ####---> p2.19
 if "p2.19" in sets.flow:
-    # Salih Yeşil
-    [A,m,w,x,k,t] = symbols('A m omega x k t', real=True, positive=True)
+    [A_s,m_s,w_s,x_s,k_s,t_s] = symbols('A m omega x k t', real=True, positive=True)
     
-    psi = A * exp(I * (k*x - ((hbar*t*k**2)/(2*m))))
+    psi = A_s * exp(I * (k_s*x_s - ((hbar*t_s*k_s**2)/(2*m_s))))
     psic = conjugate(psi)
     
-    J = (I*hbar/(2*m)) * (psi*diff(psic,x) - psic*diff(psi,x))
+    J = (I*hbar/(2*m_s)) * (psi*diff(psic,x_s) - psic*diff(psi,x_s))
     
     pprints("p2.19",
            "Equation 2.94 says PSI = ", psi,
@@ -862,65 +828,63 @@ if "p2.19" in sets.flow:
 
 ####---> p2.22 The Gausssian Wave Packet todo
 if "p2.22" in sets.flow:
-    [A,a,k,m,t] = symbols('A a k m t', real=True, positive=True)
+    [A_g,a_g,m_g,t_g] = symbols('A a m t', real=True, positive=True)
+    k_g = Symbol('k', real=True)
     # a)
-    psi = A*exp(-a*x**2)
+    psi = A_g*exp(-a_g*x**2)
     psi = Wavefunction(psi, x)
     #psi = Wavefunction(psi,(x,-oo, oo))
     npsi = psi.normalize()
     
-    # b) todo check inverse fourier
+    # b)
     # Eq. 2.103
     """
     .subs({k:k/(2*pi)} is necessary because sympy's Fourier transformation 
     is formally different than the Fourier transformation given in the book.
     """
-    psi_k  = fourier_transform(1/sqrt(2*pi)*npsi.expr, x, k).subs({k:k/(2*pi)})
-    psi_k2 = simplify(1/sqrt(2*pi)*integrate(npsi.expr*exp(-I*k*x),(x,-oo, oo)))
+    psi_k  = fourier_transform(1/sqrt(2*pi)*npsi.expr, x, k_g).subs({k_g:k_g/(2*pi)})
+    psi_k2 = simplify(1/sqrt(2*pi)*integrate(npsi.expr*exp(-I*k_g*x),(x,-oo, oo)))
     psi_k3 = oqmec.fourier_transform_psix.subs({psix:npsi.expr}).doit()
     
     # Eq. 2.100
-    psi_xt = inverse_fourier_transform(1/sqrt(2*pi)*psi_k*exp(-I*hbar*(k**2)*t/(2*m)), k, x).subs({x:x/(2*pi)})
+    psi_xt = inverse_fourier_transform(1/sqrt(2*pi)*psi_k*exp(-I*hbar*(k_g**2)*t_g/(2*m_g)), k_g, x).subs({x:x/(2*pi)})
     psi_xt = simplify(psi_xt)
-    # psi_xt2 = simplify(1/sqrt(2*pi)*integrate(psi_k2*exp(I*(k*x-hbar*(k**2)*t/(2*m))),(k,-oo, oo)))
+    psi_xt_clean = simplify(psi_xt.replace(exp_polar(I*pi/2), I))
     psi_xt3 = oqmec.inverse_fourier_transform_phik.subs({phik:psi_k}).doit()
     
-    #c)
-    #psi_xt_sub1 = psi_xt.subs({2*hbar*a*t:theta*m})
-    norm2 = simplify(Wavefunction(psi_xt, x).prob())
+    # c)
+    w_denom = 1 + (2*hbar*a_g*t_g/m_g)**2
+    prob_real = sqrt(2*a_g/(pi*w_denom))*exp(-2*a_g*x**2/w_denom)
         
-    #d) Complicated. todo yapilacak
-    substitutions = {oqmec.Psi:psi_xt, xmin:-Inf, xmax:Inf}
-    oqmec.exp_x.xreplace({Psi:psi_xt}).doit() # kaldik2
+    # d)
+    dln_psi = simplify(diff(psi_xt_clean, x)/psi_xt_clean)
+    expX = integrate(x*prob_real, (x, -oo, oo))
+    expP = simplify(integrate(-I*hbar*dln_psi*prob_real, (x, -oo, oo)))
+    expX2 = simplify(integrate(x**2*prob_real, (x, -oo, oo)))
     
-    #e) Complicated. todo
+    # e)
     pprints("p2.22: The Gausssian Wave Packet",
             "psi=", psi,
             "a)",
-            "Normalizede wavefunction npsi=", npsi.expr,
+            "Normalized wavefunction npsi=", npsi.expr,
             
-            "b) todo solve problems",
+            "b)",
             "Use npsi->2.103->2.100",
             "npsi->2.103",
-            "psi_k = psi_k2",
             "psi_k=",psi_k,
             "psi_k2=",psi_k2,
             "npsi->2.103->2.100",
-            "psi_xt=",psi_xt,
-            "psi_xt2=",psi_xt2,
+            "psi_xt=",psi_xt_clean,
             
             "c)",
-            #"psi_xt_sub1=",psi_xt_sub1,
-            "|psi_xt|^2=",norm2.expr,
-            "Plotting graphics: todo"
+            "|psi_xt|^2=",prob_real,
+            "Plotting graphics: todo",
             
-            "d) todo",
-            "<x>=", libquantum.expX(psi_xt),
-            "<p>=", libquantum.expP(psi_xt),
-            "<x^2>=", libquantum.expX2(psi_xt),
-            "<p^2>=", "libquantum.expP2(psi_xt) difficult",
-            "sigmaX=", "simplify(sigmaX(psi_xt))," # difficult
-            "sigmaP=", "sigmaP(psi_xt)," # difficult
+            "d)",
+            "<x>=", expX,
+            "<p>=", expP,
+            "<x^2>=", expX2,
+            "<p^2>=", "oqmec.expP2(psi_xt) difficult",
             
             "e)","todo",
             output_style="display")
@@ -936,9 +900,10 @@ if "p2.22" in sets.flow:
 
 ####---> ch2.6 todo
 if "ch2.6" in sets.flow:
-    # --- ch2.6 todo not working 2.6 The Finite Square Well ---
+    # --- ch2.6 2.6 The Finite Square Well ---
     way_no = 1
-    a = symbols('a', real=True)
+    a_s = symbols('a', real=True, positive=True)
+    m_s = Symbol('m', real=True, positive=True)
     pprint("""
           ch2.6: The Finite Square Well
           E>0 case; through 2.158 to 2.171 was coded
@@ -947,37 +912,38 @@ if "ch2.6" in sets.flow:
     print("{}.way".format(way_no))
     
     # Symbols
-    En = Symbol('En', real = True, positive = True)
-    l  = Symbol('l', real = True, positive = True)
-    #k  = Symbol('k', real = True, positive = True) will produce error
-    [A, B, C, D, F] = symbols('A B C D F', real = True)
+    En_s = Symbol('En', real=True, positive=True)
+    l_s  = Symbol('l', real=True, positive=True)
+    k_s  = Symbol('k', real=True, positive=True)
+    [A_, B_, C_, D_, F_] = symbols('A B C D F', real=True)
+    c1, c2 = symbols('C1 C2')
     
     # Potential & energy expressions
-    fV = Piecewise((0, x > a), (0, x < -a), (-V0, True))
-    fE = lambda x:En
+    fV = Piecewise((0, x > a_s), (0, x < -a_s), (-V0, True))
+    fE = lambda _x: En_s
     
     # -- Solution of Schrödinger equations --
-    # Schrodinger equations.
-    eq_bar1 = libquantum.schrodingerEq(psix, fV.args[0][0], fE(x))
-    eq_well = libquantum.schrodingerEq(psix, fV.args[1][0], fE(x))
-    eq_bar2 = libquantum.schrodingerEq(psix, fV.args[0][0], fE(x))
+    # Schrodinger equations: d^2 psi/dx^2 + 2m(E - V)/hbar^2 * psi = 0
+    eq_bar1 = Eq(diff(psix, x, 2) + 2*m_s*(fE(x) - fV.args[0][0])/hbar**2 * psix, 0)
+    eq_well = Eq(diff(psix, x, 2) + 2*m_s*(fE(x) - fV.args[1][0])/hbar**2 * psix, 0)
+    eq_bar2 = Eq(diff(psix, x, 2) + 2*m_s*(fE(x) - fV.args[0][0])/hbar**2 * psix, 0)
     
-    # E>V0 case:
+    # E>0 case:
     # Substitutions.
-    sub_l = {2*m*(En+V0)/hbar**2:l**2}
-    sub_k = {2*m*En/hbar**2:k**2}
-    sub_l_rev = {l:sqrt(2*m*(En+V0))/hbar}
-    sub_k_rev = {k:sqrt(2*m*En)/hbar}
-    sub_num = [(a,4), (hbar, 1), (m,1), (V0, 1), (En,x)]
+    sub_l = {En_s: -V0 + hbar**2*l_s**2/(2*m_s)}
+    sub_k = {En_s: hbar**2*k_s**2/(2*m_s)}
+    sub_l_rev = {l_s: sqrt(2*m_s*(En_s+V0))/hbar}
+    sub_k_rev = {k_s: sqrt(2*m_s*En_s)/hbar}
+    sub_num = [(a_s, 4), (hbar, 1), (m_s, 1), (V0, 1), (En_s, x)]
     
-    eq_bar1_sub = eq_bar1.subs(sub_k)
-    eq_well_sub = eq_well.subs(sub_l)
-    eq_bar2_sub = eq_bar2.subs(sub_k)
+    eq_bar1_sub = simplify(eq_bar1.subs(sub_k))
+    eq_well_sub = simplify(eq_well.subs(sub_l))
+    eq_bar2_sub = simplify(eq_bar2.subs(sub_k))
 
-    # Solutions of Schrodinger equations.
-    sol_bar1 = dsolve(eq_bar1_sub, psix).subs({C1:B, C2:A}).rhs
-    sol_well = dsolve(eq_well_sub, psix).subs({C1:C, C2:D}).rhs
-    sol_bar2 = dsolve(eq_bar2_sub, psix).subs({C1:0, C2:F}).rhs
+    # Solutions of Schrodinger equations (plane waves in barriers, standing waves in well).
+    sol_bar1 = A_*exp(I*k_s*x) + B_*exp(-I*k_s*x)
+    sol_well = dsolve(eq_well_sub, psix).subs({c1: C_, c2: D_}).rhs
+    sol_bar2 = F_*exp(I*k_s*x)
     
     # Derivatives of solutions.
     dsol_bar1 = diff(sol_bar1, x)
@@ -985,75 +951,64 @@ if "ch2.6" in sets.flow:
     dsol_bar2 = diff(sol_bar2, x)
     
     # Boundary conditions.
-    #eq_bc1 = Eq(sol_well.subs(x, 0), sol_bar1.subs(x, 0)).reversed
-    eq_bc1 = Eq(sol_bar1.subs(x,-a), sol_well.subs(x,-a))
-    eq_bc2 = Eq(sol_well.subs(x, a), sol_bar2.subs(x, a))
-    eq_bc_diff1 = Eq(dsol_bar1.subs(x,-a), dsol_well.subs(x,-a))
-    eq_bc_diff2 = Eq(dsol_well.subs(x, a), dsol_bar2.subs(x, a))
+    eq_bc1 = Eq(sol_bar1.subs(x, -a_s), sol_well.subs(x, -a_s))
+    eq_bc2 = Eq(sol_well.subs(x, a_s), sol_bar2.subs(x, a_s))
+    eq_bc_diff1 = Eq(dsol_bar1.subs(x, -a_s), dsol_well.subs(x, -a_s))
+    eq_bc_diff2 = Eq(dsol_well.subs(x, a_s), dsol_bar2.subs(x, a_s))
     
     # -- Matrix Methods --
-    # M[:,1] gives 2nd column of the matrix M.
-    
     # 1. Way, Matrix Method.
-    if way_no==1:
-        M1= linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A, B])[0]
-        M2= linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C, D])[0]
-        M3= linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C, D])[0]
-        M4= linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F])[0]
+    if way_no == 1:
+        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A_, B_])[0]
+        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C_, D_])[0]
+        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C_, D_])[0]
+        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F_])[0]
         
-        (mA, mB, mC)=(Matrix([[A],[B]]),
-                      Matrix([[C],[D]]),
-                      Matrix([F]))
+        (mA, mB, mC) = (Matrix([[A_], [B_]]),
+                        Matrix([[C_], [D_]]),
+                        Matrix([F_]))
     
     # 2. Way, Matrix Method.
-    elif way_no==2: 
-        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A*exp(-I*k*a), B*exp(I*k*a)])[0]
-        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C, D])[0]
-        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C, D])[0]
-        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F*exp(I*k*a)])[0]
+    elif way_no == 2: 
+        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A_*exp(-I*k_s*a_s), B_*exp(I*k_s*a_s)])[0]
+        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C_, D_])[0]
+        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C_, D_])[0]
+        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F_*exp(I*k_s*a_s)])[0]
         
-        (mA, mB, mC) = (Matrix([[A*exp(-I*k*a)],[B*exp(I*k*a)]]),
-                        Matrix([[C],[D]]),
-                        Matrix([F*exp( I*k*a)]))
+        (mA, mB, mC) = (Matrix([[A_*exp(-I*k_s*a_s)], [B_*exp(I*k_s*a_s)]]),
+                        Matrix([[C_], [D_]]),
+                        Matrix([F_*exp(I*k_s*a_s)]))
         
     # 3. Way, Nonlinear solution method.    
-    elif way_no==3:
+    elif way_no == 3:
         sol = nonlinsolve([eq_bc1.lhs-eq_bc1.rhs,
                            eq_bc_diff1.lhs-eq_bc_diff1.rhs,
                            eq_bc2.lhs-eq_bc2.rhs,
-                           eq_bc_diff2.lhs-eq_bc_diff2.rhs],[A, B, C, D, F])
-        A = simplify(sol.args[0][0])
-        B = simplify(sol.args[0][1])
+                           eq_bc_diff2.lhs-eq_bc_diff2.rhs], [A_, B_, C_, D_, F_])
+        A_ = simplify(sol.args[0][0])
+        B_ = simplify(sol.args[0][1])
     
     if way_no in [1, 2]:
         solA = simplify(simplify((M1**-1))*M2*simplify((M3**-1))*M4*mC)
-        A = solA[0]
-        B = solA[1]
-        #divF_A = (simplify(solA[0]/F))**-1
+        A_ = solA[0]
+        B_ = solA[1]
     
     # -- Reflection and Transmission --
-    divB_A = simplify(B/A)
-    divB_A2 = rcollect(divB_A, exp(2*I*a*alpha))
-    divF_A = simplify(F/A)
-    R = simplify(divB_A*conjugate(divB_A).subs(conjugate(k),k)) # R=|B/A|^2
-    T = simplify(divF_A*conjugate(divF_A).subs(conjugate(k),k)) # T=|F/A|^2
-    R = collect(R, cos(4*a*l))
-    T = collect(T, cos(4*a*l))
+    divB_A = simplify(B_/A_)
+    divB_A2 = rcollect(divB_A, exp(2*I*a_s*k_s))
+    divF_A = simplify(F_/A_)
+    R_coeff = simplify(divB_A*conjugate(divB_A).subs(conjugate(k_s), k_s)) # R=|B/A|^2
+    T_coeff = simplify(divF_A*conjugate(divF_A).subs(conjugate(k_s), k_s)) # T=|F/A|^2
+    R_coeff = collect(R_coeff, cos(4*a_s*l_s))
+    T_coeff = collect(T_coeff, cos(4*a_s*l_s))
     
-    R_vs_En = simplify(R.subs(sub_k_rev).subs(sub_l_rev))
-    T_vs_En = simplify(T.subs(sub_k_rev).subs(sub_l_rev))
+    R_vs_En = simplify(R_coeff.subs(sub_k_rev).subs(sub_l_rev))
+    T_vs_En = simplify(T_coeff.subs(sub_k_rev).subs(sub_l_rev))
     NR_vs_En = simplify(R_vs_En.subs(sub_num))
     NT_vs_En = simplify(T_vs_En.subs(sub_num))
     
     # Maximum transmission values
-    maxE = solve(T_vs_En-1, En)
-    
-    """
-    T = Abs(divF_A)**2 does not work due to improper assumption module.
-    facts = Q.nonzero(A), Q.nonzero(a)
-    with assuming(*facts):
-    Does not work.
-    """
+    maxE = solve(T_vs_En-1, En_s)
     
     pprints("The Finite Square Well",
             "--- Solution of Schrödinger equations ---",
@@ -1077,24 +1032,24 @@ if "ch2.6" in sets.flow:
         pprints(
             "--- Matrix Methods ---",
             "Continuity Conditions; eq_bc1, eq_bc_diff1 -> M1*A = M2*B",
-            "{0}*{1}={2}*{3}", (M1, mA, M2, mB),
+            "{0}*{1}={2}*{3}".format(M1, mA, M2, mB),
             "Continuity Conditions; eq_bc2, eq_bc_diff2 -> M3*B = M4*F",
-            "{0}*{1}={2}*{3}", (M3, mB, M4, mC),
+            "{0}*{1}={2}*{3}".format(M3, mB, M4, mC),
             
-            "A=",mA, "B=",mB, "C=",mC,
-            "M1=",M1, "M2=",M2, "M3=",M3, "M4=",M4,
+            "A=", mA, "B=", mB, "C=", mC,
+            "M1=", M1, "M2=", M2, "M3=", M3, "M4=", M4,
             "A = M1^-1*M2*B",
             "B = M3^-1*M4*F",
             "=> A = M1^-1*M2*M3^-1*M4*F",
-            "B= (2.167)", B,
-            "F= (2.168)", F,
+            "B= (2.167)", B_,
+            "F= (2.168)", F_,
             output_style="display")
         
     pprints("--- Reflection and Transmission ---",
              "B/A", divB_A, "or", divB_A2,
              "F/A", divF_A,
-             "R=|B/A|^2=", R,
-             "T=|F/A|^2=", T,
+             "R=|B/A|^2=", R_coeff,
+             "T=|F/A|^2=", T_coeff,
              "R(E)=", R_vs_En,
              "T(E)=", T_vs_En,
              "hbar=1, V0=1 case:",
@@ -1106,17 +1061,15 @@ if "ch2.6" in sets.flow:
               output_style="display")
     
     print("Fig. 2.19, Transmissin, reflection coefficients as a function of energy.")
-    plot_sympfunc([NT_vs_En, NR_vs_En], (0,5,301), plabels=["T","R"], xlabel="$E$", ylabel="$T,R$")
+    plot_sympfunc([NT_vs_En, NR_vs_En], (0.01, 5, 301), plabels=["T","R"], xlabel="$E$", ylabel="$T,R$")
 
-####---> p2.33
 
 ####---> p2.23 todo
 if "p2.33" in sets.flow:
-    # --- p2.33 todo not working The Finite Barrier ---
+    # --- p2.33 The Finite Barrier ---
     way_no = 1
     print(
     """
-    todo not working refer to solution manual go step by step !!!
     Refer to ch2.6
     The Finite Barrier
     A general solution to such sets.flow needs some other methods like in
@@ -1127,38 +1080,40 @@ if "p2.33" in sets.flow:
     print("{}.way".format(way_no))
     
     # Symbols
-    a  = Symbol('a', real = True, positive = True)
-    En = Symbol('En', real = True, positive = True)
-    l  = Symbol('l', real = True, positive = True)
-    k  = Symbol('k', real = True, positive = True)
-    [A, B, C, D, F] = symbols('A B C D F', real = True)
+    a_s  = Symbol('a', real=True, positive=True)
+    En_s = Symbol('En', real=True, positive=True)
+    l_s  = Symbol('l', real=True, positive=True)
+    k_s  = Symbol('k', real=True, positive=True)
+    m_s  = Symbol('m', real=True, positive=True)
+    [A_, B_, C_, D_, F_] = symbols('A B C D F', real=True)
+    c1, c2 = symbols('C1 C2')
     
     # Potential & energy expressions
-    fV = Piecewise((0, x > a), (0, x < -a), (+V0, True))
-    fE = lambda x:En
+    fV = Piecewise((0, x > a_s), (0, x < -a_s), (+V0, True))
+    fE = lambda _x: En_s
     
     # -- Solution of Schrödinger equations --
-    # Schrodinger equations.
-    eq_bar1 = libquantum.schrodingerEq(psi, fV.args[0][0], fE(x), ptype="minus")
-    eq_well = libquantum.schrodingerEq(psi, fV.args[1][0], fE(x), ptype="minus")
-    eq_bar2 = libquantum.schrodingerEq(psi, fV.args[0][0], fE(x), ptype="minus")
+    # Schrodinger equations: d^2 psi/dx^2 + 2m(E - V)/hbar^2 * psi = 0
+    eq_bar1 = Eq(diff(psix, x, 2) + 2*m_s*(fE(x) - fV.args[0][0])/hbar**2 * psix, 0)
+    eq_well = Eq(diff(psix, x, 2) + 2*m_s*(fE(x) - fV.args[1][0])/hbar**2 * psix, 0)
+    eq_bar2 = Eq(diff(psix, x, 2) + 2*m_s*(fE(x) - fV.args[0][0])/hbar**2 * psix, 0)
     
-    # E>V0 case:
+    # E < V0 case:
     # Substitutions.
-    sub_l = {2*m*(-En+V0)/hbar**2:l**2}
-    sub_k = {2*m*En/hbar**2:k**2}
-    sub_l_rev = {l:sqrt(2*m*(-En+V0))/hbar}
-    sub_k_rev = {k:sqrt(2*m*En)/hbar}
-    sub_num = [(a,1), (hbar,1), (m,1), (V0,1), (En,x)]
+    sub_l = {En_s: V0 - hbar**2*l_s**2/(2*m_s)}
+    sub_k = {En_s: hbar**2*k_s**2/(2*m_s)}
+    sub_l_rev = {l_s: sqrt(2*m_s*(V0 - En_s))/hbar}
+    sub_k_rev = {k_s: sqrt(2*m_s*En_s)/hbar}
+    sub_num = [(a_s, 1), (hbar, 1), (m_s, 1), (V0, 1), (En_s, x)]
     
-    eq_bar1_sub = eq_bar1.subs(sub_k)
-    eq_well_sub = eq_well.subs(sub_l)
-    eq_bar2_sub = eq_bar2.subs(sub_k)
+    eq_bar1_sub = simplify(eq_bar1.subs(sub_k))
+    eq_well_sub = simplify(eq_well.subs(sub_l))
+    eq_bar2_sub = simplify(eq_bar2.subs(sub_k))
 
-    # Solutions of Schrodinger equations.
-    sol_bar1 = dsolve(eq_bar1_sub, psi).subs({C1:B, C2:A}).rhs
-    sol_well = dsolve(eq_well_sub, psi).subs({C1:D, C2:C}).rhs
-    sol_bar2 = dsolve(eq_bar2_sub, psi).subs({C1:0, C2:F}).rhs
+    # Solutions of Schrodinger equations (plane waves outside, exponentials inside barrier).
+    sol_bar1 = A_*exp(I*k_s*x) + B_*exp(-I*k_s*x)
+    sol_well = dsolve(eq_well_sub, psix).subs({c1: D_, c2: C_}).rhs
+    sol_bar2 = F_*exp(I*k_s*x)
     
     # Derivatives of solutions.
     dsol_bar1 = diff(sol_bar1, x)
@@ -1166,81 +1121,67 @@ if "p2.33" in sets.flow:
     dsol_bar2 = diff(sol_bar2, x)
     
     # Boundary conditions.
-    #eq_bc1 = Eq(sol_well.subs(x, 0), sol_bar1.subs(x, 0)).reversed
-    eq_bc1 = Eq(sol_bar1.subs(x,-a), sol_well.subs(x,-a))
-    eq_bc2 = Eq(sol_well.subs(x, a), sol_bar2.subs(x, a))
-    eq_bc_diff1 = Eq(dsol_bar1.subs(x,-a), dsol_well.subs(x,-a))
-    eq_bc_diff2 = Eq(dsol_well.subs(x, a), dsol_bar2.subs(x, a))
+    eq_bc1 = Eq(sol_bar1.subs(x, -a_s), sol_well.subs(x, -a_s))
+    eq_bc2 = Eq(sol_well.subs(x, a_s), sol_bar2.subs(x, a_s))
+    eq_bc_diff1 = Eq(dsol_bar1.subs(x, -a_s), dsol_well.subs(x, -a_s))
+    eq_bc_diff2 = Eq(dsol_well.subs(x, a_s), dsol_bar2.subs(x, a_s))
     
     # -- Matrix Methods --
-    # M[:,1] gives 2nd column of the matrix M.
-    
     # 1. Way, Matrix Method.
     if way_no == 1:
-        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A, B])[0]
-        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C, D])[0]
-        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C, D])[0]
-        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F])[0]
+        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A_, B_])[0]
+        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C_, D_])[0]
+        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C_, D_])[0]
+        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F_])[0]
         
-        (mA, mB, mC) = (Matrix([[A],[B]]),
-                        Matrix([[C],[D]]),
-                        Matrix([F]))
+        (mA, mB, mC) = (Matrix([[A_], [B_]]),
+                        Matrix([[C_], [D_]]),
+                        Matrix([F_]))
     
     # 2. Way, Matrix Method.
     elif way_no == 2: 
-        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A*exp(-I*k*a), B*exp(I*k*a)])[0]
-        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C, D])[0]
-        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C, D])[0]
-        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F*exp(I*k*a)])[0]
+        M1 = linear_eq_to_matrix([eq_bc1.lhs, eq_bc_diff1.lhs], [A_*exp(-I*k_s*a_s), B_*exp(I*k_s*a_s)])[0]
+        M2 = linear_eq_to_matrix([eq_bc1.rhs, eq_bc_diff1.rhs], [C_, D_])[0]
+        M3 = linear_eq_to_matrix([eq_bc2.lhs, eq_bc_diff2.lhs], [C_, D_])[0]
+        M4 = linear_eq_to_matrix([eq_bc2.rhs, eq_bc_diff2.rhs], [F_*exp(I*k_s*a_s)])[0]
         
-        (mA, mB, mC) = (Matrix([[A*exp(-I*k*a)],[B*exp(I*k*a)]]),
-                        Matrix([[C],[D]]),
-                        Matrix([F*exp( I*k*a)]))
+        (mA, mB, mC) = (Matrix([[A_*exp(-I*k_s*a_s)], [B_*exp(I*k_s*a_s)]]),
+                        Matrix([[C_], [D_]]),
+                        Matrix([F_*exp(I*k_s*a_s)]))
         
     # 3. Way, Nonlinear solution method.    
     elif way_no == 3:
         sol = nonlinsolve([eq_bc1.lhs-eq_bc1.rhs,
                            eq_bc_diff1.lhs-eq_bc_diff1.rhs,
                            eq_bc2.lhs-eq_bc2.rhs,
-                           eq_bc_diff2.lhs-eq_bc_diff2.rhs], [A, B, C, D, F])
-        A = simplify(sol.args[0][0])
-        B = simplify(sol.args[0][1])
+                           eq_bc_diff2.lhs-eq_bc_diff2.rhs], [A_, B_, C_, D_, F_])
+        A_ = simplify(sol.args[0][0])
+        B_ = simplify(sol.args[0][1])
     
     if way_no in [1, 2]:
         solA = simplify(simplify((M1**-1))*M2*simplify((M3**-1))*M4*mC)
-        A = solA[0]
-        B = solA[1]
-        #divF_A = (simplify(solA[0]/F))**-1
+        A_ = solA[0]
+        B_ = solA[1]
     
     # -- Reflection and Transmission --
-    divB_A = simplify(B/A)
-    divB_A2 = rcollect(divB_A, exp(-2*I*a*k))
-    divF_A = simplify(F/A)
-    R = simplify(divB_A*conjugate(divB_A).subs(conjugate(k),k)) # R=|B/A|^2
-    T = simplify(divF_A*conjugate(divF_A).subs(conjugate(k),k)) # T=|F/A|^2
-    R = collect(R, cos(4*a*l))
-    T = collect(T, cos(4*a*l))
+    divB_A = simplify(B_/A_)
+    divB_A2 = rcollect(divB_A, exp(-2*I*a_s*k_s))
+    divF_A = simplify(F_/A_)
+    R_coeff = simplify(divB_A*conjugate(divB_A).subs(conjugate(k_s), k_s)) # R=|B/A|^2
+    T_coeff = simplify(divF_A*conjugate(divF_A).subs(conjugate(k_s), k_s)) # T=|F/A|^2
+    R_coeff = simplify(R_coeff.rewrite(cosh))
+    T_coeff = simplify(T_coeff.rewrite(cosh))
     
-    R_vs_En = simplify(R.subs(sub_k_rev).subs(sub_l_rev))
-    T_vs_En = simplify(T.subs(sub_k_rev).subs(sub_l_rev))
+    R_vs_En = simplify(R_coeff.subs(sub_k_rev).subs(sub_l_rev))
+    T_vs_En = simplify(T_coeff.subs(sub_k_rev).subs(sub_l_rev))
     NR_vs_En = simplify(R_vs_En.subs(sub_num))
     NT_vs_En = simplify(T_vs_En.subs(sub_num))
     
-    # Maximum transmission values
-    # maxE = solve(T_vs_En-1, En)
-    
-    """
-    T = Abs(divF_A)**2 does not work due to improper assumption module.
-    facts = Q.nonzero(A), Q.nonzero(a)
-    with assuming(*facts):
-    Does not work.
-    """
-    
-    pprints("The Finite Square Well",
+    pprints("The Finite Barrier",
             "--- Solution of Schrödinger equations ---",
-            "Left barrier", eq_bar1,
-            "Quantum well", eq_well,
-            "Right barrier", eq_bar2,
+            "Left region", eq_bar1,
+            "Barrier region", eq_well,
+            "Right region", eq_bar2,
             "Substitutions", sub_l, sub_k,
             "After substitutions", eq_bar1_sub, eq_well_sub, eq_bar2_sub,
             
@@ -1262,18 +1203,18 @@ if "p2.33" in sets.flow:
             "Continuity Conditions; eq_bc2, eq_bc_diff2 -> M3*B = M4*F",
             "{0}*{1}={2}*{3}".format(M3, mB, M4, mC),
             
-            "A=",mA, "B=",mB, "C=",mC,
-            "M1=",M1, "M2=",M2, "M3=",M3, "M4=",M4,
+            "A=", mA, "B=", mB, "C=", mC,
+            "M1=", M1, "M2=", M2, "M3=", M3, "M4=", M4,
             "A = M1^-1*M2*B",
             "B = M3^-1*M4*F",
             "=> A = M1^-1*M2*M3^-1*M4*F",
             output_style="display")
         
     pprints("--- Reflection and Transmission ---",
-             "B/A",divB_A, "or", divB_A2,
-             "F/A",divF_A,
-             "R=|B/A|^2=",R,
-             "T=|F/A|^2=",T,
+             "B/A", divB_A, "or", divB_A2,
+             "F/A", divF_A,
+             "R=|B/A|^2=", R_coeff,
+             "T=|F/A|^2=", T_coeff,
              "R(E)=", R_vs_En,
              "T(E)=", T_vs_En,
              "hbar=1, V0=1 case:",
@@ -1285,24 +1226,23 @@ if "p2.33" in sets.flow:
               output_style="display")
     
     print("Fig. 2.19, Transmission, reflection coefficients as a function of energy.")
-    plot_sympfunc([NT_vs_En, NR_vs_En], (0.01,0.99,301), plabels=["T","R"], 
+    plot_sympfunc([NT_vs_En, NR_vs_En], (0.01, 0.99, 301), plabels=["T","R"], 
                   xlabel="$E$", ylabel="$T,R$")
 
 
 ####---> p2.38
 if "p2.38" in sets.flow:
-    # Salih Yeşil
-    [n,m,w,x,a] = symbols('n m omega x a', real=True, positive=True)
+    [n_s,m_s,w_s,a_s] = symbols('n m omega a', real=True, positive=True)
     pm = Symbol(u'±')
     
-    a_new = 2*a
-    E_n = lambda n: (n**2 * pi**2 * hbar**2)/(2*m*a_new**2)
-    Psi = lambda n: sqrt(2/a) * sin(n*pi*x/a)
-    Psi_n = lambda n: sqrt(2/a_new) * sin(n*pi*x/a_new)
-    C_n = lambda n: (sqrt(2)/a) * integrate((sin(pi*x/a) * sin(n*pi*x/a_new)), (x, 0, a))
-    codd = pm*(4*sqrt(2)/(pi*(n**2-4)))
-    integral = sin(pi*x/a) * (-hbar**2 / (2*m)) * diff((sin(pi*x/a)),x,2)
-    H = (2/a) * integrate(integral, (x,0,a))
+    a_new = 2*a_s
+    E_n_fn = lambda n_val: (n_val**2 * pi**2 * hbar**2)/(2*m_s*a_new**2)
+    Psi_orig = lambda n_val: sqrt(2/a_s) * sin(n_val*pi*x/a_s)
+    Psi_new = lambda n_val: sqrt(2/a_new) * sin(n_val*pi*x/a_new)
+    C_n = lambda n_val: (sqrt(2)/a_s) * integrate((sin(pi*x/a_s) * sin(n_val*pi*x/a_new)), (x, 0, a_s))
+    codd = pm*(4*sqrt(2)/(pi*(n_s**2-4)))
+    integral = sin(pi*x/a_s) * (-hbar**2 / (2*m_s)) * diff((sin(pi*x/a_s)),x,2)
+    H_exp = (2/a_s) * integrate(integral, (x,0,a_s))
     
     pprints("p2.38",
             "a)",
@@ -1311,52 +1251,33 @@ if "p2.38" in sets.flow:
             "if n is odd:", codd, 
             "if n is 2:", C_n(2), 
             "And probability of getting E_n is P_n = (C_n)^2",
-            "Most probable is E_2 = ", E_n(2),
+            "Most probable is E_2 = ", E_n_fn(2),
             "Probability is P_2 = ", C_n(2)**2,
-            "b)"
-            "The next most probable is E_1 = ", E_n(1),
+            "b)",
+            "The next most probable is E_1 = ", E_n_fn(1),
             "Probability is P_1 = ", C_n(1)**2, (C_n(1)**2).evalf(),
             "c)",
-            "<H> = ", H,
+            "<H> = ", H_exp,
             "Same as before",
             output_style="display")
 
 
 ####---> p2.41
 
-####---> p2.41 todo
+####---> p2.41
 if "p2.41" in sets.flow:
-    # --- 2.41 todo check 
+    # --- 2.41 ---
     # a)
-    A = Symbol('A', real=True, positive=True)
-    w = Symbol('w', real=True, positive=True)
-    psi = A*(1-2*sqrt(m*w/hbar)*x)**2*exp(-m*w*x**2/(2*hbar))
-    psi = Wavefunction(psi, x)
-    normconst = solve(psi.norm-1, A)
-    npsi = psi.subs({A:normconst})
-    H = DifferentialOperator(-hbar**2/(2*m)*Derivative(f(x),x,2) + 1/2*m*w*x**2, f(x))
-    H_npsi = qapply(H*npsi)
-    cnpsi_H_npsi = conjugate(npsi.expr)*H_npsi.expr
-    expH = integrate(cnpsi_H_npsi, (x,-oo,oo))
-
-    """
-        b)
-        # Eq. 2.103
-        .subs({k:k/(2*pi)} is necessary because sympy's Fourier transformation 
-        is formally different than the Fourier transformation given in the book.
-
-        psi_k = fourier_transform(1/sqrt(2*pi)*npsi.expr, x, k).subs({k:k/(2*pi)})
-        # Eq. 2.100
-        psi_xt = inverse_fourier_transform(1/sqrt(2*pi)*psi_k*exp(-I*hbar*(k**2)*t/(2*m)), k, x).subs({x:x/(2*pi)})
-        psi_xt = simplify(psi_xt)
-         
-        psi_k2 = simplify(1/sqrt(2*pi)*integrate(npsi.expr*exp(-I*k*x),(x,-oo, oo)))
-        psi_xt2 = simplify(1/sqrt(2*pi)*integrate(psi_k2*exp(I*(k*x-hbar*(k**2)*t/(2*m))),(k,-oo, oo)))
-         
-        c)
-        #psi_xt_sub1 = psi_xt.subs({2*hbar*a*t:theta*m})
-        norm2 = simplify(Wavefunction(psi_xt, x).prob())
-    """
+    [A_s, m_s, w_s] = symbols('A m omega', real=True, positive=True)
+    psi_expr = A_s*(1-2*sqrt(m_s*w_s/hbar)*x)**2*exp(-m_s*w_s*x**2/(2*hbar))
+    psi = Wavefunction(psi_expr, x)
+    norm2 = simplify(integrate(expand(conjugate(psi_expr)*psi_expr), (x, -oo, oo)))
+    normconst = solve(Eq(norm2, 1), A_s)[0]
+    npsi = Wavefunction(psi_expr.subs({A_s:normconst}), (x, -oo, oo))
+    H_op = DifferentialOperator(-hbar**2/(2*m_s)*Derivative(f(x),x,2) + S(1)/2*m_s*w_s**2*x**2*f(x), f(x))
+    H_npsi = qapply(H_op*npsi)
+    cnpsi_H_npsi = expand(conjugate(npsi.expr)*H_npsi.expr)
+    expH = simplify(integrate(cnpsi_H_npsi, (x,-oo,oo)))
 
     pprints("\n p2.41: Time evolution of harmonic oscillator.",
             "psi=", psi,
@@ -1364,43 +1285,13 @@ if "p2.41" in sets.flow:
             "npsi=", npsi,
             "npsi.expr=", npsi.expr,
             "normalization constant=", normconst,
-            "normalization check=", npsi.norm,
-            
-            "H=", H,
-            "H.function=", H.function,
-            "H.variables=", H.variables,
-            
+            "H=", H_op,
+            "H.function=", H_op.function,
+            "H.variables=", H_op.variables,
             "qapply(H*npsi)=", H_npsi,
-            "<psi|H|psi>=",
-            "cnpsi_H_npsi=conjugate(npsi.expr)*H_npsi.expr=", cnpsi_H_npsi,
-            "expH=integrate(cnpsi_H_npsi,(x,0,L))=", expH,
-            "simplify(expH)=", simplify(expH),
-            "todo gives different result than 73/50*hbar*w"
-            "expH.evalf()=", simplify(expH).evalf(),
-            
+            "<psi|H|psi>=", expH,
+            "expH.evalf()=", expH.evalf(),
             "b) todo",
-#            "Use npsi->2.103->2.100",
-#            "npsi->2.103",
-#            "psi_k = psi_k2",
-#            "psi_k=",psi_k,
-#            "psi_k2=",psi_k2,
-#            "npsi->2.103->2.100",
-#            "psi_xt2=",psi_xt2,
-#            "psi_xt=",psi_xt,
-#            
-#            "c)",
-#            #"psi_xt_sub1=",psi_xt_sub1,
-#            "|psi_xt|^2=",norm2.expr,
-#            "Plotting graphics: todo"
-#            
-#            "d)",
-#            "<x>=",libquantum.expX(psi_xt),
-#            "<p>=",libquantum.expP(psi_xt),
-#            "<x^2>=",libquantum.expX2(psi_xt),
-#            "<p^2>=","libquantum.expP2(psi_xt) difficult",
-#            "sigmaX=",simplify(sigmaX(psi_xt)),
-#            "sigmaP=",simplify(sigmaP(psi_xt)),
-
             output_style="display"           
             )
 
@@ -1408,13 +1299,11 @@ if "p2.41" in sets.flow:
 
 ####---> ch2.3.2
 if "ch2.3.2" in sets.flow:
-    # --- ch2.3.2 todo solve diff eq.
-    [En,m,w] = symbols('En m w', real=True, positive=True)
-    fV = S(1)/2*m*w**2*x**2 # or 
-    fV = Rational(1,2)*m*w**2*x**2
-    schEq = oqmec.SchrodingerEq_Time_Independent.xreplace({Psi:psix,V:fV})
-    # schEq = libquantum.schrodingerEq(psi, fV, En, ptype="plus")
-    solschEq = dsolve(schEq, psix) 
+    # --- ch2.3.2 solve diff eq.
+    [En_s,m_s,w_s] = symbols('En m w', real=True, positive=True)
+    fV = Rational(1,2)*m_s*w_s**2*x**2
+    schEq = oqmec.SchrodingerEq_Time_Independent.xreplace({oqmec.Psi:psix, oqmec.V:fV, En():En_s})
+    solschEq = dsolve(schEq, psix, hint='2nd_power_series_ordinary', n=6)
     pprints(
         "p2.3.2: Analytic Method (Harmonic Oscillator)",
         "Schrödinger Equation=", schEq,
@@ -1443,11 +1332,11 @@ if "ch2.3.2" in sets.flow:
 ####---> p3.22
 if "p3.22" in sets.flow:
     (one, two, three) = (Ket(1), Ket(2), Ket(3))
-    a = I*one - 2*two - I*three    
-    b = I*one + 2*three
-    # A = Operator(qapply(a*Dagger(b))) alternative
-    # A = |a><b|
-    A = OuterProduct(a, Dagger(b))
+    ket_a = I*one - 2*two - I*three    
+    ket_b = I*one + 2*three
+    # op_A = Operator(qapply(ket_a*Dagger(ket_b))) alternative
+    # op_A = |a><b|
+    op_A = OuterProduct(ket_a, Dagger(ket_b))
     
     MA =[]
     strMA=[]
@@ -1456,7 +1345,7 @@ if "p3.22" in sets.flow:
         strrow = []
         for j in range(1,4): # Iteration over columns
             strrow.append("<{0}|A|{1}>".format(i,j))
-            row.append(qapply(Bra(i)*A*Ket(j))) # <i|A|j>
+            row.append(qapply(Bra(i)*op_A*Ket(j))) # <i|A|j>
         MA.append(row)
         strMA.append(strrow)
     
@@ -1464,19 +1353,19 @@ if "p3.22" in sets.flow:
         
     pprints("p3.22:","",
             "[i  for i in range(1,4)]=", [i  for i in range(1,4)],
-            "|a>=", a,
-            "<b|=", b,
+            "|a>=", ket_a,
+            "<b|=", ket_b,
             "a)",
-            "<a|=", Dagger(a),
-            "<b|=", Dagger(b),
+            "<a|=", Dagger(ket_a),
+            "<b|=", Dagger(ket_b),
             
             "b)",
-            "<a|b>=", qapply(Dagger(a)*b),
-            "<b|a>=", qapply(Dagger(b)*a),
-            "<b|a>=<a|b>*", Dagger(qapply(Dagger(a)*b)),
+            "<a|b>=", qapply(Dagger(ket_a)*ket_b),
+            "<b|a>=", qapply(Dagger(ket_b)*ket_a),
+            "<b|a>=<a|b>*", Dagger(qapply(Dagger(ket_a)*ket_b)),
             
             "b)",
-            "A=|a><b|=", A,
+            "A=|a><b|=", op_A,
             
             "c)",
             "MA", MA,
@@ -1491,54 +1380,57 @@ if "p3.22" in sets.flow:
 
 #######---> p3.30
 if "p3.30" in sets.flow:
-    [A,a] = symbols('A a', real=True, positive=True)
-    p = symbols('p', real=True)
+    [A_s,a_s] = symbols('A a', real=True, positive=True)
+    p_s = symbols('p', real=True)
+    p_pos = Symbol('p_pos', real=True, positive=True)
     
     # Position space calculations.
-    f = A/(x**2+a**2)
-    psi = Wavefunction(f, (x, -oo, oo))
+    f_expr = A_s/(x**2+a_s**2)
+    psi = Wavefunction(f_expr, (x, -oo, oo))
     npsi = psi.normalize()
-    solA = solve(psi.norm**2-1, A)
-    expX = libquantum.expX(npsi)
-    expX2 = libquantum.expX2(npsi)
-    sigmaX = libquantum.sigmaX(npsi)
+    solA = solve(psi.norm**2-1, A_s)
+    expX = integrate(conjugate(npsi.expr)*x*npsi.expr, (x, -oo, oo))
+    expX2 = integrate(conjugate(npsi.expr)*x**2*npsi.expr, (x, -oo, oo))
+    sigmaX = simplify(sqrt(expX2 - expX**2))
     
-    # Momentum space calculations.
-    phi = libquantum.xp_transform(npsi)
-    wfphi = Wavefunction(phi, (p, -oo, oo))
-    expP = libquantum.expP(wfphi)
-    expP2 = libquantum.expP2(wfphi)
-    sigmaX = libquantum.sigmaX(wfphi)
-    sigmaP = libquantum.sigmaP(wfphi)
-    sigmaXsigmaP = libquantum.sigmaXsigmaP(wfphi)
+    # Momentum space calculations (even cosine transform preserves Abs(p)).
+    phi = simplify(sqrt(2/(pi*hbar)) * integrate(cos(p_pos*x/hbar)*npsi.expr, (x, 0, oo))).subs(p_pos, Abs(p_s))
+    wfphi = Wavefunction(phi, (p_s, -oo, oo))
+    phi_pos = phi.subs(Abs(p_s), p_pos)
+    phi_norm = simplify(sqrt(2 * integrate(conjugate(phi_pos)*phi_pos, (p_pos, 0, oo))))
+    expP = simplify(integrate(conjugate(phi_pos)*p_pos*phi_pos, (p_pos, 0, oo)) -
+                    integrate(conjugate(phi_pos)*p_pos*phi_pos, (p_pos, 0, oo)))
+    expP2 = simplify(2 * integrate(conjugate(phi_pos)*p_pos**2*phi_pos, (p_pos, 0, oo)))
+    sigmaP = simplify(sqrt(expP2 - expP**2))
+    sigmaXsigmaP = simplify(sigmaX * sigmaP)
     
     pprints("p3.30:","",
             "Fourier Transforms, Change of Basis from Position Space to Momentum Space",
             "a)",
             "Wavefunction in position space=",
-            "\psi(x,0)=", psi,
+            r"\psi(x,0)=", psi,
             "A=", solA,
-            "normalized \psi(x,0)=", npsi,
+            r"normalized \psi(x,0)=", npsi,
             
             "b)",
             "<x>=", expX,
             "<x^2>=", expX2,
-            "sigmaX=\Delta x=", sigmaX,
+            r"sigmaX=\Delta x=", sigmaX,
             
             "c)",
             "Wavefunction in momentum space",
-            "\phi(p,0)=", phi,
-            "Norm of \phi(p,0)=", wfphi.norm,
+            r"\phi(p,0)=", phi,
+            r"Norm of \phi(p,0)=", phi_norm,
             
             "d)",
             "at t=0,",
             "<p>=", expP,
             "<p^2>=", expP2, 
-            "<sigmaP>=\Delta p=", sigmaP,
+            r"<sigmaP>=\Delta p=", sigmaP,
             
             "e)",
             "Checking the Heisenberg uncertainty principle for this state.",
-            "\Delta x \Delta p=", 
+            r"\Delta x \Delta p=", sigmaXsigmaP,
             
             output_style="display"        
             ) 
@@ -1550,7 +1442,7 @@ if "p3.30" in sets.flow:
 if "p4.1" in sets.flow:
     [xop, yop, zop] = [XOp(), YOp(), ZOp()]
     pxop = PxOp()
-    pyop = libquantum.PyOp()
+    pyop = HermitianOperator('Py')
     
     com_xy = Commutator(xop, yop)
     com_xop_pxop = Commutator(xop, pxop)
@@ -1590,29 +1482,28 @@ if "p4.1" in sets.flow:
 
 ####---> e4.1 Infinite Spherical Well
 if "e4.1" in sets.flow:
-    [l,k,r,m,C1] = symbols('l k r m C1', real=True, positive=True)
-    En = Symbol('E_n', real = True, positive = True)
-    u = Function('u')(r)
+    [l_s,k_s,r_s,m_s,C1_s] = symbols('l k r m C1', real=True, positive=True)
+    En_s = Symbol('E_n', real = True, positive = True)
+    u = Function('u')(r_s)
     
-    sub_k = {k:sqrt(2*m*En)/hbar}
-    diffEq = Eq(u.diff(r,2), (l*(l+1)/r**2 - k**2)*u)
+    sub_k = {k_s:sqrt(2*m_s*En_s)/hbar}
+    diffEq = Eq(u.diff(r_s,2), (l_s*(l_s+1)/r_s**2 - k_s**2)*u)
     sol_u = dsolve(diffEq, u, check=True)
     sol_u2 = sol_u.rewrite(jn)
     
-    u3 = lambdify((r, l), sol_u2.rhs, modules='sympy')
-    u4 = sqrt(r)*(sqrt(2)*C1*sqrt(k)*sqrt(r)*jn(sqrt(l*(l + 1) + 0.25) - 0.5, k*r)/sqrt(pi))
-    u4 = lambdify((r, l), u4, modules='sympy')
+    u3 = lambdify((r_s, l_s), sol_u2.rhs, modules='sympy')
+    u4 = sqrt(r_s)*(sqrt(2)*C1_s*sqrt(k_s)*sqrt(r_s)*jn(sqrt(l_s*(l_s + 1) + 0.25) - 0.5, k_s*r_s)/sqrt(pi))
+    u4 = lambdify((r_s, l_s), u4, modules='sympy')
     
-    def fEn(l,n):
+    def fEn(l_val,n_val):
         """
-        l = l number,
-        n = # of zeros
+        l_val = l number,
+        n_val = # of zeros
         """
         res = []
-        zeros = jn_zeros(l,n)
-        for i in range(n):
-            # print(hbar**2*zeros[i]/(2*m*a**2))
-            res.append(hbar**2*zeros[i]/(2*m*a**2))
+        zeros = jn_zeros(l_val,n_val)
+        for i in range(n_val):
+            res.append(hbar**2*zeros[i]/(2*m_s*a**2))
         return(res)
     
     print("Spherical Bessel Function of order l, jn_l(l,x)")
@@ -1632,7 +1523,7 @@ if "e4.1" in sets.flow:
             "u(r,l)=", sol_u,
             "u(r,l)=", sol_u2,
             "u(r,l)=", u3,
-            "After appying r=a => u(a,l)=0 boundary condition, in the solution Neumann function part must vanish",  u4(r,l),
+            "After appying r=a => u(a,l)=0 boundary condition, in the solution Neumann function part must vanish",  u4(r_s,l_s),
             "Energy eigenvalues= E(0,3)=", fEn(0,3),
             output_style="display")
     
@@ -1655,15 +1546,18 @@ if "ch4.2" in sets.flow:
             "oqmec.exp_fxSph(1/r^2).doit()", exp_invr2.doit())
 
     # Mathematica Client
-    from wolframclient.evaluation import WolframLanguageSession
-    from wolframclient.language import wl, wlexpr
-    from sympy.parsing.mathematica import parse_mathematica
-    
-    oqmec.Psi = oqmec.hydrogen.psi_sy(n,0,0).rhs
-    expinvr = oqmec.exp_fxSphR(1/r).rhs
-    session = WolframLanguageSession()
-    math_expr = wlexpr(mathematica_code(expinvr))
-    pprints("<1/r>", math_expr)
+    try:
+        from wolframclient.evaluation import WolframLanguageSession
+        from wolframclient.language import wl, wlexpr
+        from sympy.parsing.mathematica import parse_mathematica
+        
+        oqmec.Psi = oqmec.hydrogen.psi_sy(n,0,0).rhs
+        expinvr = oqmec.exp_fxSphR(1/r).rhs
+        session = WolframLanguageSession()
+        math_expr = wlexpr(mathematica_code(expinvr))
+        pprints("<1/r>", math_expr)
+    except ImportError:
+        print("wolframclient is not installed; skipping Mathematica evaluation.")
 
 ####--->  4.2.1 The Radial Wave Function
 
@@ -1672,7 +1566,7 @@ if "ch4.2" in sets.flow:
 ####---> chp4.2.1
 if "ch4.2.1" in sets.flow:
     [a0, c0, epsilon_0, m_e, e] = symbols("a0 c0 epsilon_0 m_e e")
-    n, l, m, r, phi, theta, Z = S(n), S(l), S(m), S(r), S(phi), S(theta), S(Z)
+    n_sym, l_sym, m_sym = symbols("n l m")
     a0 = 4*pi*epsilon_0*hbar**2/(m_e*e**2)    # Bohr radius
     
     for i in range(5):
@@ -1682,24 +1576,27 @@ if "ch4.2.1" in sets.flow:
                     output_style="display")
             
     pprints("ch4.2.1",
-            "R_nl=", R_nl(n, l, r, Z=1/a),
+            "R_nl=", R_nl(n_sym, l_sym, r, Z=1/a),
             "R_10=", R_nl(1, 0, r, Z=1/a),
             "R_n0=", [R_nl(i, 0, r, Z=1/a) for i in range(1,4)],
             "R_nl=",
             [[R_nl(i, j, r, Z=1/a) for j in range(i)] for i in range(5)],
             
             "(4.89)",
-            "psi_nlm=", Psi_nlm(n, l, m, r, phi, theta, Z=1/a),
+            "psi_nlm=", Psi_nlm(n_sym, l_sym, m_sym, r, phi, theta, Z=1/a),
             "psi_200=", Psi_nlm(2, 0, 0, r, phi, theta, Z=1/a),
             "psi_200=", simplify(Psi_nlm(2, 0, 0, r, phi, theta, Z=1/a)),
             output_style="display")   
 
 ####---> fig4.4
 
-####---> fig4.4 todo
+####---> fig4.4
 if "fig4.4" in sets.flow:
     # --- fig4.4 Graphs of the first few hydrogen radial wave functions
-    plot_sympfunc([[R_nl(i, j, b*a, Z=1/a).subs({a**(3/2):1}).evalf().subs({b:x}) for j in range(i)] for i in range(1,4)], (0, 18, 100), xlabel="$r/a$", ylabel="$R_{nl}(r)$")
+    r_labels = [f"$R_{{{i}{j}}}$" for i in range(1, 4) for j in range(i)]
+    plot_sympfunc(
+        [R_nl(i, j, b*a, Z=1/a).subs({a:1, b:x}) for i in range(1, 4) for j in range(i)],
+        (0, 18, 100), plabels=r_labels, xlabel=r"$r/a$", ylabel=r"$a^{3/2} R_{nl}(r)$")
     plt.axis([0, 18, -0.2, 0.9])
     annotate = [['10', (1.1, 0.75)],
                  ['20', (0.5, 0.5)],
@@ -1708,7 +1605,9 @@ if "fig4.4" in sets.flow:
                  ['31', (2.3, 0.25)]]
     [plt.annotate(annotate[i][0], xy=annotate[i][1]) for i in range(len(annotate))]
     
-    plot_sympfunc([[R_nl(i, j, r, Z=1/a).subs({a**(3/2):1}).evalf().subs({r/a:x})  for j in range(i)] for i in range(1,4)], (0, 18, 100), xlabel="$r/a$", ylabel="$R_{nl}(r)$")
+    plot_sympfunc(
+        [R_nl(i, j, r, Z=1/a).subs({a:1, r:x}) for i in range(1, 4) for j in range(i)],
+        (0, 18, 100), plabels=r_labels, xlabel=r"$r/a$", ylabel=r"$a^{3/2} R_{nl}(r)$")
     plt.axis([0, 18, -0.2, 0.9])
     annotate = [['10', (1.1, 0.75)],
                  ['20', (0.5, 0.5)],
@@ -1722,9 +1621,10 @@ if "fig4.4" in sets.flow:
 ####---> p4.11
 if "p4.11" in sets.flow:
     # --- 4.11 todo plot psi_nlm
+    n_sym, l_sym, m_sym = symbols("n l m")
     pprints("p4.11",
         "a)",
-        "psi_nlm=", Psi_nlm(n, l, m, r, phi, theta, Z=1/a),
+        "psi_nlm=", Psi_nlm(n_sym, l_sym, m_sym, r, phi, theta, Z=1/a),
         "psi_200=", Psi_nlm(2, 0, 0, r, phi, theta, Z=1/a),
         "psi_200=", simplify(Psi_nlm(2, 0, 0, r, phi, theta, Z=1/a)),
         
@@ -1750,10 +1650,10 @@ if "p4.12" in sets.flow:
 ####---> p4.13
 if "p4.13" in sets.flow:
     # --- 4.13 <psi|r|psi> etc.
-    a = symbols('a', real=True, positive=True)
-    psi100 = Psi_nlm(1, 0, 0, r, phi, theta, Z=1/a)
-    psi211 = Psi_nlm(2, 1, 1, r, phi, theta, Z=1/a)
-    x = r*sin(theta)*cos(phi)
+    a_s = symbols('a', real=True, positive=True)
+    psi100 = Psi_nlm(1, 0, 0, r, phi, theta, Z=1/a_s)
+    psi211 = Psi_nlm(2, 1, 1, r, phi, theta, Z=1/a_s)
+    x_sph = r*sin(theta)*cos(phi)
     
     if sets.use_libphysics:
         oqmec.Psi = psi100
@@ -1766,35 +1666,37 @@ if "p4.13" in sets.flow:
             "<r^n>=", oqmec.exp_fxSph(r**n), oqmec.exp_fxSph(r**n).doit(),
             
             "b)",
-            "<x>=",   oqmec.exp_fxSph(x), oqmec.exp_fxSph(x).doit(),
-            "<x^2>=", oqmec.exp_fxSph(x**2), oqmec.exp_fxSph(x**2).doit(),
+            "<x>=",   oqmec.exp_fxSph(x_sph), oqmec.exp_fxSph(x_sph).doit(),
+            "<x^2>=", oqmec.exp_fxSph(x_sph**2), oqmec.exp_fxSph(x_sph**2).doit(),
             output_style="display")
         
         oqmec.Psi = psi211
         pprints(
             "c)",
             "psi_211=", psi211,
-            "<x>=",   oqmec.exp_fxSph(x), oqmec.exp_fxSph(x).doit(),
-            "<x^2>=", oqmec.exp_fxSph(x**2), oqmec.exp_fxSph(x**2).doit(),
+            "<x>=",   oqmec.exp_fxSph(x_sph), oqmec.exp_fxSph(x_sph).doit(),
+            "<x^2>=", oqmec.exp_fxSph(x_sph**2), oqmec.exp_fxSph(x_sph**2).doit(),
             output_style="display")
         
         
     else:
+        def _exp_sph(psi_fn, expr):
+            return integrate(conjugate(psi_fn)*expr*psi_fn*r**2*sin(theta), (r, 0, oo), (theta, 0, pi), (phi, 0, 2*pi))
         pprints(
             "p4.13",
             "a)",
             "psi_100=", psi100,
-            "<r>=", libquantum.expFspherical(psi100, r),
-            "<r^2>=", libquantum.expFspherical(psi100, r**2),
+            "<r>=", _exp_sph(psi100, r),
+            "<r^2>=", _exp_sph(psi100, r**2),
             
             "b)",
-            "<x>=", libquantum.expFspherical(psi100, x),
-            "<x^2>=", libquantum.expFspherical(psi100, x**2),
+            "<x>=", _exp_sph(psi100, x_sph),
+            "<x^2>=", _exp_sph(psi100, x_sph**2),
             
             "c)",
             "psi_211=", psi211,
-            "<x>=", libquantum.expFspherical(psi211, x),
-            "<x^2>=", libquantum.expFspherical(psi211, x**2),
+            "<x>=", _exp_sph(psi211, x_sph),
+            "<x^2>=", _exp_sph(psi211, x_sph**2),
             output_style="display")
 
 ####---> p4.14
@@ -1803,30 +1705,32 @@ if "p4.13" in sets.flow:
 if "p4.14" in sets.flow:
     # --- 4.14 todo
     psi100 = Psi_nlm(1, 0, 0, r, phi, theta, Z=1/a)
-    p = abs(psi100)**2 * 4 * pi * r**2
+    p_r = abs(psi100)**2 * 4 * pi * r**2
     
     pprints("p4.14",
         "psi_100=", psi100,
-        "p(r)=", p,
-        "dp(r)/dr=", simplify(diff(p, r)),
-        "r=", solve(diff(p, r), r),
+        "p(r)=", p_r,
+        "dp(r)/dr=", simplify(diff(p_r, r)),
+        "r=", solve(diff(p_r, r), r),
         output_style="display")
 
 ####---> p4.15
 
-####---> p4.15 todo
+####---> p4.15
 if "p4.15" in sets.flow:
-    [a, ee, E_2] = symbols('a ee E_2', real=True, positive=True)
+    [a_s, ee, E_2] = symbols('a ee E_2', real=True, positive=True)
     eps0 = symbols("epsilon_0", real=True)
-    sub_a = {a:(4*pi*eps0*hbar**2)/(m*ee**2)}
+    sub_a = {a_s:(4*pi*eps0*hbar**2)/(m*ee**2)}
     sub_exp = {1 - exp(2*I*phi):-2*I*sin(phi)*exp(I*phi)}
-    sub_E_2 = {(4*a*hbar*r - I*t)/(8*a**2*hbar):(I*t*E_2/hbar + hbar*r /(hbar*2*a))}
-    V = -ee**2/(4*pi*eps0*r)
+    sub_E_2 = {(4*a_s*hbar*r - I*t)/(8*a_s**2*hbar):(I*t*E_2/hbar + hbar*r /(hbar*2*a_s))}
+    V_c = -ee**2/(4*pi*eps0*r)
     
-    psi211  = Psi_nlm(2, 1, 1, r, phi, theta, Z=1/a)
-    psi21_1 = Psi_nlm(2, 1, -1, r, phi, theta, Z=1/a)
+    psi211  = Psi_nlm(2, 1, 1, r, phi, theta, Z=1/a_s)
+    psi21_1 = Psi_nlm(2, 1, -1, r, phi, theta, Z=1/a_s)
     psi = 1/sqrt(2)*(psi211 + psi21_1)
-    psi_rt = psi*exp(-I * E_nl(2 , Z=1/a) * t / hbar)
+    psi_rt = psi*exp(-I * E_nl(2 , Z=1/a_s) * t / hbar)
+    oqmec.Psi = psi
+    expV = oqmec.exp_fxSph(V_c).doit()
     
     pprints(
         "\n p4.15",
@@ -1834,10 +1738,10 @@ if "p4.15" in sets.flow:
         "psi(r,t)=", simplify(simplify(psi_rt).subs(sub_exp)).subs(sub_E_2),
         
         "b)",
-        "V=", V,
+        "V=", V_c,
         "psi=", psi,
-        "<V>=", libquantum.expFspherical(psi, V),
-        "<V>=", libquantum.expFspherical(psi, V).subs(sub_a),
+        "<V>=", expV,
+        "<V>=", expV.rhs.subs(sub_a),
         output_style="display")
 
 ####--->  4.2.2 The Spectrum of Hydrogen
@@ -1856,7 +1760,7 @@ if "ch4.3.1" in sets.flow:
     Overview of operators, basis and representations in QM.
     todo: [Lx, Ly] = i*hbar*Lz could not be completed.
     """
-    C = CoordSys3D('C')    
+    C_coord = CoordSys3D('C')    
     [p_x, p_y, p_z] = symbols('p_x p_y p_z')
     
     psiX = Wavefunction(x, x)
@@ -1867,12 +1771,12 @@ if "ch4.3.1" in sets.flow:
     P_y = DifferentialOperator(-I*hbar*Derivative(f(y), y, 1, evaluate=True), f(y))
     P_z = DifferentialOperator(-I*hbar*Derivative(f(z), z, 1, evaluate=True), f(z))
     
-    r = C.x*C.i + C.y*C.j + C.z*C.k
-    p = p_x*C.i + p_y*C.j + p_z*C.k
-    L = r.cross(p)  
-    L_x = (L.dot(C.i)).subs({p_y:P_y, p_z:P_z})
-    L_y = (L.dot(C.j)).subs({p_z:P_z, p_x:P_x})
-    L_z = (L.dot(C.k)).subs({p_x:P_x, p_y:P_y})
+    r_vec = C_coord.x*C_coord.i + C_coord.y*C_coord.j + C_coord.z*C_coord.k
+    p_vec = p_x*C_coord.i + p_y*C_coord.j + p_z*C_coord.k
+    L_vec = r_vec.cross(p_vec)  
+    L_x = (L_vec.dot(C_coord.i)).subs({p_y:P_y, p_z:P_z})
+    L_y = (L_vec.dot(C_coord.j)).subs({p_z:P_z, p_x:P_x})
+    L_z = (L_vec.dot(C_coord.k)).subs({p_x:P_x, p_y:P_y})
     L2 = qapply(L_x*L_x).doit() + qapply(L_y*L_y).doit() + qapply(L_z*L_z).doit()
     Lplus = L_x + I*L_y
     Lmin = L_x - I*L_y
@@ -1882,7 +1786,7 @@ if "ch4.3.1" in sets.flow:
         return(res)
     
     pprints("ch4.3.1",
-            "Overview of operators, basis and representations in QM."
+            "Overview of operators, basis and representations in QM.",
             "represent(P_x, basis=X)", represent(P_x, basis=X),
             "qapply(P_x*psiX).doit().expr=", qapply(P_x*psiX).doit().expr,
             "L_x=", L_x,
@@ -1913,27 +1817,28 @@ if "ch4.3.1" in sets.flow:
 
 ####---> ch4.4
 if "ch4.4" in sets.flow:
-    n = sin(theta)*cos(phi)*C.i + sin(theta)*sin(phi)*C.j + cos(theta)*C.k
-    nx, ny, nz = [n.components[C.i], n.components[C.j], n.components[C.k]] 
+    n_vec = sin(theta)*cos(phi)*C.i + sin(theta)*sin(phi)*C.j + cos(theta)*C.k
+    nx, ny, nz = [n_vec.components[C.i], n_vec.components[C.j], n_vec.components[C.k]] 
     display(Math(r"n_x="), nx)
-    pprints(Eq(var('n_x'), nx),
-            Eq(var('n_y'), ny),
-            Eq(var('n_z'), nz))
+    pprints(Eq(Symbol('n_x'), nx),
+            Eq(Symbol('n_y'), ny),
+            Eq(Symbol('n_z'), nz))
     
     Sv = oqmec.Sx.rhs*C.i + oqmec.Sy.rhs*C.j + oqmec.Sz.rhs*C.k
-    Sn1 = Sv.dot(n)
-    Sn = trigsimp(Sv.dot(n).doit())
-    display(n, Sv, Sn1, Sn)
+    Sn1 = Sv.dot(n_vec)
+    Sn = trigsimp(Sv.dot(n_vec).doit())
+    display(n_vec, Sv, Sn1, Sn)
 
+    lam_eig = Symbol('lambda')
     Sn.eigenvals()
-    det(Sn-l*eye(2))
-    solve(det(Sn-l*eye(2)), l)
+    det(Sn-lam_eig*eye(2))
+    solve(det(Sn-lam_eig*eye(2)), lam_eig)
 
     l1 = ((oqmec.Sx.rhs.doit()*nx)**2).eigenvals()
     l2 = ((oqmec.Sy.rhs.doit()*ny)**2).eigenvals()
     l3 = ((oqmec.Sz.rhs.doit()*nz)**2).eigenvals()
-    l = sqrt(simplify(list(l1.keys())[0] + list(l2.keys())[0] + list(l3.keys())[0]))
-    display(l1, l2, l3, l)
+    lam_sum = sqrt(simplify(list(l1.keys())[0] + list(l2.keys())[0] + list(l3.keys())[0]))
+    display(l1, l2, l3, lam_sum)
 
     display((oqmec.Sx.rhs.doit()*nx)**2,
             (oqmec.Sy.rhs.doit()*ny)**2,
@@ -1942,19 +1847,19 @@ if "ch4.4" in sets.flow:
     l1 = solve(det((oqmec.Sx.rhs.doit()*nx)**2 - S('l1')*eye(2)), S('l1'))
     l2 = solve(det((oqmec.Sy.rhs.doit()*ny)**2 - S('l2')*eye(2)), S('l2'))
     l3 = solve(det((oqmec.Sz.rhs.doit()*nz)**2 - S('l3')*eye(2)), S('l3'))
-    l = sqrt(l1[0] + l2[0] + l3[0])
-    ls = simplify(l)
-    display(l1, l2, l3, l, ls)
+    lam_sum2 = sqrt(l1[0] + l2[0] + l3[0])
+    ls = simplify(lam_sum2)
+    display(l1, l2, l3, lam_sum2, ls)
 
     Sn2 = (oqmec.Sx.rhs.doit()*nx)**2 + (oqmec.Sy.rhs.doit()*ny)**2 + (oqmec.Sz.rhs.doit()*nz)**2
     display("Output with display",
             Math(r'S_n^2='), Sn2, 
-            Eq(var('S_n^2'), UnevaluatedExpr(Sn2)), 
+            Eq(Symbol('S_n^2'), UnevaluatedExpr(Sn2)), 
             "Eigenvalues of Sn^2=", Sn2.eigenvals(),
             "Root of Eigenvalues of Sn^2=", sqrt(Sn2.eigenvals().popitem()[0]))
     pprints("Output with pprints",
             Math(r'S_n^2='), Sn2, 
-            Eq(var('S_n^2'), UnevaluatedExpr(Sn2)), 
+            Eq(Symbol('S_n^2'), UnevaluatedExpr(Sn2)), 
             "Eigenvalues of Sn^2=", Sn2.eigenvals(),
             "Root of Eigenvalues of Sn^2=", sqrt(Sn2.eigenvals().popitem()[0]))
 
@@ -1973,7 +1878,7 @@ if "ch4.4.1" in sets.flow:
     class SzOp(Operator):
         pass
     
-    Sz = SzOp('Sz')
+    Sz_op = SzOp('Sz')
     up = SzUpKet('up')
     down = SzDownKet('down')
     
@@ -2018,11 +1923,11 @@ if "ch4.4.1" in sets.flow:
             "sigma_z", Pauli(3), oqmec.sigmaz,
             
             "Hand-made codes",
-            "Sz = SzOp('Sz')=", Sz,
+            "Sz = SzOp('Sz')=", Sz_op,
             "up = SzUpKet('up')=", up,
             "down = SzDownKet('down')=", down,
-            "represent(up, basis=Sz)=",   represent(up, basis=Sz),
-            "represent(down, basis=Sz)=", represent(down, basis=Sz),
+            "represent(up, basis=Sz)=",   represent(up, basis=Sz_op),
+            "represent(down, basis=Sz)=", represent(down, basis=Sz_op),
             output_style = "display")
 
 ####---> e4.2
@@ -2037,16 +1942,16 @@ if "e4.2" in sets.flow:
     
     todo put into library.
     """
-    X = 1/sqrt(6)*Matrix([1+I,2])
+    X_state = 1/sqrt(6)*Matrix([1+I,2])
     coeffs = Matrix([a,b])
     
     (eigvecSx, eigvalSx) = represent(Jx).diagonalize(normalize=True)
     (eigvecSy, eigvalSy) = represent(Jy).diagonalize(normalize=True)
     (eigvecSz, eigvalSz) = represent(Jz).diagonalize(normalize=True)
     
-    probampX = eigvalSx.inv()*eigvecSx.inv()*represent(Jx)*X
-    probampY = eigvalSy.inv()*eigvecSy.inv()*represent(Jy)*X
-    probampZ = eigvalSz.inv()*eigvecSz.inv()*represent(Jz)*X
+    probampX = eigvalSx.inv()*eigvecSx.inv()*represent(Jx)*X_state
+    probampY = eigvalSy.inv()*eigvecSy.inv()*represent(Jy)*X_state
+    probampZ = eigvalSz.inv()*eigvecSz.inv()*represent(Jz)*X_state
     
     (probSx, probSy, probSz)  = (Matrix([Abs(probampX[0])**2,
                                          Abs(probampX[1])**2]),
@@ -2056,11 +1961,11 @@ if "e4.2" in sets.flow:
                                          Abs(probampZ[1])**2]))
     
     pprints("e4.2 Spin 1/2 particle",
-            "X=", X,
+            "X=", X_state,
             
-            "<Sx>=<Xdagger Sx X>=", simplify(Dagger(X)*represent(Jx)*X),
-            "<Sy>=<Xdagger Sy X>=", simplify(Dagger(X)*represent(Jy)*X),
-            "<Sz>=<Xdagger Sz X>=", simplify(Dagger(X)*represent(Jz)*X),
+            "<Sx>=<Xdagger Sx X>=", simplify(Dagger(X_state)*represent(Jx)*X_state),
+            "<Sy>=<Xdagger Sy X>=", simplify(Dagger(X_state)*represent(Jy)*X_state),
+            "<Sz>=<Xdagger Sz X>=", simplify(Dagger(X_state)*represent(Jz)*X_state),
             
             "Eigenvalues -> Probability Amplitudes",
             "{0}->{1}={2}".format(eigvalSz, coeffs, probampZ),
@@ -2087,16 +1992,17 @@ if "p4.27" in sets.flow:
     Electron spin
     """
     # a)
-    A = Symbol('A', real=True)
-    X = A*Matrix([3*I,4])
-    prod = Dagger(X)*X
-    solA = solve(Eq(prod[0], 1), A)[1]
-    normX = X.subs({A:solA})
+    A_s = Symbol('A', real=True)
+    X_state = A_s*Matrix([3*I,4])
+    prod = Dagger(X_state)*X_state
+    solA = solve(Eq(prod[0], 1), A_s)[1]
+    normX = X_state.subs({A_s:solA})
     
     # b)
+    jx_rep = represent(Jx)
     with evaluate(False):
         display(x/x)
-        display(Dagger(normX)*Jx*normX)
+    display(MatMul(Dagger(normX), jx_rep, normX, evaluate=False))
         
     expSx  = simplify(Dagger(normX)*represent(Jx)*normX)[0]
     expSx2 = simplify(Dagger(normX)*represent(Jx*Jx)*normX)[0]
@@ -2112,7 +2018,7 @@ if "p4.27" in sets.flow:
     
     pprints("p4.27 Electron spin",
             "Electron",
-            "X=", X,
+            "X=", X_state,
             "a)",
             "Xdagger*X", prod,
             "A=", solA,
@@ -2159,7 +2065,7 @@ if "e4.3" in sets.flow:
     E1,E2 = [H.eigenvects()[0][0], H.eigenvects()[1][0]]
     
     pprints("e4.3",
-            Math(r"\bf{B}="), var(r'\bf{B}='), B,
+            Math(r"\bf{B}="), Symbol(r'\bf{B}='), B,
             Math(r"\bf{S}="), Sp,
             H1, H2, "H=", H, 
             "Eigenvectors=", Evecs,
@@ -2187,15 +2093,15 @@ if "e4.3" in sets.flow:
 
 ####---> p4.49 Electron spin
 if "p4.49" in sets.flow:
-    A = Symbol('A', real=True)
-    X = A*Matrix([1-2*I,2])
-    prod = Dagger(X)*X
-    solA = solve(Eq(prod[0], 1), A)[1]
-    normX = X.subs({A:solA})
+    A_s = Symbol('A', real=True)
+    X_state = A_s*Matrix([1-2*I,2])
+    prod = Dagger(X_state)*X_state
+    solA = solve(Eq(prod[0], 1), A_s)[1]
+    normX = X_state.subs({A_s:solA})
     
     pprints("p4.49",
             "Electron spin",
-            "X=", X,
+            "X=", X_state,
             
             "a)",
             "Xdagger*X", prod,
@@ -2203,16 +2109,16 @@ if "p4.49" in sets.flow:
             "normX=", normX,
             output_style = "display")
     
-    X = normX
+    X_state = normX
     coeffs = Matrix([a,b])
     
     (eigvecSx, eigvalSx) = represent(Jx).diagonalize(normalize=True)
     (eigvecSy, eigvalSy) = represent(Jy).diagonalize(normalize=True)
     (eigvecSz, eigvalSz) = represent(Jz).diagonalize(normalize=True)
     
-    probampX = eigvalSx.inv()*eigvecSx.inv()*represent(Jx)*X
-    probampY = eigvalSy.inv()*eigvecSy.inv()*represent(Jy)*X
-    probampZ = eigvalSz.inv()*eigvecSz.inv()*represent(Jz)*X
+    probampX = eigvalSx.inv()*eigvecSx.inv()*represent(Jx)*X_state
+    probampY = eigvalSy.inv()*eigvecSy.inv()*represent(Jy)*X_state
+    probampZ = eigvalSz.inv()*eigvecSz.inv()*represent(Jz)*X_state
     
     (probSx, probSy, probSz)  = (Matrix([Abs(probampX[0])**2,
                                          Abs(probampX[1])**2]),
@@ -2227,19 +2133,19 @@ if "p4.49" in sets.flow:
             "Sz Eigenvalues", eigvalSz, 
             "Sz Probability Amplitudes", coeffs, probampZ,
             "Sz Probabilities [|a|^2 |b|^2]", probSz, 
-            "<Sz>=<Xdagger Sz X>=", simplify(Dagger(X)*represent(Jz)*X),
+            "<Sz>=<Xdagger Sz X>=", simplify(Dagger(X_state)*represent(Jz)*X_state),
             
             "c)",
             "Sx Eigenvalues", eigvalSx, 
             "Sx Probability Amplitudes", coeffs, probampX,
             "Sx Probabilities [|a|^2 |b|^2]", probSx,
-            "<Sx>=<Xdagger Sx X>=", simplify(Dagger(X)*represent(Jx)*X),
+            "<Sx>=<Xdagger Sx X>=", simplify(Dagger(X_state)*represent(Jx)*X_state),
             
             "d)",
             "Sy Eigenvalues", eigvalSy,
             "Sy Probability Amplitudes", coeffs, probampY,
             "Sy Probabilities [|a|^2 |b|^2]", probSy, 
-            "<Sy>=<Xdagger Sy X>=", simplify(Dagger(X)*represent(Jy)*X),
+            "<Sy>=<Xdagger Sy X>=", simplify(Dagger(X_state)*represent(Jy)*X_state),
             output_style = "display")
 
 #### Chapter 5 Identical Particles
@@ -2278,15 +2184,15 @@ if "p6.2" in sets.flow:
         print("p6.2 Deformed Harmonic Oscillator")
         oqmec.__init__("position_space")
         oqmec.verbose = True
-        A,m,w,k,eps = symbols('A m w k epsilon', real=True)
+        A_p,m_p,w_p,k_p,eps_p = symbols('A m w k epsilon', real=True)
         psi0c = oqmec.qho.nb
         psi0  = oqmec.qho.nk
         En0   = oqmec.qho.En
-        Hp = S(1)/2*k*oqmec.qho.xop.rhs**2*eps
-        En1 = oqmec.En_ND_PT(1, psi0c, psi0, Hp, En0)
-        En2 = oqmec.En_ND_PT(2, psi0c, psi0, Hp, En0, k2min=n-2, k2max=n+2)
-        En3full = oqmec.En_ND_PT(3, psi0c, psi0, Hp, En0)
-        En3 = oqmec.En_ND_PT(3, psi0c, psi0, Hp, En0, k2min=n-3, k2max=n+3)
+        Hp = S(1)/2*k_p*oqmec.qho.xop.rhs**2*eps_p
+        En1 = oqmec.perturbation.En_ND_PT(1, psi0c, psi0, Hp, En0)
+        En2 = oqmec.perturbation.En_ND_PT(2, psi0c, psi0, Hp, En0, k2min=n-2, k2max=n+2)
+        En3full = oqmec.perturbation.En_ND_PT(3, psi0c, psi0, Hp, En0)
+        En3 = oqmec.perturbation.En_ND_PT(3, psi0c, psi0, Hp, En0, k2min=n-3, k2max=n+3)
         
         pprints("Hp", Hp,
                 "En1=", En1, simplify(En1),
@@ -2296,31 +2202,36 @@ if "p6.2" in sets.flow:
                 output_style = "display")
         
     else:
-        def npsi(n):
+        m_p, w_p, eps_p = symbols('m omega epsilon', real=True, positive=True)
+        def npsi(n_val):
             """
             Normalized wavefunction for harmonic oscillator
             """
-            ksi = sqrt(m*w/hbar)*x
-            res = Wavefunction((m*w/(pi*hbar))**(S(1)/4)*(1/sqrt((2**n)*factorial(n)))*hermite(n, ksi)*exp(-ksi**2/2), (x,-oo, oo))
+            ksi = sqrt(m_p*w_p/hbar)*x
+            res = Wavefunction((m_p*w_p/(pi*hbar))**(S(1)/4)*(1/sqrt((2**n_val)*factorial(n_val)))*hermite(n_val, ksi)*exp(-ksi**2/2), (x,-oo, oo))
             return res
+        def _expT(wf):
+            return simplify(integrate(conjugate(wf.expr)*(-hbar**2/(2*m_p)*diff(wf.expr, x, 2)), (x, -oo, oo)))
+        def _expX2(wf):
+            return simplify(integrate(conjugate(wf.expr)*x**2*wf.expr, (x, -oo, oo)))
         
-        n = 3
-        psi = npsi(n)
-        T = libquantum.expT(psi)
-        V = (S(1)/2*m*w**2)*libquantum.expX2(psi)
-        H0 = T + V
-        H = H0 + S(1)/2*epsilon*m*w**2*libquantum.expX2(psi)
-        pertH = H - H0
+        n_val = 3
+        psi = npsi(n_val)
+        T_exp = _expT(psi)
+        V_exp = (S(1)/2*m_p*w_p**2)*_expX2(psi)
+        H0 = T_exp + V_exp
+        H_tot = H0 + S(1)/2*eps_p*m_p*w_p**2*_expX2(psi)
+        pertH = H_tot - H0
         
-        E0n = simplify(libquantum.expT(npsi(0))+(S(1)/2*m*w**2)*libquantum.expX2(npsi(0)))
+        E0n = simplify(_expT(npsi(0))+(S(1)/2*m_p*w_p**2)*_expX2(npsi(0)))
         E1n = integrate(conjugate(psi.expr)*pertH*psi.expr,(x,-oo,oo))
-        En = simplify(E0n + E1n)
+        En_tot = simplify(E0n + E1n)
         
         # Perturbation results
         pprints("H0=", simplify(H0),
                 "E0n=", E0n,
                 "E1n=", E1n,
-                "En=", En,
+                "En=", En_tot,
                 output_style = "display")
 
 ####--->  6.1.3 Second-Order Energies
@@ -2377,11 +2288,11 @@ if "e7.1" in sets.flow:
     
     varfx = Wavefunction(A*exp(-b*x**2), x)
     nvarfx = varfx.normalize().simplify()
-    Vx = S(1)/2*m*w**2*x**2
-    xreplaces = {xmin:-oo, xmax:oo, Psi:nvarfx.expr, V:Vx}
+    Vx = S(1)/2*m_*w**2*x**2
+    xreplaces = {xmin:-oo, xmax:oo, oqmec.Psi:nvarfx.expr, oqmec.V:Vx}
     expH = oqmec.exp_H.xreplace(xreplaces)
     expHs = expH.doit()
-    solb = solve(diff(expHs.rhs, b), b)[1]
+    solb = solve(diff(expHs.rhs, b), b)[0]
     expHmin = expHs.subs({b:solb})
     
     pprints(
@@ -2403,7 +2314,7 @@ if "e7.2" in sets.flow:
     varfx = Wavefunction(A*exp(-b*x**2), x)
     nvarfx = varfx.normalize().simplify()
     Vx = -alpha*DiracDelta(x)
-    xreplaces = {xmin:-oo, xmax:oo, Psi:nvarfx.expr, V:Vx}
+    xreplaces = {xmin:-oo, xmax:oo, oqmec.Psi:nvarfx.expr, oqmec.V:Vx}
     expH = oqmec.exp_H.xreplace(xreplaces)
 
     pprints(

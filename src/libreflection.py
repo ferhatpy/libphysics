@@ -244,6 +244,18 @@ class branch:
         """
         pass
 
+    def _get_attr(self, name):
+        """Resolve an attribute path ('attr', 'obj.attr', or 'obj.sub.attr') on self."""
+        if '.' in name:
+            parts = name.split('.')
+            if len(parts) == 2:
+                return vars(self)[parts[1]]
+            elif len(parts) == 3:
+                return vars(vars(self)[parts[1]])[parts[2]]
+            else:
+                raise ValueError("[subject] string must contain one or two dots.")
+        return vars(self)[name]
+
     def process(self, commands):
         """
         Structure
@@ -332,16 +344,7 @@ class branch:
             dsolve_system(eqs, ics={f(0): 1, g(0): 0})
 
             """
-            # Check omech.result (object.method) pattern in a command.
-            if subject.find('.') != -1:
-                (classname, method) = subject.split('.')
-#                expr = getattr(globals()[classname], method)
-                expr = vars(self)[method]
-            else:
-                # getattr(globals()['mechanics'](), 'NewtonsLaw2')
-                # expr = getattr(globals()[self](), subject)
-                # expr = getattr(globals()[classname](), subject)
-                expr = vars(self)[subject]
+            expr = self._get_attr(subject)
             cmd = globals()[verb]  # dsolve, etc.
             params = obj
 
@@ -350,7 +353,10 @@ class branch:
                 # todo strcode yerine print_python denenmelidir.
                 strcode = "{0}({1}, {2})".format(cmd.__name__, expr, params)
             elif len(commands) == 4:
-                res = cmd(expr, params, args)
+                if verb == "dsolve" and isinstance(args, dict):
+                    res = cmd(expr, params, ics=args)
+                else:
+                    res = cmd(expr, params, args)
                 strcode = "{0}({1}, {2}, ics={3})".format(
                     cmd.__name__, expr, params, args)
                 print(strcode)  # todo fix errors.
@@ -371,8 +377,8 @@ class branch:
             rhs = vars(self)[obj].rhs
             """
             cmd = globals()[verb]  # Eq
-            lhs = vars(self)[subject].rhs
-            rhs = vars(self)[obj].rhs
+            lhs = self._get_attr(subject).rhs
+            rhs = self._get_attr(obj).rhs
             # if self.reflection_type == "global":
 #            lhs = getattr(globals()[classname](), subject).rhs
 #            rhs = getattr(globals()[classname](), obj).rhs
@@ -393,13 +399,14 @@ class branch:
             omech.process(commands)
             """
             cmd = globals()[verb]  # laplace_transform
-            lhs = vars(self)[subject].lhs
-            rhs = vars(self)[subject].rhs
+            target_eq = self._get_attr(subject)
+            lhs = target_eq.lhs
+            rhs = target_eq.rhs
             # if self.reflection_type == "global":
             # lhs = getattr(globals()[classname](), subject).lhs
             # rhs = getattr(globals()[classname](), subject).rhs
             param1, param2 = (obj[0], obj[1])
-            res = Eq(cmd(lhs, param1, param2), cmd(
+            res = Eq(cmd(lhs, param1, param2, noconds=True), cmd(
                 rhs, param1, param2, noconds=True))
 
             strcode = "Laplace transform of the {0} equation.\n".format(
@@ -441,25 +448,7 @@ class branch:
             ostat.process(commands)
 
             """
-            # Check omech.result (object.method) pattern in a command.
-            if subject.find('.') != -1:
-                # 'obj.result' -> ['obj', 'result']
-                parts = subject.split('.')
-                if len(parts) == 2:     # Check classname.method pattern.
-                    classname, method = parts[0], parts[1]
-                    expr = vars(self)[method]
-                elif len(parts) == 3:   # Check classname.subclassname.method pattern.
-                    classname, subclassname, method = parts[0], parts[1], parts[2]
-                    expr = vars(vars(self)[subclassname])[method]
-                else:
-                    raise ValueError("[subject] string must contain one or two dots.")
-                # method = subject.split('.')[1] # 'obj.result' -> ['obj', 'result']
-                # if self.reflection_type == "global": expr = getattr(globals()[classname], method)
-            else:
-                # if self.reflection_type == "global":
-                # getattr(globals()['mechanics'](), 'NewtonsLaw2')
-                # expr = getattr(globals()[classname](), subject)
-                expr = vars(self)[subject]
+            expr = self._get_attr(subject)
 
             cmd = getattr(expr, verb)  # expr.subs
             params = obj

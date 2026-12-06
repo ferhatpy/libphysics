@@ -154,7 +154,7 @@ class sets:
     plot_time_scale = {1:"xy", 2:"xz", 3:"yz"}[3]
     
     # Execution settings.
-    test_all = {0:False, 1:True}[1]
+    test_all = {0:False, 1:True}[0]
     usecupy = {0:False, 1:True}[0]
     usetorchsympy = {0:False, 1:True}[1]
     dictflow = dict(
@@ -252,7 +252,7 @@ if "diffraction_rectangular" in sets.flow:
     
     print("Diffraction from a Rectangular Aperture")
     class_type = {1:"Rayleigh_Sommerfeld", 2:"Fraunhofer", 3:"Fresnel",
-                  4:"FresnelJit"}[3]
+                  4:"FresnelJit"}[1]
     oopti.__init__(class_type)
     oopti.verbose = False
     
@@ -413,10 +413,17 @@ if "diffraction_rectangular" in sets.flow:
                 # cumulative integral of its kernel.  N is only the budget of
                 # the original tensor-product rule, which is still used for
                 # integrands that are neither.
-                Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method=Simpson(),
+                
+                # Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method=Simpson(),
+                #                               device=torch.device("cpu"),
+                #                               solver="batched", N=501, #high node number is needed
+                #                               chunk_size_params=chunk_size_params)
+                
+                Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method="gauss-kronrod",
                                              # device=torch.device("cuda"),
-                                             solver="batched", N=501, #high node number is needed
+                                             solver="adaptive", #high node number is needed
                                              chunk_size_params=chunk_size_params)
+                
                 Z = Z_re
             
                 # Z = lt.eval_numeric(Int, params_values=[X, Y],

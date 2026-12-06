@@ -202,12 +202,6 @@ class ABCD_Ghatak(branch):
                 return "Sub class for Coaxial Optical System."
 
         self.coaxial_optical_system = coaxial_optical_system(self)
-        
-        
-        
-        
-        
-
 
         
     @staticmethod

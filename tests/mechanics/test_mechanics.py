@@ -23,9 +23,12 @@ References:
 import copy, sys, os
 # Import path for library functions.
 lstPaths = ["../../src"]
+if "__file__" in globals():
+    lstPaths.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 for ipath in lstPaths:
     if ipath not in sys.path:
         sys.path.append(ipath)
+from libsympy import *
 from mechanics import *
 from sympy.physics import mechanics as mech
 mech.mechanics_printing() # for xdot printing etc.
@@ -59,12 +62,12 @@ class sets:
     plot_time_scale = {1:"xy", 2:"xz", 3:"yz"}[3]
     
     # Execution settings.
-    test_all = {0:False, 1:True}[0]
+    test_all = {0:False, 1:True}[1]
     dictflow = {100:"get_formulary", 150:"get_subformulary",
                 200:"simple_harmonic_oscillator_scalar", 201:"simple_harmonic_oscillator_vectorial", 
                 2321:"coordinate_systems",
                 400:"double_pendulum1"}
-    flow = [dictflow[i] for i in [400]]
+    flow = [dictflow[i] for i in [201]]
     if test_all: flow = [dictflow[i] for i in dictflow.keys()]    
     #if test_all: flow = flatten([list(dictflow[i].values()) for i in dictflow.keys()])
 
@@ -82,7 +85,7 @@ if "get_formulary" in sets.flow:
     omech.__init__(class_type = "vectorial")
     omech.get_formulary()    
     
-    omech.__init__(class_type = "EulerLagrange")
+    omech.__init__(class_type = "analytical")
     omech.get_formulary()    
 
     omech2 = mechanics()
@@ -102,7 +105,7 @@ if "simple_harmonic_oscillator_scalar" in sets.flow:
     print("2.4.8.2 Harmonic Oscillator, p126.")
     omech.__init__(class_type = "scalar")
     omech.verbose = True
-    commands = ["solve", "NewtonsLaw2", omech.a.rhs]
+    commands = ["solve", "omech.scalar.NewtonsLaw2", omech.scalar.a.rhs]
     omech.process(commands)
 
     """
@@ -116,40 +119,40 @@ if "simple_harmonic_oscillator_scalar" in sets.flow:
     # Scalar Way.
     omech.__init__(class_type = "scalar")
     omech.verbose = True
-    display("Newton's 2nd Law", omech.NewtonsLaw2, 
-            "Hooke's Law", omech.HookesLaw)
+    display("Newton's 2nd Law", omech.scalar.NewtonsLaw2, 
+            "Hooke's Law", omech.scalar.HookesLaw)
     
-    commands = ["Eq", "NewtonsLaw2", "HookesLaw"]
-    omech.process(commands)
+    commands = ["Eq", "omech.scalar.NewtonsLaw2", "omech.scalar.HookesLaw"]
 #    commands = ["subs", "omech.result", [(a, diff(x, t, 2, evaluate=False))]]
     res = omech.process(commands)
     omech.result = Eq(simplify(res.lhs/m), simplify(res.rhs/m)) 
     commands = ["subs", "omech.result", [(k/m, w**2)]]
     omech.process(commands)
 #    omech.result = Eq(omech.result.lhs.coeff(C.i), omech.result.rhs)
-    commands = ["dsolve", "omech.result", omech.x]
-    omech.process(commands)
+    commands = ["dsolve", "omech.result", omech.scalar.x]
+    sol_x = omech.process(commands)
     print("Codes:\n", *omech.get_codes())
        
-    omech.x = omech.process(commands).rhs
-    v = omech.v.evalf(subs={x:omech.x}).doit()
-    a = omech.a.evalf(subs={x:omech.x}).doit()
-    T = omech.T.evalf(subs={x:omech.x}).doit()
-    U = omech.U.evalf(subs={x:omech.x}).doit()
-    display(omech.result,v,a,T,U)
+    x_func = omech.scalar.x
+    omech.scalar.x = sol_x.rhs
+    v_eq = omech.scalar.v.evalf(subs={x_func:omech.scalar.x}).doit()
+    a_eq = omech.scalar.a.evalf(subs={x_func:omech.scalar.x}).doit()
+    T_eq = omech.scalar.T.evalf(subs={x_func:omech.scalar.x}).doit()
+    U_eq = omech.scalar.U.doit().evalf(subs={x_func:omech.scalar.x})
+    display(omech.result, v_eq, a_eq, T_eq, U_eq)
     
     # Numerical calculations
     [C1,C2] = symbols('C1 C2')
     numvals = {C1:1, C2:1, w:2}
-#    commands = ["xreplace", "omech.x", numvals]
+#    commands = ["xreplace", "omech.scalar.x", numvals]
 #    omech.process(commands)
-    x = omech.x.evalf(subs=numvals).doit()
-    v = v.evalf(subs=numvals).rhs
-    a = a.evalf(subs=numvals).rhs
-    plot(x, (t,0,4*pi,200), xlabel="$t$", ylabel="$x(t)$")
-    plot(v, (t,0,4*pi,200), xlabel="$t$", ylabel="$v(t)$")
-    plot(a, (t,0,4*pi,200), xlabel="$t$", ylabel="$a(t)$")
-    plot_sympfunc([x.subs({t:var('x')}),], (0, float(4*pi), 200), 
+    x_num = omech.scalar.x.evalf(subs=numvals).doit()
+    v_num = v_eq.evalf(subs=numvals).rhs
+    a_num = a_eq.evalf(subs=numvals).rhs
+    plot(x_num, (t, 0, 4*pi), nb_of_points=200, xlabel="$t$", ylabel="$x(t)$")
+    plot(v_num, (t, 0, 4*pi), nb_of_points=200, xlabel="$t$", ylabel="$v(t)$")
+    plot(a_num, (t, 0, 4*pi), nb_of_points=200, xlabel="$t$", ylabel="$a(t)$")
+    plot_sympfunc([x_num.subs({t:Symbol('x', real=True)}),], (0, float(4*pi), 200), 
                    xlabel="$t$", ylabel="$x(t)$")
 
 #### simple_harmonic_oscillator_vectorial     
@@ -158,34 +161,35 @@ if "simple_harmonic_oscillator_vectorial" in sets.flow:
     omech.__init__(class_type = "vectorial")
     omech.verbose = True
     
-    commands = ["Eq", "NewtonsLaw2", "HookesLaw"]
+    commands = ["Eq", "omech.vectorial.NewtonsLaw2", "omech.vectorial.HookesLaw"]
 #    commands = ["subs", "omech.result", [(a, diff(x, t, 2, evaluate=False))]]
     res = omech.process(commands)
     omech.result = Eq(simplify(res.lhs/m), simplify(res.rhs/m)) 
     commands = ["subs", "omech.result", [(k/m, w**2)]]
     omech.process(commands)
-    omech.result = Eq(omech.result.lhs.coeff(C.i), omech.result.rhs)
-    commands = ["dsolve", "omech.result", omech.x]
-    omech.process(commands)
+    omech.result = Eq(omech.result.lhs.coeff(C.i), omech.result.rhs.coeff(C.i))
+    commands = ["dsolve", "omech.result", omech.vectorial.x]
+    sol_x = omech.process(commands)
     print("Codes:\n", *omech.get_codes())
     
-    omech.x = omech.process(commands).rhs
-    v = omech.v.evalf(subs={x:omech.x}).doit()
-    a = omech.a.evalf(subs={x:omech.x}).doit()
-    display(omech.result,v,a)
+    x_func = omech.vectorial.x
+    omech.vectorial.x = sol_x.rhs
+    v_eq = omech.vectorial.v.evalf(subs={x_func:omech.vectorial.x}).doit()
+    a_eq = omech.vectorial.a.evalf(subs={x_func:omech.vectorial.x}).doit()
+    display(omech.result, v_eq, a_eq)
     
     # Numerical calculations
     [C1,C2] = symbols('C1 C2')
     numvals = {C1:1, C2:1, w:2}
-#    commands = ["xreplace", "omech.x", numvals]
+#    commands = ["xreplace", "omech.vectorial.x", numvals]
 #    omech.process(commands)
-    x = omech.x.evalf(subs=numvals).doit()
-    v = v.evalf(subs=numvals).rhs.components[C.i]
-    a = a.evalf(subs=numvals).rhs.components[C.i]
-    plot(x, (t,0,4*pi,200), xlabel="$t$", ylabel="$x(t)$")
-    plot(v, (t,0,4*pi,200), xlabel="$t$", ylabel="$v(t)$")
-    plot(a, (t,0,4*pi,200), xlabel="$t$", ylabel="$a(t)$")
-    plot_sympfunc([x.subs({t:var('x')}),], (0, float(4*pi), 200), 
+    x_num = omech.vectorial.x.evalf(subs=numvals).doit()
+    v_num = v_eq.evalf(subs=numvals).rhs.components[C.i]
+    a_num = a_eq.evalf(subs=numvals).rhs.components[C.i]
+    plot(x_num, (t, 0, 4*pi), nb_of_points=200, xlabel="$t$", ylabel="$x(t)$")
+    plot(v_num, (t, 0, 4*pi), nb_of_points=200, xlabel="$t$", ylabel="$v(t)$")
+    plot(a_num, (t, 0, 4*pi), nb_of_points=200, xlabel="$t$", ylabel="$a(t)$")
+    plot_sympfunc([x_num.subs({t:Symbol('x', real=True)}),], (0, float(4*pi), 200), 
                    xlabel="$t$", ylabel="$x(t)$")
 
 # ### coordinate_systems    
@@ -203,23 +207,23 @@ if "coordinate_systems" in sets.flow:
     xreplaces = {x:omech.subformulary.pol_to_cart_x,
                  y:omech.subformulary.pol_to_cart_y,
                  z:0} # C.k
-    display(omech.r, omech.v, omech.a)
+    display(omech.vectorial.r, omech.vectorial.v, omech.vectorial.a)
     display(xreplaces)
 
-    commands = ["xreplace", "omech.r", xreplaces]
-    r = omech.process(commands).doit()
-    commands = ["xreplace", "omech.v", xreplaces]
-    v = omech.process(commands).doit()
-    commands = ["xreplace", "omech.a", xreplaces]
-    a = omech.process(commands).doit()
-    display(x,y,z,r,v,a)
+    commands = ["xreplace", "omech.vectorial.r", xreplaces]
+    r_pol = omech.process(commands).doit()
+    commands = ["xreplace", "omech.vectorial.v", xreplaces]
+    v_pol = omech.process(commands).doit()
+    commands = ["xreplace", "omech.vectorial.a", xreplaces]
+    a_pol = omech.process(commands).doit()
+    display(x, y, z, r_pol, v_pol, a_pol)
     
     print("Components of r")
-    [display(r.rhs.args[i]) for i in range(2)]
+    [display(r_pol.rhs.args[i]) for i in range(2)]
     print("Components of v")
-    [display(v.rhs.args[i]) for i in range(2)]
+    [display(v_pol.rhs.args[i]) for i in range(2)]
     print("Components of a")
-    [display(a.rhs.args[i]) for i in range(2)]
+    [display(a_pol.rhs.args[i]) for i in range(2)]
 
 
 # ### Double Pendulum
@@ -237,14 +241,14 @@ if "double_pendulum1" in sets.flow:
     import time
     
     # Symbols
-    t = sp.symbols('t')
-    m1, m2, l1, l2, g = sp.symbols('m1 m2 l1 l2 g')
-    theta1 = sp.Function('theta1')(t)
-    theta2 = sp.Function('theta2')(t)
+    t_sym = sp.symbols('t')
+    m1_s, m2_s, l1, l2, g_s = sp.symbols('m1 m2 l1 l2 g')
+    theta1 = sp.Function('theta1')(t_sym)
+    theta2 = sp.Function('theta2')(t_sym)
     
     # Coordinates and velocities
-    theta1_dot = sp.diff(theta1, t)
-    theta2_dot = sp.diff(theta2, t)
+    theta1_dot = sp.diff(theta1, t_sym)
+    theta2_dot = sp.diff(theta2, t_sym)
     
     # Positions of masses
     x1 = l1 * sp.sin(theta1)
@@ -253,21 +257,21 @@ if "double_pendulum1" in sets.flow:
     y2 = y1 - l2 * sp.cos(theta2)
     
     # Kinetic Energy
-    T1 = (1/2) * m1 * (sp.diff(x1, t)**2 + sp.diff(y1, t)**2)
-    T2 = (1/2) * m2 * (sp.diff(x2, t)**2 + sp.diff(y2, t)**2)
-    T = T1 + T2
+    T1 = (1/2) * m1_s * (sp.diff(x1, t_sym)**2 + sp.diff(y1, t_sym)**2)
+    T2 = (1/2) * m2_s * (sp.diff(x2, t_sym)**2 + sp.diff(y2, t_sym)**2)
+    T_dp = T1 + T2
     
     # Potential Energy
-    V1 = m1 * g * y1
-    V2 = m2 * g * y2
-    V = V1 + V2
+    V1 = m1_s * g_s * y1
+    V2 = m2_s * g_s * y2
+    V_dp = V1 + V2
     
     # Lagrangian
-    L = T - V
+    L_dp = T_dp - V_dp
     
     # Lagrange's equations
-    LE1 = sp.diff(sp.diff(L, theta1_dot), t) - sp.diff(L, theta1)
-    LE2 = sp.diff(sp.diff(L, theta2_dot), t) - sp.diff(L, theta2)
+    LE1 = sp.diff(sp.diff(L_dp, theta1_dot), t_sym) - sp.diff(L_dp, theta1)
+    LE2 = sp.diff(sp.diff(L_dp, theta2_dot), t_sym) - sp.diff(L_dp, theta2)
     
     # Simplify equations
     LE1 = sp.simplify(LE1)
@@ -276,12 +280,12 @@ if "double_pendulum1" in sets.flow:
     # Convert to first-order system
     theta1_ddot, theta2_ddot = sp.symbols('theta1_ddot theta2_ddot')
     LE1 = LE1.subs({
-        sp.diff(theta1, t, t): theta1_ddot,
-        sp.diff(theta2, t, t): theta2_ddot
+        sp.diff(theta1, t_sym, t_sym): theta1_ddot,
+        sp.diff(theta2, t_sym, t_sym): theta2_ddot
     })
     LE2 = LE2.subs({
-        sp.diff(theta1, t, t): theta1_ddot,
-        sp.diff(theta2, t, t): theta2_ddot
+        sp.diff(theta1, t_sym, t_sym): theta1_ddot,
+        sp.diff(theta2, t_sym, t_sym): theta2_ddot
     })
     
     sol = sp.solve([LE1, LE2], (theta1_ddot, theta2_ddot))
@@ -289,22 +293,22 @@ if "double_pendulum1" in sets.flow:
     theta2_ddot_expr = sol[theta2_ddot]
     
     # Convert to lambda functions for numerical integration
-    theta1_ddot_func = sp.lambdify((theta1, theta1_dot, theta2, theta2_dot, m1, m2, l1, l2, g), theta1_ddot_expr)
-    theta2_ddot_func = sp.lambdify((theta1, theta1_dot, theta2, theta2_dot, m1, m2, l1, l2, g), theta2_ddot_expr)
+    theta1_ddot_func = sp.lambdify((theta1, theta1_dot, theta2, theta2_dot, m1_s, m2_s, l1, l2, g_s), theta1_ddot_expr)
+    theta2_ddot_func = sp.lambdify((theta1, theta1_dot, theta2, theta2_dot, m1_s, m2_s, l1, l2, g_s), theta2_ddot_expr)
     
-    def derivs(state, t, m1, m2, l1, l2, g):
-        theta1, theta1_dot, theta2, theta2_dot = state
-        theta1_ddot = theta1_ddot_func(theta1, theta1_dot, theta2, theta2_dot, m1, m2, l1, l2, g)
-        theta2_ddot = theta2_ddot_func(theta1, theta1_dot, theta2, theta2_dot, m1, m2, l1, l2, g)
-        return [theta1_dot, theta1_ddot, theta2_dot, theta2_ddot]
+    def derivs(state, t_val, m1_val, m2_val, l1_val, l2_val, g_val):
+        th1, th1_dot, th2, th2_dot = state
+        th1_ddot = theta1_ddot_func(th1, th1_dot, th2, th2_dot, m1_val, m2_val, l1_val, l2_val, g_val)
+        th2_ddot = theta2_ddot_func(th1, th1_dot, th2, th2_dot, m1_val, m2_val, l1_val, l2_val, g_val)
+        return [th1_dot, th1_ddot, th2_dot, th2_ddot]
     
     # Initial conditions and parameters
     initial_state = [np.pi / 2, 0, np.pi / 2, 0]  # [theta1, theta1_dot, theta2, theta2_dot]
     params = (1.0, 1.0, 1.0, 1.0, 9.81)  # (m1, m2, l1, l2, g)
-    t = np.linspace(0, 20, 1000)  # time array
+    t_vals = np.linspace(0, 20, 1000)  # time array
     
     # Numerical integration
-    solution = odeint(derivs, initial_state, t, args=params)
+    solution = odeint(derivs, initial_state, t_vals, args=params)
     
     # Extract results
     theta1_sol, theta2_sol = solution[:, 0], solution[:, 2]
@@ -340,7 +344,7 @@ if "double_pendulum1" in sets.flow:
         time_text.set_text(time_template % elapsed_time)
         return line, time_text
     
-    ani = animation.FuncAnimation(fig, update, frames=range(len(t)),
+    ani = animation.FuncAnimation(fig, update, frames=range(len(t_vals)),
                                   init_func=init, blit=True, interval=20)
     
     plt.show()

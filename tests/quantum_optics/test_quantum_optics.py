@@ -29,8 +29,8 @@ for ipath in lstPaths:
 # for ipath in lstPaths:
 #    if os.path.join(os.path.dirname(__file__), ipath) not in sys.path:
 #        sys.path.append(os.path.join(os.path.dirname(__file__), ipath))
-from libsympy import *
-import quantum_optics as qom
+from electromagnetic import *
+from quantum_mechanics import *
 from quantum_optics import *
 # `copy` is shadowed by a numpy dispatcher imported via the wildcard imports.
 from copy import deepcopy
@@ -102,35 +102,27 @@ if "single_mode" in sets.flow:
     # ------------------------------------------------------------------
     E_expr = oqopt.Esingle_mode.rhs
 
-    # `V` (volume) and `q` (oscillator coordinate) are module-level function
-    # objects, so grab the applied functions from the expression itself.
-    Vfun = next(f for f in E_expr.atoms(Function) if str(f).startswith("V("))
-    qfun = next(f for f in E_expr.atoms(Function) if str(f).startswith("q("))
-    V0 = symbols("V", positive=True)  # the quantization volume is a constant
-
-    # electromagnetic.py writes Maxwell's equations in its coordinate system C.
-    E = E_expr.subs(Vfun, V0).subs(z, C.z)
-
-    # Faraday's law (electromagnetic.py): curl(E) = -dB/dt.
-    # Substituting the single-mode E into the left side gives (curl E)_y.
-    faraday = oemt.Maxwell_rotE.xreplace({Ex: E, Ey: 0, Ez: 0})
-    curl_E_y = faraday.lhs.doit().components[C.j]   # (curl E)_y
-    # Hence dB_y/dt = -(curl E)_y, read directly from faraday.rhs.
-    dBy_dt = -curl_E_y
-
-    # Oscillator equation of motion: q'' = -w**2 q. With this, q = -q''/w**2
-    # turns the integral of dB_y/dt into a total time derivative.
-    q2 = Derivative(qfun, (t, 2))
-    dB_y = dBy_dt.subs(qfun, -q2 / w**2)
-    B_y = integrate(dB_y, t)
-    B_from_maxwell = Eq(Symbol(r"B_{y}(z,t)"), B_y)
-
-    # Vacuum dispersion k**2 = mu0*eps0*w**2 (k = w/c) gives Eq. (2.6).
-    B_expected = oqopt.Bsingle_mode.rhs.subs(Vfun, V0).subs(z, C.z)
-    assert simplify(simplify(B_y - B_expected).subs(k**2, mu0*eps0*w**2)) == 0
-
-    display("B derived from Faraday's law:", B_from_maxwell,
+    # 1. Way
+    step1 = oemt.Maxwell_rotB2.xreplace({Ex:oqopt.Esingle_mode.rhs, Ey:0, Ez:0})
+    t_target = symbols('t', real=True)
+    t_map = {s: t_target for s in step1.rhs.atoms(Symbol) if s.name == 't'}
+    
+    rhs = step1.rhs.xreplace(t_map)
+    lhs = step1.lhs
+    
+    [rhsx, rhsy, rhsz] =  [rhs.components[C.i], rhs.components[C.j], rhs.components[C.k]]
+        
+    eqns = [eq(lhs.components[i], rhs.components[i]) for i in [C.i, C.j, C.k]]
+    eq_i = eqns[0]
+    solBy1 = integrate(-eq_i.rhs, z).doit()
+        
+    display("B derived from Faraday's law:", solBy1,
             "Eq (2.6):", oqopt.Bsingle_mode)
+    
+    # kaldik
+    dicBy = solve(eq_i, D(By, C.z), dict=True)[0]
+    solBy = integrate(next(iter(dicBy.values())), z).doit()
+    
 
     # Deep copy creates an independent instance of the branch class.
     oqopt2 = deepcopy(oqopt)

@@ -24,7 +24,7 @@ class Hamiltonians(branch):
     global Sx,Sy,Sz,Sp
     Sx,Sy,Sz,Sp = symbols('S_x S_y S_z Sp')
     
-    def __init__(self):
+    def __init__(self, parent):
         super().__init__()
         self.name = "Hamiltonians"
         self.gamma = var('gamma', real=True)
