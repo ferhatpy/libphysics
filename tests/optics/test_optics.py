@@ -115,7 +115,7 @@ from optics import *
 # The only change with respect to test_optics.py: the fixed library.  It is
 # API-compatible, so it is imported under the usual name.
 
-import torchsympy as torchsympy
+import torchsympy_ibrahim_better as torchsympy
 
 # from numba import jit
 import torch
@@ -291,7 +291,7 @@ if "diffraction_rectangular" in sets.flow:
               61:"Abedin2005Fig6a", 62:"Abedin2005Fig6b",
               63:"Abedin2005Fig6c", 64:"Abedin2005Fig6d", 
               65:"Abedin2005Fig6a_z40", 66:"Abedin2005Fig6a_z4",
-              72:"Abedin2005Fig7b"}[int(os.environ.get("DIFFRACTION_CONFIG", 65))]
+              72:"Abedin2005Fig7b"}[int(os.environ.get("DIFFRACTION_CONFIG", 66))]
     
     # Aperture size (mm). Square or rectangle.
     [nLx, nLy] = {0:[1, 1],
@@ -414,15 +414,15 @@ if "diffraction_rectangular" in sets.flow:
                 # the original tensor-product rule, which is still used for
                 # integrands that are neither.
                 
-                # Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method=Simpson(),
-                #                               device=torch.device("cpu"),
-                #                               solver="batched", N=501, #high node number is needed
-                #                               chunk_size_params=chunk_size_params)
+                Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method=Simpson(),
+                                              device=torch.device("cpu"),
+                                              solver="batched", N=501, #high node number is needed
+                                              chunk_size_params=chunk_size_params)
                 
-                Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method="gauss-kronrod",
-                                             # device=torch.device("cuda"),
-                                             solver="adaptive", #high node number is needed
-                                             chunk_size_params=chunk_size_params)
+                # Z_re, Z_im = lt.eval_numeric(Int, params_values=[X, Y], method="gauss-kronrod",
+                #                              # device=torch.device("cuda"),
+                #                              solver="adaptive", #high node number is needed
+                #                              chunk_size_params=chunk_size_params)
                 
                 Z = Z_re
             
