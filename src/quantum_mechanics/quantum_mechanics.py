@@ -211,14 +211,20 @@ class quantum_mechanics(branch):
             self.XOp    = Eq(var(r'\hat{x}'), XOp())
             self.YOp    = YOp()
             self.ZOp    = ZOp()
+            
 ####----> Momentum operator.       
             self.px     = Eq(var(r'\hat{p}_x'),  -I*hbar*D(self.Psi, x)) 
             self.py     = Eq(var(r'\hat{p}_y'),  -I*hbar*D(self.Psi, y))
             self.pz     = Eq(var(r'\hat{p}_z'),  -I*hbar*Derivative(self.Psi, z))
             self.px2    = Eq(var(r'\hat{p}_x^2'), (-I*hbar)**2*D(self.Psi, x, 2))
-            self.pxop   = Eq(var(r'\hat{p}_x'), DifferentialOperator(-I*hbar*D(self.Psi, x), self.Psi).expr)
+            self.pxop   = Eq(var(r'\hat{p}_x'),   DifferentialOperator(-I*hbar*D(self.Psi, x), self.Psi).expr)
             self.px2op  = Eq(var(r'\hat{p}^2_x'), DifferentialOperator(-I*hbar*D(self.pxop.rhs, x), self.Psi).expr)
             # todo ERROR in DifferantialOperator application
+
+####----> Various operators.
+            self.OOp    = Operator('Ohat')
+            self.HOp    = Operator('Hhat')
+            
 ####----> Translation operator.
             """
             todo
@@ -392,7 +398,7 @@ class quantum_mechanics(branch):
             self.exp_V = Eq(var(r'\langle{V}\rangle'), Integral(conjugate(self.Psi)*qapply(self.V*self.Psi), (x,xmin,xmax)))
             self.exp_T = Eq(var(r'\langle{T}\rangle'), self.exp_px2.rhs/(2*m_))
             self.exp_H = Eq(var(r'\langle{H}\rangle'), Integral(conjugate(self.Psi)*self.H.rhs, (x,xmin,xmax)))
-            self.HOp = Eq(S('H'), hbar**2/(2*m_)*(DifferentialOperator(diff(self.Psi, x), self.Psi))**2 + Operator(self.V*self.Psi))
+            self.HOp_Psi = Eq(S('H'), hbar**2/(2*m_)*(DifferentialOperator(diff(self.Psi, x), self.Psi))**2 + Operator(self.V*self.Psi))
             self.SchrodingerEq = Eq(-(hbar**2)/(2*m_)*diff(self.Psi, x, 2) + self.V*self.Psi, I*hbar*diff(self.Psi, t, 1))
             self.SchrodingerEq_TI = self.SchrodingerEq_Time_Independent = Eq(-(hbar**2)/(2*m_)*diff(self.Psi,x,2) + self.V*self.Psi , En()*self.Psi)
 
@@ -429,8 +435,11 @@ class quantum_mechanics(branch):
             self.comJzJp = Eq(Commutator(Jz, Jplus),   hbar*Jplus)
             self.comJzJm = Eq(Commutator(Jz, Jminus), -hbar*Jminus)
             self.comJpJm = Eq(Commutator(Jplus, Jminus), 2*hbar*Jz)
-            
-            
+
+
+#### HEISENBERG EQUATION            
+            self.HeisenbergEq_tindep = Eq(D(self.OOp, t), I/hbar*Commutator(self.HOp, self.OOp))
+
 #### TIME EVOLUTION
             self.time_evolution_psixt_from_phik = Eq(psixt, 1/(sqrt(2*pi))*Integral(phik*exp(I*(k*x-hbar*k**2/(2*m_))) , (k,-oo,oo)))
             self.time_evolution_psixt_from_psix = Eq(psixt, 1/(sqrt(2*pi))*Integral( fourier_transform(1/sqrt(2*pi)*psix, x, k).subs({k:k/(2*pi)})*exp(I*(k*x-hbar*k**2/(2*m_))) , (k,-oo,oo) ))

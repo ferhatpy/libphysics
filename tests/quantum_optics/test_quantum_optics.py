@@ -64,9 +64,10 @@ class sets:
 
     # Execution settings.
     test_all = {0:False, 1:True}[0]
-    dictflow = {100:"get_formulary", 150:"get_subformulary",
-                200:"single_mode", 300:"cartesian"}
-    flow = [dictflow[i] for i in [200]]
+    dictflow = {1:"get_formulary", 2:"get_subformulary",
+                201:"single_mode", 220:"Eq2.20", 242:"Eq2.42-2.48",
+                256:"Eq2.56"}
+    flow = [dictflow[i] for i in [242]]
     if test_all: flow = [dictflow[i] for i in dictflow.keys()]
 
 print("Test of the {0}.".format(sets.flow))
@@ -76,7 +77,6 @@ print("Test of the {0}.".format(sets.flow))
 ### get_formulary
 if "get_formulary" in sets.flow:
     oqopt.__init__()
-    oqopt.get_formulary()
     oqopt.get_formulary(style="eq")
 
 # ### get_subformulary
@@ -89,7 +89,7 @@ if "get_subformulary" in sets.flow:
 # ### Single mode of the electromagnetic field
 
 ### Single mode of the electromagnetic field (class_type = 'default')
-if "single_mode" in sets.flow:
+if "Eq2.5->2.6" in sets.flow:
     print("Single mode of the electromagnetic field (default class_type)")
     oqopt.__init__(class_type="default")
 
@@ -127,6 +127,45 @@ if "single_mode" in sets.flow:
     # Deep copy creates an independent instance of the branch class.
     oqopt2 = deepcopy(oqopt)
     assert oqopt2 is not oqopt
+    
+if "Eq2.8" in sets.flow:
+    """
+    todo HW
+    """
+    pass
+
+if "Eq2.20" in sets.flow:
+    a  = oqopt.aop
+    ad = oqopt.adop
+    
+    subs = {oqmec.OOp:a, oqmec.HOp:oqmec.qho.Hop.rhs}
+    step1 = oqmec.HeisenbergEq_tindep.xreplace(subs)
+    step2 = simplify(step1.rhs.doit())
+    com = oqmec.qho.com_a_ad
+    pprints("step1=", step1,
+            "step2=", step2)
+    
+if "Eq2.42-2.48" in sets.flow:
+    a  = oqopt.aop
+    ad = oqopt.adop
+    eq2_42_1 = oqmec.qho.nb(n-1)*a*oqmec.qho.nk(n)
+    eq2_42_2 = qapply(eq2_42_1)
+    
+    eq2_44_1 = oqmec.qho.nb(n)*oqopt.Esingle_modeOp.rhs*oqmec.qho.nk(n)
+    eq2_44_2 = qapply(eq2_44_1)
+    
+    eq2_45_1 = oqmec.qho.nb(n)*oqopt.Esingle_modeOp.rhs*oqopt.Esingle_modeOp.rhs*oqmec.qho.nk(n)
+    eq2_45_2 = simplify(qapply(eq2_45_1))
+    
+    eq2_48_1 = Commutator(oqmec.qho.N.rhs, oqopt.Esingle_modeOp.rhs)
+    eq2_48_2 = qapply(eq2_28_1).doit().simplify()
+    
+if "Eq2.56" in sets.flow:  
+    # todo HW
+    pass
+    
+  
+    
 
 # ### Cartesian representation
 

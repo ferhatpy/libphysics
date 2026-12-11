@@ -10,7 +10,7 @@ at the place where the class used to be defined, in the global namespace of
 mechanics/mechanics.py. Hence all imports, global symbols and functions of that
 module are available here exactly as before the split (see libinclude.py).
 """
-
+from libreflection import *
 
 class vectorial(branch):
     """

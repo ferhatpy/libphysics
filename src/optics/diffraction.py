@@ -75,13 +75,13 @@ class diffraction(branch):
                 self.name = "Fresnel Diffraction"
                 self.class_type = "Fresnel"
                 self.integrand  = Uapr*Eli*exp( I*k/(2*z)*((x-x0)**2+(y-y0)**2) )
-                self.integral   = Eq(_El, (exp(I*k*z)/(I*l*z))*Integral(self.integrand, (y0, y0min, y0max), (x0,x0min,x0max)) )
+                self.integral   = Eq(_El, (exp(I*k*z)/(I*l*z))*Integral(self.integrand, (y0, y0min, y0max), (x0, x0min, x0max)) )
                 # Fresnel Diffraction Expanded Integral
                 self.Fresnel_Diff_IntEx  = Eq(_El, ( exp(I*k*z)/(I*l*z))*(exp(I*k/(2*z)*(x**2 + y**2)))*Integral(Uapr*Eli*exp( I*k/(2*z)*(x0**2+y0**2))*exp(-I*2*pi/(l*z)*(x*x0+y*y0)), (y0, y0min, y0max), (x0,x0min,x0max)) )
                 self.EField     = Eq(_El, self.integral.rhs)
                 self.intensity  = Eq(_I, exp(I*k*z)/(I*l*z)*conjugate(exp(I*k*z)/(I*l*z))* \
-                                     (Integral(re(self.integrand), (y0, y0min, y0max), (x0,x0min,x0max))**2+ \
-                                      Integral(im(self.integrand), (y0, y0min, y0max), (x0,x0min,x0max))**2 ))
+                                     (Integral(re(self.integrand), (y0, y0min, y0max), (x0, x0min, x0max))**2+ \
+                                      Integral(im(self.integrand), (y0, y0min, y0max), (x0, x0min, x0max))**2 ))
         self.Fresnel = Fresnel()
 
 
@@ -95,11 +95,11 @@ class diffraction(branch):
                 self.class_type = "Rayleigh_Sommerfeld"
                 self.name = "Rayleigh-Sommerfeld Diffraction Integral"
                 self.integrand  = Uapr*Eli*z*exp(I*k*sqrt((x-x0)**2+(y-y0)**2+z**2))/((x-x0)**2+(y-y0)**2+z**2)
-                self.integral   = Eq(_El, 1/(I*l)*Integral(self.integrand, (y0, y0min, y0max), (x0,x0min,x0max)) )
+                self.integral   = Eq(_El, 1/(I*l)*Integral(self.integrand, (y0, y0min, y0max), (x0, x0min, x0max)) )
                 self.EField     = Eq(_El, self.integral.rhs)
                 self.intensity  = Eq(_I, 1/(I*l)*conjugate(1/(I*l))* \
-                                    (Integral(re(self.integrand), (y0, y0min, y0max), (x0,x0min,x0max))**2+ \
-                                     Integral(im(self.integrand), (y0, y0min, y0max), (x0,x0min,x0max))**2 ))
+                                    (Integral(re(self.integrand), (y0, y0min, y0max), (x0, x0min, x0max))**2+ \
+                                     Integral(im(self.integrand), (y0, y0min, y0max), (x0, x0min, x0max))**2 ))
         self.Rayleigh_Sommerfeld = Rayleigh_Sommerfeld()
 
 

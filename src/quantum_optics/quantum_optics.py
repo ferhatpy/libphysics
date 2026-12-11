@@ -16,7 +16,6 @@ try:
 except NameError:
     pass
 
-
 import libphyscon as pc
 from sympy.abc import *
 from sympy import*
@@ -37,18 +36,26 @@ class quantum_optics(branch):
         """
         Common global symbols, functions.
         """
-        global eps0,mu0,w,theta,V,k
+        
+        # Scalar Symbols
+        global x,y,z,t,w,theta,V,k
+        global eps0,mu0
+        global E0,B0
+        x,y,z = symbols('x y z', real=True)
+        t = symbols('t', real=True, positive=True)
         V = symbols('V', real=True, positive=True)
         k = symbols('k', real=True, nonzero=True)
-
-        global t
-        t = symbols('t', real=True, positive=True)
-        
-        global vE,vB,vA,vS
-        vE,vB,vA,vS = symbols('Ebold Bbold Abold Sbold', vector=True)
         [eps0,mu0,w,theta]   = symbols('epsilon_0 mu_0 w theta', positive=True, real=True)
+        E0, B0 = symbols('E_0 B_0', real=True)
         
-        # Function symbols
+        
+        # Vector Symbols
+        global vr,vE,vB,vA,vS
+        vr = symbols('rbold', vector=True)
+        vE,vB,vA,vS = symbols('Ebold Bbold Abold Sbold', vector=True)
+        
+        
+        # Function Symbols
         global q,p
         q,p       = [Function('q')(t), Function('p')(t)]  # Generalized coordinates
         
@@ -60,7 +67,9 @@ class quantum_optics(branch):
             global C
             global Ex,Bx,Ax,Sx, Ey,By,Ay,Sy, Ez,Bz,Az,Sz
             
-            C           = CoordSys3D('C')
+            C  = CoordSys3D('C')
+            vr = Eq(S('r_x')*C.i + S('r_y')*C.j + S('r_z')*C.k, x*C.i + y*C.j + z*C.k)
+            
             Ex,Bx,Ax,Sx = symbols('E_x B_x A_x S_x', real=True)
             Ey,By,Ay,Sy = symbols('E_y B_y A_y S_y', real=True)
             Ez,Bz,Az,Sz = symbols('E_z B_z A_z S_z', real=True)
@@ -87,7 +96,16 @@ class quantum_optics(branch):
         if self.class_type == "cartesian":
             self.Esingle_mode = Eq(Symbol(r'E_{x}(z,t)'), sqrt(2*w**2/(V*eps0))*q*sin(k*z))
             self.Bsingle_mode = Eq(Symbol(r'B_{y}(z,t)'), mu0*eps0/k*sqrt(2*w**2/(V*eps0))*Derivative(q,t)*cos(k*z))
-        
+            self.Hsingle_mode = Eq(Symbol('H'), S(1)/2*Integral(eps0*self.Esingle_mode.rhs**2 + self.Bsingle_mode.rhs**2/mu0, (x,0,L), (y,0,L), (z,0,L)))
+            self.H            = Eq(Symbol('H'), S(1)/2*Integral(eps0*vE.dot(vE) + vB.dot(vB)/mu0, (x), (y), (z)))
+            self.aop          = oqmec.qho.a
+            self.adop         = oqmec.qho.ad
+            self.Esingle_modeOp = Eq(Symbol(r'\hat{E}_x(z,t)'), E0*(self.aop + self.adop)*sin(k*z))
+            self.Bsingle_modeOp = Eq(Symbol(r'\hat{B}_y(z,t)'), B0*1/I*(self.aop - self.adop)*cos(k*z))
+            
+            # self.X1 = # todo (2.52) HW
+            # self.X2 = # todo (2.53) HW
+            
     @staticmethod
     def __doc__():
         return("Document of <template> class.")
