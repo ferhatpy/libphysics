@@ -33,4 +33,4 @@ class finite_quantum_well(branch):
 #                    E_bsn = E_n + V_0 for shallow narrow well
 #                    self.E_bsn = Eq(var(r'E_n + V_0'), (n**2 * pi**2 * hbar**2)/(2*m*(2*a)**2))
 #                    2.169
-        self.T = self.transmission_coefﬁcient = Eq(var(r'T^{-1}'), 1 + ((V0**2)/(4*En()*(En()+V0)) * (sin((2*a)/(hbar) * sqrt(2*m*(En()+V0))))**2)) # todo look desai
+        self.T = self.transmission_coefficient = Eq(var(r'T^{-1}'), 1 + ((V0**2)/(4*En()*(En()+V0)) * (sin((2*a)/(hbar) * sqrt(2*m*(En()+V0))))**2)) # todo look desai

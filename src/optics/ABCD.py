@@ -161,8 +161,8 @@ class ABCD(branch):
                                                parent.R(n1,n2,R1).rhs.doit())
                         ).xreplace({n1:1, n2:n, n3:1}))
                     self.f  = Eq(1/f, (n-1)/R1 + (1-n)/R2) # Kloos2007 1.40
-                    self.h1 = Eq(h1, -f * (n-1)/R1 * t/n)
-                    self.h2 = Eq(h2, -f * (1-n)/R2 * t/n)
+                    self.h1 = Eq(h1, 0)  # thick-lens h1, h2 with t -> 0
+                    self.h2 = Eq(h2, 0)
 
                     # Matrices
                     self.abcd = lambda f=f: Eq(S('F'), UnevaluatedExpr(Matrix(((1, 0),
@@ -172,9 +172,9 @@ class ABCD(branch):
                                                                  self.abcd().rhs.doit(), 
                                                                  parent.G.rhs.doit())))      # Kloos2007 1.49, 1.47
                     self.imaging_condition = Eq(1/f, expand(solve(self.TM.rhs.doit()[0,1], 1/f)[0])) # s12 = 0 1.50
+                    self.transfer_matrix = self.TM
 
                 self.system_matrix = self.SM
-                self.transfer_matrix = self.TM
 
             @staticmethod
             def __doc__():
@@ -201,12 +201,12 @@ class ABCD(branch):
                 self.name = "Telescope"
                 self.inair = inair
                 if not self.inair:
-                    pass
+                    raise NotImplementedError("telescope outside air")  # TODO: lenses in a medium
                 else:
                     self.f  = Eq(1/f, 1/f1 + 1/f2 - d/(f1*f2)) # Kloos2007 1.56 # kaldik. do a microscope
                     # Matrices
                     self.abcd = lambda f=f: Eq(S('F'), UnevaluatedExpr(Matrix(((-f2/f1, f1+f2),
-                                                                               (     0, f1/f2))))) # Kloos2007 1.54
+                                                                               (     0, -f1/f2))))) # Kloos2007 1.54
                     self.SM = Eq(S('SM'), UnevaluatedExpr(MatMul(parent.thin_lens.abcd(f2).rhs.doit(), 
                                                                  parent.T(d).rhs.doit(), 
                                                                  parent.thin_lens.abcd(f1).rhs.doit())))     # Kloos2007 1.52

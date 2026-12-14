@@ -1,0 +1,33 @@
+
+## src/quantum_mechanics/hydrogen.py: 93 mutants, 1 survived, score 99%
+  SURVIVED line 28: Mult -> Div            | self.Rnl = lambda n=n, l=l, r=r, Z=1:Eq( S(f'R_{n}{l}(r)'), sqrt((2*Z/(n*self.a_mu.lhs))**3*factorial(n-l-1)/(
+
+## src/quantum_mechanics/delta_quantum_well.py: 46 mutants, 0 survived, score 100%
+
+## src/quantum_mechanics/infinite_quantum_well.py: 20 mutants, 0 survived, score 100%
+
+## src/quantum_mechanics/quantum_harmonic_oscillator.py: 99 mutants, 0 survived, score 100%
+
+## src/methods/integrals.py: 0 mutants, 0 survived, score 0%
+
+## src/methods/defintegrals.py: 6 mutants, 0 survived, score 100%
+
+## src/optics/ABCD.py: 156 mutants, 0 survived, score 100%
+
+## src/optics/Fiber_Bragg_Grating.py: 44 mutants, 0 survived, score 100%
+
+## src/statistical_physics/statistical_physics.py: 148 mutants, 12 survived, score 92%
+  SURVIVED line 142: drop unary minus       | -mp.diff(lambda B: self.F(engF, g, T, j, n, kB, N), point))
+  SURVIVED line 131: 1 -> 2                 | self.S   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 137: 1 -> 2                 | self.Cv  = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 137: 1 -> 2                 | self.Cv  = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 141: 1 -> 2                 | self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 141: 1 -> 2                 | self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 141: 1 -> 2                 | self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 141: 1 -> 2                 | self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 141: 1.0 -> 2.0             | self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 128: 1 -> 2                 | self.U   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 137: 1 -> 2                 | self.Cv  = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+  SURVIVED line 141: 1 -> 2                 | self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
+
+TOTAL: 612 mutants, 599 killed, score 98%

@@ -81,7 +81,9 @@ class sets:
     
     # Execution settings.
     test_all = {0:False, 1:True}[1]
+    test_all = test_all or bool(os.environ.get("LIBPHYSICS_TEST_ALL"))  # set by tests/test_smoke_scripts.py
     dictflow = dict(
+        formulary = {100:"get_formulary", 150:"get_subformulary"},
         ch1 = {1:"p1.3",3:"p1.5",4:"p1.9",5:"p1.17"},
         ch2 = {24:"p2.4",27:"p2.7",29:"p2.9",25:"e2.5",211:"p2.11",212:"p2.12",
                232:"ch2.3.2",26:"e2.6",222:"p2.22",26:"ch2.6",233:"p2.33",241:"p2.41"},
@@ -102,17 +104,17 @@ print("Test of the {0}.".format(sets.flow))
 
 #### get_formulary
 if "get_formulary" in sets.flow:
-    omec.__init__()
-    omec.get_formulary()
-    omec.get_formulary(style="eq")
+    oqmec.__init__()
+    oqmec.get_formulary()
+    oqmec.get_formulary(style="eq")
 
 # ### get_subformulary
 
 #### get_subformulary    
 if "get_subformulary" in sets.flow:
-    omec.class_type = ""
-    omec.__init__()
-    omec.get_subformulary()
+    oqmec.class_type = ""
+    oqmec.__init__()
+    oqmec.get_subformulary()
 
 # ## Chapter 6 Time-Independent Perturbation Theory
 

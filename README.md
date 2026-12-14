@@ -18,6 +18,18 @@ pip install -r requirements.txt
 pip install --no-deps torchsympy
 ```
 
+## Running the tests
+
+``` sh
+pip install -r requirements-dev.txt
+pytest -m "not slow" -n auto   # about 15 s (-n auto runs tests in parallel)
+pytest -m slow -n auto         # optics scripts, needs: pip install torch torchquad numba
+```
+
+`tests/test_smoke_scripts.py` runs every demo script in `tests/` with all of its blocks switched on (`LIBPHYSICS_TEST_ALL=1`). `tests/units/` checks the physical dimensions of the formularies and the constants in `libphyscon.py` against CODATA. `tests/known_answers/` compares library results with textbook answers, `tests/properties/` checks physical laws (limits, conservation, symmetries) with Hypothesis, and `tests/snapshots/` catches unintended formula changes (see its README to update a snapshot on purpose). Real pytest tests go in those four folders.
+
+`python scripts/mutation_check.py` plants small errors in the tested source files and reports the ones no test catches (about 25 minutes).
+
 ## Running a Jupyter Notebook without Installation
 
 With [https://mybinder.org/](https://mybinder.org/), you can run a Jupyter notebook without installing anything on your computer.

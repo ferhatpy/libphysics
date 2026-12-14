@@ -84,7 +84,7 @@ class ABCD_Ghatak(branch):
                     MatMul(parent.R(1,n,R2).rhs.doit(), parent.T(t,n).rhs.doit(), parent.R(n,1,R1).rhs.doit())
                     ) # (51)
         
-                self.focal_lengthP1P2 = Eq(f, parent.P1.rhs + parent.P2.rhs*(1-t*parent.P1.rhs/n) )        # (73)
+                self.focal_lengthP1P2 = Eq(f, 1/(parent.P1.rhs + parent.P2.rhs*(1-t*parent.P1.rhs/n)) )        # (73)
                 self.focal_length = Eq(f, ((n-1)*(1/R1-1/R2) + (n-1)**2*t/(n*R1*R2))**(-1) ) # (74)
                 self.f = self.focal_length
         

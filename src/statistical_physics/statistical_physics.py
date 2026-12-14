@@ -135,7 +135,7 @@ class statistical_mechanics(branch):
                     -N*kB*T*mp.log(self.Zsp(engF, g, T, j, n, kB)))
                 
                 self.Cv  = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
-                    mp.diff(lambda T: self.U(engF, g, T, j, n, kB, N, point), point))
+                    mp.diff(lambda t: self.U(engF, g, t, j, n, kB, N, t), point))
                 
                 # kaldik todo check whether B must be an argument of the lambda function
                 self.M   = lambda engF=lambda _:_, g=lambda _:1, T=1, j=1, n=mp.inf, kB=1, N=1, point=1.0: (
@@ -164,7 +164,7 @@ class statistical_mechanics(branch):
 
 #### 4) canonical            
         if self.class_type == "canonical":
-            self.ZN_ideal_gas  = Eq(symbols('Z_N(Ideal gas)'), (1/(factorial(N)*h**(3*N)))*Integral(exp(-engF/(kB*T)), (p_i,-oo,oo), (q_i,-oo,oo)) )
+            self.ZN_ideal_gas  = Eq(Symbol('Z_N(Ideal gas)'), (1/(factorial(N)*h**(3*N)))*Integral(exp(-engF/(kB*T)), (p_i,-oo,oo), (q_i,-oo,oo)) )
             self.ZN  = Eq(symbols('Z_N'), self.subformulary.Z_Ideal_Gas) # todo sil
             self.F   = Eq(symbols('F'), -kB*T*log(self.ZN.rhs))
 

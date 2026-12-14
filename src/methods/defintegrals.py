@@ -25,7 +25,7 @@ class defintegrals:
         self.tan   = Eq(Integral(tan(x),x), integrate(tan(x),x))
         self.cot   = Eq(Integral(cot(x),x), integrate(cot(x),x))
         self.sec   = Eq(Integral(sec(x),x), integrate(sec(x),x))
-        self.csc   = Eq(Integral(csc(x),x), integrate(sin(x),x))
+        self.csc   = Eq(Integral(csc(x),x), integrate(csc(x),x))
         
         # Hyperbolic Functions.
         self.sinh  = Eq(Integral(sinh(x),x), integrate(sinh(x),x))
@@ -33,7 +33,7 @@ class defintegrals:
         self.tanh  = Eq(Integral(tanh(x),x), integrate(tanh(x),x))
         self.coth  = Eq(Integral(coth(x),x), integrate(coth(x),x))
         self.sech  = Eq(Integral(sech(x),x), integrate(sech(x),x))
-        self.csch  = Eq(Integral(csch(x),x), integrate(sinh(x),x))
+        self.csch  = Eq(Integral(csch(x),x), integrate(csch(x),x))
         
         # Exponential Functions.
         self.xexp   = Eq(Integral(x*exp(-x), (x,0,oo)), 

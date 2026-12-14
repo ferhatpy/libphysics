@@ -18,7 +18,7 @@ func_names = [{100:"plot_sympfunc", 200:"plot_list", 350:"read_latex_file",
               300:"pprints", 500:"substitute", 600:"table_function",
               700:"plot_energy_levels"}[i] 
                 for i in [350,]]
-input_path = "input/libsympy/"
+input_path = "input/"
 print(func_names, "\n")
 
 
