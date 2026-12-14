@@ -277,7 +277,8 @@ if "diffraction_rectangular" in sets.flow:
     # below sets the chunk explicitly.  The separable evaluator of
     # torchsympy_new only ever evaluates the 1D factors on the *distinct*
     # screen coordinates, so the mesh itself is cheap here.
-    n = {1:100, 2:200, 5:500, 6:1024}[6]
+    # DIFFRACTION_N fixes the mesh (the smoke test uses a small one to stay fast).
+    n = int(os.environ.get("DIFFRACTION_N", {1:100, 2:200, 5:500, 6:1024}[6]))
     # Number of screen points evaluated simultaneously; keeps the memory bounded
     # independently of n.  Lower it if you still run out of memory.
     chunk_size_params = 4096
@@ -286,7 +287,7 @@ if "diffraction_rectangular" in sets.flow:
     # spacing is lambda*z/L, so a mesh that is fine enough at z = 400 mm shows
     # moire at z = 40 mm.  This is a property of the screen sampling, not of
     # the integration, so it is handled here rather than in the library.
-    auto_screen_resolution = {0:False, 1:True}[1]
+    auto_screen_resolution = {0:False, 1:True}[1] and "DIFFRACTION_N" not in os.environ
     n_max = {1:1000, 2:2000, 3:200}[1]
     config = {0:0, 1:"LakshminarayananFig11_3",
               61:"Abedin2005Fig6a", 62:"Abedin2005Fig6b",

@@ -36,7 +36,8 @@ def test_script_runs(script, needs, tmp_path):
     path = TESTS / script
     work = tmp_path / "work"
     shutil.copytree(path.parent, work, ignore=shutil.ignore_patterns("output", "*.ipynb", "__pycache__"))
-    env = dict(os.environ, MPLBACKEND="Agg", LIBPHYSICS_TEST_ALL="1",
+    # A coarse diffraction screen: this checks that the script runs, the baselines check the numbers.
+    env = dict(os.environ, MPLBACKEND="Agg", LIBPHYSICS_TEST_ALL="1", DIFFRACTION_N="101",
                PYTHONPATH=os.pathsep.join(filter(None, [str(SRC), os.environ.get("PYTHONPATH")])))
     proc = subprocess.run([sys.executable, path.name], cwd=work, env=env,
                           capture_output=True, text=True, timeout=1800)
