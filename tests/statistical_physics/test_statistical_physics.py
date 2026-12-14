@@ -53,6 +53,7 @@ class sets:
     
     # Execution settings.
     test_all = {0:False, 1:True}[1]
+    test_all = test_all or bool(os.environ.get("LIBPHYSICS_TEST_ALL"))  # set by tests/test_smoke_scripts.py
     dictflow = dict(
         ch1 = {100:"get_formulary", 
                 310:"1D_1/2_paramagnet_way1", 311:"1D_1/2_paramagnet_way2", 

@@ -35,7 +35,7 @@ class quantum_harmonic_oscillator(branch):
         self.V  = Eq(V, S(1)/2*m_*w**2*self.x2op.rhs)
         self.Vx = Eq(V, S(1)/2*m_*w**2*x**2)
         self.H = Eq(H, simplify(self.p2op.rhs/(2*m_) + self.V.rhs))
-        self.Hx = Eq(H, DifferentialOperator(-hbar**2/(2*m_)*Derivative(f(x),x,2) + S(1)/2*m_*w**2*x**2, f(x)))
+        self.Hx = Eq(H, DifferentialOperator(-hbar**2/(2*m_)*Derivative(f(x),x,2) + S(1)/2*m_*w**2*x**2*f(x), f(x)))
         self.Hop= Eq(Symbol('Hhat'), hbar*w*(self.ad*self.a + S(1)/2))
         self.En = lambda n=n:Eq(S(f'E_{n}'), (n+S(1)/2)*hbar*w)
         # todo 2.51

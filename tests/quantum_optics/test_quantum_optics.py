@@ -64,9 +64,10 @@ class sets:
 
     # Execution settings.
     test_all = {0:False, 1:True}[0]
+    test_all = test_all or bool(os.environ.get("LIBPHYSICS_TEST_ALL"))  # set by tests/test_smoke_scripts.py
     dictflow = {1:"get_formulary", 2:"get_subformulary",
-                201:"single_mode", 220:"Eq2.20", 242:"Eq2.42-2.48",
-                256:"Eq2.56"}
+                201:"single_mode", 205:"Eq2.5->2.6", 208:"Eq2.8", 220:"Eq2.20", 242:"Eq2.42-2.48",
+                256:"Eq2.56", 300:"cartesian"}
     flow = [dictflow[i] for i in [242]]
     if test_all: flow = [dictflow[i] for i in dictflow.keys()]
 
@@ -158,7 +159,7 @@ if "Eq2.42-2.48" in sets.flow:
     eq2_45_2 = simplify(qapply(eq2_45_1))
     
     eq2_48_1 = Commutator(oqmec.qho.N.rhs, oqopt.Esingle_modeOp.rhs)
-    eq2_48_2 = qapply(eq2_28_1).doit().simplify()
+    eq2_48_2 = qapply(eq2_48_1).doit().simplify()
     
 if "Eq2.56" in sets.flow:  
     # todo HW
@@ -173,6 +174,7 @@ if "Eq2.56" in sets.flow:
 if "cartesian" in sets.flow:
     print("Cartesian representation (class_type = 'cartesian')")
     oq = quantum_optics("cartesian")
+    qom = sys.modules["quantum_optics.quantum_optics"]  # the module; its name is shadowed by the class
     assert oq.class_type == "cartesian"
 
     # define_symbols() stores these symbols in the module's global namespace.

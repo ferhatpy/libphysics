@@ -115,7 +115,7 @@ from optics import *
 # The only change with respect to test_optics.py: the fixed library.  It is
 # API-compatible, so it is imported under the usual name.
 
-import torchsympy_ibrahim_better as torchsympy
+import torchsympy  # src/torchsympy.py, which now includes the separable/shift-invariant fix
 
 # from numba import jit
 import torch
@@ -155,6 +155,7 @@ class sets:
     
     # Execution settings.
     test_all = {0:False, 1:True}[0]
+    test_all = test_all or bool(os.environ.get("LIBPHYSICS_TEST_ALL"))  # set by tests/test_smoke_scripts.py
     usecupy = {0:False, 1:True}[0]
     usetorchsympy = {0:False, 1:True}[1]
     dictflow = dict(

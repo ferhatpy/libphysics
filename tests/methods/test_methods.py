@@ -67,7 +67,9 @@ class sets:
     
     # Execution settings.
     test_all = {0:False, 1:True}[1]
+    test_all = test_all or bool(os.environ.get("LIBPHYSICS_TEST_ALL"))  # set by tests/test_smoke_scripts.py
     dictflow = dict(
+        formulary = {100:"get_formulary", 150:"get_subformulary"},
         examples = {13:"e1.3",14:"e1.4",15:"e1.5",16:"e1.6",17:"vector_products"},
         problems = {13:"p1.3"})
     flow = [dictflow["examples"][i] for i in [17]]

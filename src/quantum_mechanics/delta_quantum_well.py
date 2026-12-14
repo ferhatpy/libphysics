@@ -26,5 +26,6 @@ class delta_quantum_well(branch):
         self.psi= Eq(var(r'psi(x)'), sqrt(m*alpha)/hbar * exp(-m*alpha*abs(x)/hbar**2) )
         self.En = Eq(var('E'), -(m*alpha**2)/(2*hbar**2))
 #                    2.141
-        self.R = self.reflection_coefﬁcient   = Eq(var('R'), 1/(1 + ((2*hbar**2*self.En.rhs) / (m*alpha**2))))
-        self.T = self.transmission_coefﬁcient = Eq(var('T'), 1/(1 + ((m*alpha**2)/(2*hbar**2*self.En.rhs))))
+        E = symbols('E', positive=True)  # scattering energy
+        self.R = self.reflection_coefficient   = Eq(var('R'), 1/(1 + ((2*hbar**2*E) / (m*alpha**2))))
+        self.T = self.transmission_coefficient = Eq(var('T'), 1/(1 + ((m*alpha**2)/(2*hbar**2*E))))

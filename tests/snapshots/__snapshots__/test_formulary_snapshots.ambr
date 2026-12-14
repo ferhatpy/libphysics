@@ -1,0 +1,451 @@
+# serializer version: 1
+# name: test_formulary_snapshot[mechanics_analytical]
+  '''
+  analytical.Eulers_equation = \sum_{n=1}^{m} \left(-1\right)^{n} \frac{d^{n + 1}}{d t^{n}d u{\left(t \right)}} f{\left(u{\left(t \right)},t \right)} = 0
+  analytical.F_i = F_{i} = \frac{d}{d q_{i}{\left(t \right)}} L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)}
+  analytical.H = H = - L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} + \sum_{i=1}^{n} p_{i}{\left(t \right)} \dot{q}_{i}{\left(t \right)}
+  analytical.Hamiltonian = H = - L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} + \sum_{i=1}^{n} p_{i}{\left(t \right)} \dot{q}_{i}{\left(t \right)}
+  analytical.Hamiltons_equations_I = \dot{q}_{i}{\left(t \right)} = \frac{d}{d p_{i}{\left(t \right)}} H{\left(q_{i}{\left(t \right)},p_{i}{\left(t \right)},t \right)}
+  analytical.Hamiltons_equations_II = \dot{p}_{i}{\left(t \right)} = - \frac{d}{d q_{i}{\left(t \right)}} H{\left(q_{i}{\left(t \right)},p_{i}{\left(t \right)},t \right)}
+  analytical.Lag = L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} = T{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} - V{\left(q_{i}{\left(t \right)} \right)}
+  analytical.Lagrange_equations_I = - \frac{d}{d q_{i}{\left(t \right)}} L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} + \frac{d^{2}}{d td \dot{q}_{i}{\left(t \right)}} L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} = 0
+  analytical.Lagrangian = L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} = T{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)} - V{\left(q_{i}{\left(t \right)} \right)}
+  analytical.T = T = T{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)}
+  analytical.V = V = V{\left(q_{i}{\left(t \right)} \right)}
+  analytical.kinetic_energy = T = T{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)}
+  analytical.p_i = p_{i}{\left(t \right)} = \frac{d}{d \dot{q}_{i}{\left(t \right)}} L{\left(q_{i}{\left(t \right)},\dot{q}_{i}{\left(t \right)},t \right)}
+  analytical.p_idot = \dot{p}_{i}{\left(t \right)} = - \frac{d}{d q_{i}{\left(t \right)}} H{\left(q_{i}{\left(t \right)},p_{i}{\left(t \right)},t \right)}
+  analytical.potential_energy = V = V{\left(q_{i}{\left(t \right)} \right)}
+  analytical.q_idot = \dot{q}_{i}{\left(t \right)} = \frac{d}{d p_{i}{\left(t \right)}} H{\left(q_{i}{\left(t \right)},p_{i}{\left(t \right)},t \right)}
+  oscillator.damped_harmonic_oscillator1 = \gamma \frac{d}{d t} x{\left(t \right)} + k x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = 0
+  oscillator.damped_harmonic_oscillator2 = 2 \beta \frac{d}{d t} x{\left(t \right)} + w_{0}^{2} x{\left(t \right)} + \frac{d^{2}}{d t^{2}} x{\left(t \right)} = 0
+  oscillator.driven_oscillator1 = \gamma \frac{d}{d t} x{\left(t \right)} + k x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = F_{0} \cos{\left(t w \right)}
+  oscillator.driven_oscillator2 = 2 \beta \frac{d}{d t} x{\left(t \right)} + w_{0}^{2} x{\left(t \right)} + \frac{d^{2}}{d t^{2}} x{\left(t \right)} = A \cos{\left(t w \right)}
+  oscillator.driven_oscillator3 = 2 \gamma m \frac{d}{d t} x{\left(t \right)} + m w_{0}^{2} x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = F_{0} \cos{\left(t w \right)}
+  '''
+# ---
+# name: test_formulary_snapshot[mechanics_scalar]
+  '''
+  oscillator.damped_harmonic_oscillator1 = \gamma \frac{d}{d t} x{\left(t \right)} + k x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = 0
+  oscillator.damped_harmonic_oscillator2 = 2 \beta \frac{d}{d t} x{\left(t \right)} + w_{0}^{2} x{\left(t \right)} + \frac{d^{2}}{d t^{2}} x{\left(t \right)} = 0
+  oscillator.driven_oscillator1 = \gamma \frac{d}{d t} x{\left(t \right)} + k x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = F_{0} \cos{\left(t w \right)}
+  oscillator.driven_oscillator2 = 2 \beta \frac{d}{d t} x{\left(t \right)} + w_{0}^{2} x{\left(t \right)} + \frac{d^{2}}{d t^{2}} x{\left(t \right)} = A \cos{\left(t w \right)}
+  oscillator.driven_oscillator3 = 2 \gamma m \frac{d}{d t} x{\left(t \right)} + m w_{0}^{2} x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = F_{0} \cos{\left(t w \right)}
+  scalar.F = F = m \frac{d^{2}}{d t^{2}} x{\left(t \right)}
+  scalar.H = H = \frac{m \left(\frac{d}{d t} x{\left(t \right)}\right)^{2}}{2} + \int\limits_{0}^{x{\left(t \right)}} k x{\left(t \right)}\, dx{\left(t \right)}
+  scalar.Hamiltonian = H = \frac{m \left(\frac{d}{d t} x{\left(t \right)}\right)^{2}}{2} + \int\limits_{0}^{x{\left(t \right)}} k x{\left(t \right)}\, dx{\left(t \right)}
+  scalar.HookesLaw = F = - k x{\left(t \right)}
+  scalar.IFT_Dirac_delta = \delta\left(t - \tau\right) = \frac{\int e^{i w \left(t - \tau\right)}\, dw}{2 \pi}
+  scalar.IFT_Gw = G{\left(t,\tau \right)} = \frac{\sqrt{2} \int \tilde{G}{\left(w \right)} e^{i w \left(t - \tau\right)}\, dw}{2 \sqrt{\pi}}
+  scalar.NewtonsLaw2 = F = m \frac{d^{2}}{d t^{2}} x{\left(t \right)}
+  scalar.T = T = \frac{m \left(\frac{d}{d t} x{\left(t \right)}\right)^{2}}{2}
+  scalar.U = U = \int\limits_{0}^{x{\left(t \right)}} k x{\left(t \right)}\, dx{\left(t \right)}
+  scalar.W = W = \int\limits_{x_{i}}^{x_{f}} m \frac{d^{2}}{d t^{2}} x{\left(t \right)}\, dx{\left(t \right)}
+  scalar.a = a = \frac{d^{2}}{d t^{2}} x{\left(t \right)}
+  scalar.acceleration = a = \frac{d^{2}}{d t^{2}} x{\left(t \right)}
+  scalar.energy = H = \frac{m \left(\frac{d}{d t} x{\left(t \right)}\right)^{2}}{2} + \int\limits_{0}^{x{\left(t \right)}} k x{\left(t \right)}\, dx{\left(t \right)}
+  scalar.force = F = m \frac{d^{2}}{d t^{2}} x{\left(t \right)}
+  scalar.inverse_Fourier_transform_Dirac_delta = \delta\left(t - \tau\right) = \frac{\int e^{i w \left(t - \tau\right)}\, dw}{2 \pi}
+  scalar.inverse_Fourier_transform_Gw = G{\left(t,\tau \right)} = \frac{\sqrt{2} \int \tilde{G}{\left(w \right)} e^{i w \left(t - \tau\right)}\, dw}{2 \sqrt{\pi}}
+  scalar.kinetic_energy = T = \frac{m \left(\frac{d}{d t} x{\left(t \right)}\right)^{2}}{2}
+  scalar.momentum = p = m \frac{d}{d t} x{\left(t \right)}
+  scalar.p = p = m \frac{d}{d t} x{\left(t \right)}
+  scalar.potential_energy = U = \int\limits_{0}^{x{\left(t \right)}} k x{\left(t \right)}\, dx{\left(t \right)}
+  scalar.v = v = \frac{d}{d t} x{\left(t \right)}
+  scalar.velocity = v = \frac{d}{d t} x{\left(t \right)}
+  scalar.work = W = \int\limits_{x_{i}}^{x_{f}} m \frac{d^{2}}{d t^{2}} x{\left(t \right)}\, dx{\left(t \right)}
+  '''
+# ---
+# name: test_formulary_snapshot[mechanics_vectorial]
+  '''
+  oscillator.damped_harmonic_oscillator1 = \gamma \frac{d}{d t} x{\left(t \right)} + k x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = 0
+  oscillator.damped_harmonic_oscillator2 = 2 \beta \frac{d}{d t} x{\left(t \right)} + w_{0}^{2} x{\left(t \right)} + \frac{d^{2}}{d t^{2}} x{\left(t \right)} = 0
+  oscillator.driven_oscillator1 = \gamma \frac{d}{d t} x{\left(t \right)} + k x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = F_{0} \cos{\left(t w \right)}
+  oscillator.driven_oscillator2 = 2 \beta \frac{d}{d t} x{\left(t \right)} + w_{0}^{2} x{\left(t \right)} + \frac{d^{2}}{d t^{2}} x{\left(t \right)} = A \cos{\left(t w \right)}
+  oscillator.driven_oscillator3 = 2 \gamma m \frac{d}{d t} x{\left(t \right)} + m w_{0}^{2} x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} x{\left(t \right)} = F_{0} \cos{\left(t w \right)}
+  vectorial.F = \left(F_{x}\right)\mathbf{\hat{i}_{C}} + \left(F_{y}\right)\mathbf{\hat{j}_{C}} + \left(F_{z}\right)\mathbf{\hat{k}_{C}} = \left(m \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(m \frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m \frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.H = H = \frac{m \left(\left(\frac{d}{d t} x{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} y{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} z{\left(t \right)}\right)^{2}\right)}{2} + \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} k \left(x{\left(t \right)} + y{\left(t \right)} + z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  vectorial.Hamiltonian = H = \frac{m \left(\left(\frac{d}{d t} x{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} y{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} z{\left(t \right)}\right)^{2}\right)}{2} + \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} k \left(x{\left(t \right)} + y{\left(t \right)} + z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  vectorial.HookesLaw = \left(F_{x}\right)\mathbf{\hat{i}_{C}} + \left(F_{y}\right)\mathbf{\hat{j}_{C}} + \left(F_{z}\right)\mathbf{\hat{k}_{C}} = \left(- k x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- k y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(- k z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.L = \left(L_{x}\right)\mathbf{\hat{i}_{C}} + \left(L_{y}\right)\mathbf{\hat{j}_{C}} + \left(L_{z}\right)\mathbf{\hat{k}_{C}} = \left(m y{\left(t \right)} \frac{d}{d t} z{\left(t \right)} - m z{\left(t \right)} \frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- m x{\left(t \right)} \frac{d}{d t} z{\left(t \right)} + m z{\left(t \right)} \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m x{\left(t \right)} \frac{d}{d t} y{\left(t \right)} - m y{\left(t \right)} \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.NewtonsLaw2 = \left(F_{x}\right)\mathbf{\hat{i}_{C}} + \left(F_{y}\right)\mathbf{\hat{j}_{C}} + \left(F_{z}\right)\mathbf{\hat{k}_{C}} = \left(m \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(m \frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m \frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.T = T = \frac{m \left(\left(\frac{d}{d t} x{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} y{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} z{\left(t \right)}\right)^{2}\right)}{2}
+  vectorial.Torque1 = \left(\tau_{x}\right)\mathbf{\hat{i}_{C}} + \left(\tau_{y}\right)\mathbf{\hat{j}_{C}} + \left(\tau_{z}\right)\mathbf{\hat{k}_{C}} = \left(y{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} z{\left(t \right)} - z{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- x{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} z{\left(t \right)} + z{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(x{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} y{\left(t \right)} - y{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.Torque2 = \left(\tau_{x}\right)\mathbf{\hat{i}_{C}} + \left(\tau_{y}\right)\mathbf{\hat{j}_{C}} + \left(\tau_{z}\right)\mathbf{\hat{k}_{C}} = \left(m y{\left(t \right)} \frac{d^{2}}{d t^{2}} z{\left(t \right)} - m z{\left(t \right)} \frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- m x{\left(t \right)} \frac{d^{2}}{d t^{2}} z{\left(t \right)} + m z{\left(t \right)} \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m x{\left(t \right)} \frac{d^{2}}{d t^{2}} y{\left(t \right)} - m y{\left(t \right)} \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.Tr1 = \left(\tau_{x}\right)\mathbf{\hat{i}_{C}} + \left(\tau_{y}\right)\mathbf{\hat{j}_{C}} + \left(\tau_{z}\right)\mathbf{\hat{k}_{C}} = \left(y{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} z{\left(t \right)} - z{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- x{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} z{\left(t \right)} + z{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(x{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} y{\left(t \right)} - y{\left(t \right)} \frac{\partial}{\partial t} m \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.Tr2 = \left(\tau_{x}\right)\mathbf{\hat{i}_{C}} + \left(\tau_{y}\right)\mathbf{\hat{j}_{C}} + \left(\tau_{z}\right)\mathbf{\hat{k}_{C}} = \left(m y{\left(t \right)} \frac{d^{2}}{d t^{2}} z{\left(t \right)} - m z{\left(t \right)} \frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- m x{\left(t \right)} \frac{d^{2}}{d t^{2}} z{\left(t \right)} + m z{\left(t \right)} \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m x{\left(t \right)} \frac{d^{2}}{d t^{2}} y{\left(t \right)} - m y{\left(t \right)} \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.U = U = \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} k \left(x{\left(t \right)} + y{\left(t \right)} + z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  vectorial.W = W = \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} \left(m \frac{d^{2}}{d t^{2}} x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} y{\left(t \right)} + m \frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  vectorial.a = \left(a_{x}\right)\mathbf{\hat{i}_{C}} + \left(a_{y}\right)\mathbf{\hat{j}_{C}} + \left(a_{z}\right)\mathbf{\hat{k}_{C}} = \left(\frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(\frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(\frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.acceleration = \left(a_{x}\right)\mathbf{\hat{i}_{C}} + \left(a_{y}\right)\mathbf{\hat{j}_{C}} + \left(a_{z}\right)\mathbf{\hat{k}_{C}} = \left(\frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(\frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(\frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.angular_momentum = \left(L_{x}\right)\mathbf{\hat{i}_{C}} + \left(L_{y}\right)\mathbf{\hat{j}_{C}} + \left(L_{z}\right)\mathbf{\hat{k}_{C}} = \left(m y{\left(t \right)} \frac{d}{d t} z{\left(t \right)} - m z{\left(t \right)} \frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(- m x{\left(t \right)} \frac{d}{d t} z{\left(t \right)} + m z{\left(t \right)} \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m x{\left(t \right)} \frac{d}{d t} y{\left(t \right)} - m y{\left(t \right)} \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.energy = H = \frac{m \left(\left(\frac{d}{d t} x{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} y{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} z{\left(t \right)}\right)^{2}\right)}{2} + \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} k \left(x{\left(t \right)} + y{\left(t \right)} + z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  vectorial.force = \left(F_{x}\right)\mathbf{\hat{i}_{C}} + \left(F_{y}\right)\mathbf{\hat{j}_{C}} + \left(F_{z}\right)\mathbf{\hat{k}_{C}} = \left(m \frac{d^{2}}{d t^{2}} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(m \frac{d^{2}}{d t^{2}} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m \frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.kinetic_energy = T = \frac{m \left(\left(\frac{d}{d t} x{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} y{\left(t \right)}\right)^{2} + \left(\frac{d}{d t} z{\left(t \right)}\right)^{2}\right)}{2}
+  vectorial.momentum = \left(p_{x}\right)\mathbf{\hat{i}_{C}} + \left(p_{y}\right)\mathbf{\hat{j}_{C}} + \left(p_{z}\right)\mathbf{\hat{k}_{C}} = \left(m \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(m \frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m \frac{d}{d t} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.p = \left(p_{x}\right)\mathbf{\hat{i}_{C}} + \left(p_{y}\right)\mathbf{\hat{j}_{C}} + \left(p_{z}\right)\mathbf{\hat{k}_{C}} = \left(m \frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(m \frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(m \frac{d}{d t} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.position = \left(r_{x}\right)\mathbf{\hat{i}_{C}} + \left(r_{y}\right)\mathbf{\hat{j}_{C}} + \left(r_{z}\right)\mathbf{\hat{k}_{C}} = \left(x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.potential_energy = U = \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} k \left(x{\left(t \right)} + y{\left(t \right)} + z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  vectorial.r = \left(r_{x}\right)\mathbf{\hat{i}_{C}} + \left(r_{y}\right)\mathbf{\hat{j}_{C}} + \left(r_{z}\right)\mathbf{\hat{k}_{C}} = \left(x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.v = \left(v_{x}\right)\mathbf{\hat{i}_{C}} + \left(v_{y}\right)\mathbf{\hat{j}_{C}} + \left(v_{z}\right)\mathbf{\hat{k}_{C}} = \left(\frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(\frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(\frac{d}{d t} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.velocity = \left(v_{x}\right)\mathbf{\hat{i}_{C}} + \left(v_{y}\right)\mathbf{\hat{j}_{C}} + \left(v_{z}\right)\mathbf{\hat{k}_{C}} = \left(\frac{d}{d t} x{\left(t \right)}\right)\mathbf{\hat{i}_{C}} + \left(\frac{d}{d t} y{\left(t \right)}\right)\mathbf{\hat{j}_{C}} + \left(\frac{d}{d t} z{\left(t \right)}\right)\mathbf{\hat{k}_{C}}
+  vectorial.work = W = \int\limits_{x_{i}}^{x_{f}}\int\limits_{y_{i}}^{y_{f}}\int\limits_{z_{i}}^{z_{f}} \left(m \frac{d^{2}}{d t^{2}} x{\left(t \right)} + m \frac{d^{2}}{d t^{2}} y{\left(t \right)} + m \frac{d^{2}}{d t^{2}} z{\left(t \right)}\right)\, dz{\left(t \right)}\, dy{\left(t \right)}\, dx{\left(t \right)}
+  '''
+# ---
+# name: test_formulary_snapshot[methods]
+  '''
+  Ynms.expand = Y_{n}^{m}\left(\theta,\phi\right) = \frac{\sqrt{\frac{2 n \left(- m + n\right)!}{\left(m + n\right)!} + \frac{\left(- m + n\right)!}{\left(m + n\right)!}} e^{i m \phi} P_{n}^{\left(m\right)}\left(\cos{\left(\theta \right)}\right)}{2 \sqrt{\pi}}
+  cross_product = \left(C_{x}\right)\mathbf{\hat{i}_{C}} + \left(C_{y}\right)\mathbf{\hat{j}_{C}} + \left(C_{z}\right)\mathbf{\hat{k}_{C}} = \left(A_{y} B_{z} - A_{z} B_{y}\right)\mathbf{\hat{i}_{C}} + \left(- A_{x} B_{z} + A_{z} B_{x}\right)\mathbf{\hat{j}_{C}} + \left(A_{x} B_{y} - A_{y} B_{x}\right)\mathbf{\hat{k}_{C}}
+  cross_product_theta = C = \sqrt{A_{x}^{2} + A_{y}^{2} + A_{z}^{2}} \sqrt{B_{x}^{2} + B_{y}^{2} + B_{z}^{2}} \sin{\left(\theta \right)}
+  defintegrals.cos = \int \cos{\left(x \right)}\, dx = \sin{\left(x \right)}
+  defintegrals.cosh = \int \cosh{\left(x \right)}\, dx = \sinh{\left(x \right)}
+  defintegrals.cot = \int \cot{\left(x \right)}\, dx = \log{\left(\sin{\left(x \right)} \right)}
+  defintegrals.coth = \int \coth{\left(x \right)}\, dx = x - \log{\left(\tanh{\left(x \right)} + 1 \right)} + \log{\left(\tanh{\left(x \right)} \right)}
+  defintegrals.csc = \int \csc{\left(x \right)}\, dx = \frac{\log{\left(\cos{\left(x \right)} - 1 \right)}}{2} - \frac{\log{\left(\cos{\left(x \right)} + 1 \right)}}{2}
+  defintegrals.csch = \int \operatorname{csch}{\left(x \right)}\, dx = \log{\left(\tanh{\left(\frac{x}{2} \right)} \right)}
+  defintegrals.sec = \int \sec{\left(x \right)}\, dx = - \frac{\log{\left(\sin{\left(x \right)} - 1 \right)}}{2} + \frac{\log{\left(\sin{\left(x \right)} + 1 \right)}}{2}
+  defintegrals.sech = \int \operatorname{sech}{\left(x \right)}\, dx = 2 \operatorname{atan}{\left(\tanh{\left(\frac{x}{2} \right)} \right)}
+  defintegrals.sin = \int \sin{\left(x \right)}\, dx = - \cos{\left(x \right)}
+  defintegrals.sinh = \int \sinh{\left(x \right)}\, dx = \cosh{\left(x \right)}
+  defintegrals.tan = \int \tan{\left(x \right)}\, dx = - \log{\left(\cos{\left(x \right)} \right)}
+  defintegrals.tanh = \int \tanh{\left(x \right)}\, dx = x - \log{\left(\tanh{\left(x \right)} + 1 \right)}
+  defintegrals.xexp = \int\limits_{0}^{\infty} x e^{- x}\, dx = 1
+  derivatives.cos = \frac{d}{d x} \cos{\left(u{\left(x \right)} \right)} = - \sin{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.cosh = \frac{d}{d x} \cosh{\left(u{\left(x \right)} \right)} = \sinh{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.cot = \frac{d}{d x} \cot{\left(u{\left(x \right)} \right)} = \left(- \cot^{2}{\left(u{\left(x \right)} \right)} - 1\right) \frac{d}{d x} u{\left(x \right)}
+  derivatives.coth = \frac{d}{d x} \coth{\left(u{\left(x \right)} \right)} = - \frac{\frac{d}{d x} u{\left(x \right)}}{\sinh^{2}{\left(u{\left(x \right)} \right)}}
+  derivatives.csc = \frac{d}{d x} \csc{\left(u{\left(x \right)} \right)} = - \cot{\left(u{\left(x \right)} \right)} \csc{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.csch = \frac{d}{d x} \operatorname{csch}{\left(u{\left(x \right)} \right)} = - \coth{\left(u{\left(x \right)} \right)} \operatorname{csch}{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.sec = \frac{d}{d x} \sec{\left(u{\left(x \right)} \right)} = \tan{\left(u{\left(x \right)} \right)} \sec{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.sech = \frac{d}{d x} \operatorname{sech}{\left(u{\left(x \right)} \right)} = - \tanh{\left(u{\left(x \right)} \right)} \operatorname{sech}{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.sin = \frac{d}{d x} \sin{\left(u{\left(x \right)} \right)} = \cos{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.sinh = \frac{d}{d x} \sinh{\left(u{\left(x \right)} \right)} = \cosh{\left(u{\left(x \right)} \right)} \frac{d}{d x} u{\left(x \right)}
+  derivatives.tan = \frac{d}{d x} \tan{\left(u{\left(x \right)} \right)} = \left(\tan^{2}{\left(u{\left(x \right)} \right)} + 1\right) \frac{d}{d x} u{\left(x \right)}
+  derivatives.tanh = \frac{d}{d x} \tanh{\left(u{\left(x \right)} \right)} = \left(1 - \tanh^{2}{\left(u{\left(x \right)} \right)}\right) \frac{d}{d x} u{\left(x \right)}
+  dot_product = C = A_{x} B_{x} + A_{y} B_{y} + A_{z} B_{z}
+  dot_product_theta = C = \sqrt{A_{x}^{2} + A_{y}^{2} + A_{z}^{2}} \sqrt{B_{x}^{2} + B_{y}^{2} + B_{z}^{2}} \cos{\left(\theta \right)}
+  integrals.cos = \int \cos{\left(x \right)}\, dx = \sin{\left(x \right)}
+  integrals.cosh = \int \cosh{\left(x \right)}\, dx = \sinh{\left(x \right)}
+  integrals.cot = \int \cot{\left(x \right)}\, dx = \log{\left(\sin{\left(x \right)} \right)}
+  integrals.coth = \int \coth{\left(x \right)}\, dx = x - \log{\left(\tanh{\left(x \right)} + 1 \right)} + \log{\left(\tanh{\left(x \right)} \right)}
+  integrals.csc = \int \csc{\left(x \right)}\, dx = \frac{\log{\left(\cos{\left(x \right)} - 1 \right)}}{2} - \frac{\log{\left(\cos{\left(x \right)} + 1 \right)}}{2}
+  integrals.csch = \int \operatorname{csch}{\left(x \right)}\, dx = \log{\left(\tanh{\left(\frac{x}{2} \right)} \right)}
+  integrals.exp = \int e^{x}\, dx = e^{x}
+  integrals.sec = \int \sec{\left(x \right)}\, dx = - \frac{\log{\left(\sin{\left(x \right)} - 1 \right)}}{2} + \frac{\log{\left(\sin{\left(x \right)} + 1 \right)}}{2}
+  integrals.sech = \int \operatorname{sech}{\left(x \right)}\, dx = 2 \operatorname{atan}{\left(\tanh{\left(\frac{x}{2} \right)} \right)}
+  integrals.sin = \int \sin{\left(x \right)}\, dx = - \cos{\left(x \right)}
+  integrals.sinh = \int \sinh{\left(x \right)}\, dx = \cosh{\left(x \right)}
+  integrals.tan = \int \tan{\left(x \right)}\, dx = - \log{\left(\cos{\left(x \right)} \right)}
+  integrals.tanh = \int \tanh{\left(x \right)}\, dx = x - \log{\left(\tanh{\left(x \right)} + 1 \right)}
+  triple_scalar_product = D = A_{x} \left(B_{y} C_{z} - B_{z} C_{y}\right) + A_{y} \left(- B_{x} C_{z} + B_{z} C_{x}\right) + A_{z} \left(B_{x} C_{y} - B_{y} C_{x}\right)
+  triple_vector_product = \left(D_{x}\right)\mathbf{\hat{i}_{C}} + \left(D_{y}\right)\mathbf{\hat{j}_{C}} + \left(D_{z}\right)\mathbf{\hat{k}_{C}} = \left(A_{y} \left(B_{x} C_{y} - B_{y} C_{x}\right) + A_{z} \left(B_{x} C_{z} - B_{z} C_{x}\right)\right)\mathbf{\hat{i}_{C}} + \left(A_{x} \left(- B_{x} C_{y} + B_{y} C_{x}\right) + A_{z} \left(B_{y} C_{z} - B_{z} C_{y}\right)\right)\mathbf{\hat{j}_{C}} + \left(A_{x} \left(- B_{x} C_{z} + B_{z} C_{x}\right) + A_{y} \left(- B_{y} C_{z} + B_{z} C_{y}\right)\right)\mathbf{\hat{k}_{C}}
+  '''
+# ---
+# name: test_formulary_snapshot[nuclear_physics]
+  '''
+  beta_negative_decay = n = e^{-} + \bar{\nu}_{e} + p
+  beta_positive_decay = p = e^{+} + n + \nu_{e}
+  '''
+# ---
+# name: test_formulary_snapshot[optics]
+  '''
+  ABCD.A = A = \left[\begin{matrix}a_{11} & a_{12}\\a_{21} & a_{22}\end{matrix}\right]
+  ABCD.B = B = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right]
+  ABCD.G = G = \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.IO = \left[\begin{matrix}y_{out}\\\beta_{out}\end{matrix}\right] = \left[\begin{matrix}s_{11} & s_{12}\\s_{21} & s_{22}\end{matrix}\right] \left[\begin{matrix}y_{in}\\\beta_{in}\end{matrix}\right]
+  ABCD.P1 = P_{1} = \frac{n - 1}{R_{1}}
+  ABCD.P2 = P_{2} = \frac{1 - n}{R_{2}}
+  ABCD.R = R = \left[\begin{matrix}1 & 0\\\frac{n_{1} - n_{2}}{R n_{2}} & \frac{n_{1}}{n_{2}}\end{matrix}\right]
+  ABCD.SM = SM = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right] \left[\begin{matrix}a_{11} & a_{12}\\a_{21} & a_{22}\end{matrix}\right] \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.SS = SS = \left[\begin{matrix}s_{11} & s_{12}\\s_{21} & s_{22}\end{matrix}\right]
+  ABCD.T = T = \left[\begin{matrix}1 & t\\0 & 1\end{matrix}\right]
+  ABCD.abcd = A = \left[\begin{matrix}a_{11} & a_{12}\\a_{21} & a_{22}\end{matrix}\right]
+  ABCD.h1 = h_{1} = \frac{1 - a_{11}}{a_{21}}
+  ABCD.h2 = h_{2} = \frac{1 - a_{22}}{a_{21}}
+  ABCD.imaging_condition = s_{12} = 0
+  ABCD.input_output_matrix = \left[\begin{matrix}y_{out}\\\beta_{out}\end{matrix}\right] = \left[\begin{matrix}s_{11} & s_{12}\\s_{21} & s_{22}\end{matrix}\right] \left[\begin{matrix}y_{in}\\\beta_{in}\end{matrix}\right]
+  ABCD.microscope.SM = SM = \left[\begin{matrix}1 & 0\\- \frac{1}{f_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & d\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{1}} & 1\end{matrix}\right]
+  ABCD.microscope.TM = TM = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & d\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{1}} & 1\end{matrix}\right] \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.microscope.d = d = E + f_{1} + f_{2}
+  ABCD.microscope.f = \frac{1}{f} = - \frac{d}{f_{1} f_{2}} + \frac{1}{f_{2}} + \frac{1}{f_{1}}
+  ABCD.microscope.f_eff = f_{eff} = - \frac{f_{1} f_{2}}{E}
+  ABCD.microscope.h1 = h_{1} = \frac{f_{2} \left(E + f_{1} + f_{2}\right)}{E}
+  ABCD.microscope.h2 = h_{2} = \frac{f_{1} \left(E + f_{1} + f_{2}\right)}{E}
+  ABCD.microscope.imaging_condition = b = \frac{f_{2} \left(E f_{1} - E g + f_{1}^{2} + f_{1} f_{2} - f_{2} g\right)}{E f_{1} - E g + f_{1}^{2}}
+  ABCD.microscope.magnification = M = - \frac{f_{1} f_{2}}{d f_{1} - f_{1} f_{2} + g \left(- d + f_{1} + f_{2}\right)}
+  ABCD.microscope.magnification_classical = M_{total} = - \frac{E d_{n}}{f_{1} f_{2}}
+  ABCD.microscope.principal_plane1 = h_{1} = \frac{f_{2} \left(E + f_{1} + f_{2}\right)}{E}
+  ABCD.microscope.principal_plane2 = h_{2} = \frac{f_{1} \left(E + f_{1} + f_{2}\right)}{E}
+  ABCD.microscope.system_matrix = SM = \left[\begin{matrix}1 & 0\\- \frac{1}{f_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & d\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{1}} & 1\end{matrix}\right]
+  ABCD.microscope.transfer_matrix = TM = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & d\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{1}} & 1\end{matrix}\right] \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.refraction_matrix = R = \left[\begin{matrix}1 & 0\\\frac{n_{1} - n_{2}}{R n_{2}} & \frac{n_{1}}{n_{2}}\end{matrix}\right]
+  ABCD.system_matrix = SM = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right] \left[\begin{matrix}a_{11} & a_{12}\\a_{21} & a_{22}\end{matrix}\right] \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.telescope.SM = SM = \left[\begin{matrix}1 & 0\\- \frac{1}{f_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & d\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{1}} & 1\end{matrix}\right]
+  ABCD.telescope.abcd = F = \left[\begin{matrix}- \frac{f_{2}}{f_{1}} & f_{1} + f_{2}\\0 & - \frac{f_{1}}{f_{2}}\end{matrix}\right]
+  ABCD.telescope.f = \frac{1}{f} = - \frac{d}{f_{1} f_{2}} + \frac{1}{f_{2}} + \frac{1}{f_{1}}
+  ABCD.telescope.imaging_condition = d = f_{1} + f_{2}
+  ABCD.telescope.imaging_condition2 = d = 0
+  ABCD.telescope.system_matrix = SM = \left[\begin{matrix}1 & 0\\- \frac{1}{f_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & d\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f_{1}} & 1\end{matrix}\right]
+  ABCD.thick_lens.SM = SM = \left[\begin{matrix}1 & 0\\\frac{n - 1}{R_{2}} & n\end{matrix}\right] \left[\begin{matrix}1 & t\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\\frac{1 - n}{R_{1} n} & \frac{1}{n}\end{matrix}\right]
+  ABCD.thick_lens.abcd = F = \left[\begin{matrix}1 & 0\\- \frac{1}{f} & 1\end{matrix}\right]
+  ABCD.thick_lens.f = \frac{1}{f} = \frac{1 - n}{R_{2}} + \frac{n - 1}{R_{1}} - \frac{t \left(1 - n\right) \left(n - 1\right)}{R_{1} R_{2} n}
+  ABCD.thick_lens.h1 = h_{1} = - \frac{f t \left(n - 1\right)}{R_{1} n}
+  ABCD.thick_lens.h2 = h_{2} = - \frac{f t \left(1 - n\right)}{R_{2} n}
+  ABCD.thick_lens.system_matrix = SM = \left[\begin{matrix}1 & 0\\\frac{n - 1}{R_{2}} & n\end{matrix}\right] \left[\begin{matrix}1 & t\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\\frac{1 - n}{R_{1} n} & \frac{1}{n}\end{matrix}\right]
+  ABCD.thin_lens.SM = SM = \left[\begin{matrix}1 & 0\\\frac{n - 1}{R_{2}} & n\end{matrix}\right] \left[\begin{matrix}1 & 0\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\\frac{1 - n}{R_{1} n} & \frac{1}{n}\end{matrix}\right]
+  ABCD.thin_lens.TM = TM = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f} & 1\end{matrix}\right] \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.thin_lens.abcd = F = \left[\begin{matrix}1 & 0\\- \frac{1}{f} & 1\end{matrix}\right]
+  ABCD.thin_lens.f = \frac{1}{f} = \frac{1 - n}{R_{2}} + \frac{n - 1}{R_{1}}
+  ABCD.thin_lens.h1 = h_{1} = 0
+  ABCD.thin_lens.h2 = h_{2} = 0
+  ABCD.thin_lens.imaging_condition = \frac{1}{f} = \frac{1}{g} + \frac{1}{b}
+  ABCD.thin_lens.system_matrix = SM = \left[\begin{matrix}1 & 0\\\frac{n - 1}{R_{2}} & n\end{matrix}\right] \left[\begin{matrix}1 & 0\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\\frac{1 - n}{R_{1} n} & \frac{1}{n}\end{matrix}\right]
+  ABCD.thin_lens.transfer_matrix = TM = \left[\begin{matrix}1 & b\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{1}{f} & 1\end{matrix}\right] \left[\begin{matrix}1 & g\\0 & 1\end{matrix}\right]
+  ABCD.translation_matrix = T = \left[\begin{matrix}1 & t\\0 & 1\end{matrix}\right]
+  ABCD_Ghatak.P = P = \frac{- n_{1} + n_{2}}{R_{1}}
+  ABCD_Ghatak.P1 = P_{1} = \frac{n - 1}{R_{1}}
+  ABCD_Ghatak.P2 = P_{2} = \frac{1 - n}{R_{2}}
+  ABCD_Ghatak.R = R = \left[\begin{matrix}1 & \frac{n_{1} - n_{2}}{R_{1}}\\0 & 1\end{matrix}\right]
+  ABCD_Ghatak.SM = SM = \left[\begin{matrix}b & - a\\- d & c\end{matrix}\right]
+  ABCD_Ghatak.T = T = \left[\begin{matrix}1 & 0\\\frac{D_{1}}{n_{1}} & 1\end{matrix}\right]
+  ABCD_Ghatak.coaxial_optical_system.M = M = - D_{2} a + c
+  ABCD_Ghatak.coaxial_optical_system.matrix = \left[\begin{matrix}\lambda_{2}\\x_{2}\end{matrix}\right] = \left[\begin{matrix}\frac{1}{- D_{2} a + c} & - a\\0 & - D_{2} a + c\end{matrix}\right] \left[\begin{matrix}\lambda_{1}\\x_{1}\end{matrix}\right]
+  ABCD_Ghatak.coaxial_optical_system.transverse_matrix = \left[\begin{matrix}\lambda_{2}\\x_{2}\end{matrix}\right] = \left[\begin{matrix}1 & 0\\\frac{D_{2}}{n_{2}} & 1\end{matrix}\right] \left[\begin{matrix}b & - a\\- d & c\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{D_{1}}{n_{1}} & 1\end{matrix}\right] \left[\begin{matrix}\lambda_{1}\\x_{1}\end{matrix}\right]
+  ABCD_Ghatak.f = \frac{1}{f} = a
+  ABCD_Ghatak.focal_length = \frac{1}{f} = a
+  ABCD_Ghatak.lambda1 = \lambda_{1} = \alpha_{1} n_{1}
+  ABCD_Ghatak.lambda2 = \lambda_{2} = \alpha_{2} n_{2}
+  ABCD_Ghatak.refraction_matrix = R = \left[\begin{matrix}1 & \frac{n_{1} - n_{2}}{R_{1}}\\0 & 1\end{matrix}\right]
+  ABCD_Ghatak.single_spherical_refracting_surface.M = m = \frac{D_{2} n_{1}}{D_{1} n_{2}}
+  ABCD_Ghatak.single_spherical_refracting_surface.magnification = m = \frac{D_{2} n_{1}}{D_{1} n_{2}}
+  ABCD_Ghatak.single_spherical_refracting_surface.matrix = \left[\begin{matrix}\lambda_{2}\\x_{2}\end{matrix}\right] = \left[\begin{matrix}\frac{D_{1} \left(- n_{1} + n_{2}\right)}{R_{1} n_{1}} + 1 & - \frac{- n_{1} + n_{2}}{R_{1}}\\0 & - \frac{D_{2} \left(- n_{1} + n_{2}\right)}{R_{1} n_{2}} + 1\end{matrix}\right] \left[\begin{matrix}\lambda_{1}\\x_{1}\end{matrix}\right]
+  ABCD_Ghatak.single_spherical_refracting_surface.transverse_matrix = \left[\begin{matrix}\lambda_{2}\\x_{2}\end{matrix}\right] = \left[\begin{matrix}1 & 0\\\frac{D_{2}}{n_{2}} & 1\end{matrix}\right] \left[\begin{matrix}1 & \frac{n_{1} - n_{2}}{R_{1}}\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\- \frac{D_{1}}{n_{1}} & 1\end{matrix}\right] \left[\begin{matrix}\lambda_{1}\\x_{1}\end{matrix}\right]
+  ABCD_Ghatak.system_matrix = SM = \left[\begin{matrix}b & - a\\- d & c\end{matrix}\right]
+  ABCD_Ghatak.thick_lens.f = f = \frac{1}{\left(- \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) \left(n - 1\right) + \frac{t \left(n - 1\right)^{2}}{R_{1} R_{2} n}}
+  ABCD_Ghatak.thick_lens.focal_length = f = \frac{1}{\left(- \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) \left(n - 1\right) + \frac{t \left(n - 1\right)^{2}}{R_{1} R_{2} n}}
+  ABCD_Ghatak.thick_lens.focal_lengthP1P2 = f = \frac{1}{\frac{\left(1 - n\right) \left(1 - \frac{t \left(n - 1\right)}{R_{1} n}\right)}{R_{2}} + \frac{n - 1}{R_{1}}}
+  ABCD_Ghatak.thick_lens.transverse_matrix = \left[\begin{matrix}\lambda_{2}\\x_{2}\end{matrix}\right] = \left[\begin{matrix}1 & \frac{n - 1}{R_{2}}\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\\frac{t}{n} & 1\end{matrix}\right] \left[\begin{matrix}1 & \frac{1 - n}{R_{1}}\\0 & 1\end{matrix}\right] \left[\begin{matrix}\lambda_{1}\\x_{1}\end{matrix}\right]
+  ABCD_Ghatak.thin_lens.f = f = \frac{1}{\left(- \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) \left(n - 1\right)}
+  ABCD_Ghatak.thin_lens.focal_length = f = \frac{1}{\left(- \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) \left(n - 1\right)}
+  ABCD_Ghatak.thin_lens.system_matrix = SM = \left[\begin{matrix}1 & - \frac{1}{f}\\0 & 1\end{matrix}\right]
+  ABCD_Ghatak.thin_lens.system_matrixP1P2 = SM = \left[\begin{matrix}1 & - \frac{1 - n}{R_{2}} - \frac{n - 1}{R_{1}}\\0 & 1\end{matrix}\right]
+  ABCD_Ghatak.thin_lens.transverse_matrix = \left[\begin{matrix}\lambda_{2}\\x_{2}\end{matrix}\right] = \left[\begin{matrix}1 & \frac{n - 1}{R_{2}}\\0 & 1\end{matrix}\right] \left[\begin{matrix}1 & 0\\\frac{t}{n} & 1\end{matrix}\right] \left[\begin{matrix}1 & \frac{1 - n}{R_{1}}\\0 & 1\end{matrix}\right] \left[\begin{matrix}\lambda_{1}\\x_{1}\end{matrix}\right]
+  ABCD_Ghatak.translation_matrix = T = \left[\begin{matrix}1 & 0\\\frac{D_{1}}{n_{1}} & 1\end{matrix}\right]
+  Fiber_Bragg_Grating.Bragg_wavelength = \lambda_{B} = 2 \Lambda n_{0}
+  Fiber_Bragg_Grating.Gamma = \Gamma = 4 \pi n_{0} \left(- \frac{1}{\lambda_{B}} + \frac{1}{\lambda_{0}}\right)
+  Fiber_Bragg_Grating.R = R = \frac{\kappa^{2} \sinh^{2}{\left(L \alpha \right)}}{- \frac{\Gamma^{2}}{4} + \kappa^{2} \cosh^{2}{\left(L \alpha \right)}}
+  Fiber_Bragg_Grating.R_peak = R_{peak} = \tanh^{2}{\left(\frac{\pi \Delta_{n} L}{\lambda_{B}} \right)}
+  Fiber_Bragg_Grating.Reflectance = R = \frac{\kappa^{2} \sinh^{2}{\left(L \alpha \right)}}{- \frac{\Gamma^{2}}{4} + \kappa^{2} \cosh^{2}{\left(L \alpha \right)}}
+  Fiber_Bragg_Grating.alpha = \alpha = \sqrt{- \frac{\Gamma^{2}}{4} + \kappa^{2}}
+  Fiber_Bragg_Grating.coupling_coefficient = \kappa = \frac{\pi \Delta_{n}}{\lambda_{0}}
+  Fiber_Bragg_Grating.kappa = \kappa = \frac{\pi \Delta_{n}}{\lambda_{0}}
+  Fiber_Bragg_Grating.lambda_B = \lambda_{B} = 2 \Lambda n_{0}
+  diffraction.Fraunhofer.EField = E{\left(x,y,z \right)} = - \frac{i e^{i k z} e^{\frac{i k \left(x^{2} + y^{2}\right)}{2 z}} \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{- \frac{2 i \pi \left(x x_{0} + y y_{0}\right)}{\lambda z}}\, dy_{0}\, dx_{0}}{\lambda z}
+  diffraction.Fraunhofer.integral = E{\left(x,y,z \right)} = - \frac{i e^{i k z} e^{\frac{i k \left(x^{2} + y^{2}\right)}{2 z}} \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{- \frac{2 i \pi \left(x x_{0} + y y_{0}\right)}{\lambda z}}\, dy_{0}\, dx_{0}}{\lambda z}
+  diffraction.Fraunhofer.intensity = I{\left(x,y,z \right)} = \frac{\left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{- \frac{2 i \pi \left(x x_{0} + y y_{0}\right)}{\lambda z}}\, dy_{0}\, dx_{0}\right) \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} e^{\frac{2 i \pi \left(x x_{0} + y y_{0}\right)}{\lambda z}} \overline{E_{i}{\left(x_{0},y_{0} \right)}} \overline{U_{apr}{\left(x_{0},y_{0} \right)}}\, dy_{0}\, dx_{0}}{\lambda^{2} z^{2}}
+  diffraction.Fresnel.EField = E{\left(x,y,z \right)} = - \frac{i e^{i k z} \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{\frac{i k \left(\left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}\right)}{2 z}}\, dy_{0}\, dx_{0}}{\lambda z}
+  diffraction.Fresnel.Fresnel_Diff_IntEx = E{\left(x,y,z \right)} = - \frac{i e^{i k z} e^{\frac{i k \left(x^{2} + y^{2}\right)}{2 z}} \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{\frac{i k \left(x_{0}^{2} + y_{0}^{2}\right)}{2 z}} e^{- \frac{2 i \pi \left(x x_{0} + y y_{0}\right)}{\lambda z}}\, dy_{0}\, dx_{0}}{\lambda z}
+  diffraction.Fresnel.integral = E{\left(x,y,z \right)} = - \frac{i e^{i k z} \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{\frac{i k \left(\left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}\right)}{2 z}}\, dy_{0}\, dx_{0}}{\lambda z}
+  diffraction.Fresnel.intensity = I{\left(x,y,z \right)} = \frac{\left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \operatorname{re}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{\frac{i k \left(\left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}\right)}{2 z}}\right)}\, dy_{0}\, dx_{0}\right)^{2} + \left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \operatorname{im}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{\frac{i k \left(\left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}\right)}{2 z}}\right)}\, dy_{0}\, dx_{0}\right)^{2}}{\lambda^{2} z^{2}}
+  diffraction.Kirchhoff.EField = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Kirchhoff.EField_point_source = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{A_{s} \left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} - \frac{z_{s}}{2 \sqrt{z_{s}^{2} + \left(x_{0} - x_{s}\right)^{2} + \left(y_{0} - y_{s}\right)^{2}}}\right) U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \left(\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}} + \sqrt{z_{s}^{2} + \left(x_{0} - x_{s}\right)^{2} + \left(y_{0} - y_{s}\right)^{2}}\right)}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}} \sqrt{z_{s}^{2} + \left(x_{0} - x_{s}\right)^{2} + \left(y_{0} - y_{s}\right)^{2}}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Kirchhoff.integral = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Kirchhoff.integral_point_source = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{A_{s} \left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} - \frac{z_{s}}{2 \sqrt{z_{s}^{2} + \left(x_{0} - x_{s}\right)^{2} + \left(y_{0} - y_{s}\right)^{2}}}\right) U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \left(\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}} + \sqrt{z_{s}^{2} + \left(x_{0} - x_{s}\right)^{2} + \left(y_{0} - y_{s}\right)^{2}}\right)}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}} \sqrt{z_{s}^{2} + \left(x_{0} - x_{s}\right)^{2} + \left(y_{0} - y_{s}\right)^{2}}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Kirchhoff.intensity = I{\left(x,y,z \right)} = \frac{\left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) \operatorname{re}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\right)}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}\right)^{2} + \left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) \operatorname{im}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\right)}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}\right)^{2}}{\lambda^{2}}
+  diffraction.Kirchhoff_hermes.EField = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Kirchhoff_hermes.integral = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Kirchhoff_hermes.intensity = I{\left(x,y,z \right)} = \frac{\left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) \operatorname{re}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\right)}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}\right)^{2} + \left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{\left(\frac{z}{2 \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}} + \frac{1}{2}\right) \operatorname{im}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\right)}}{\sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\, dy_{0}\, dx_{0}\right)^{2}}{\lambda^{2}}
+  diffraction.Rayleigh_Sommerfeld.EField = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{z E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}}{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Rayleigh_Sommerfeld.integral = E{\left(x,y,z \right)} = - \frac{i \int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{z E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}}{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}\, dy_{0}\, dx_{0}}{\lambda}
+  diffraction.Rayleigh_Sommerfeld.intensity = I{\left(x,y,z \right)} = \frac{\left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{z \operatorname{re}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\right)}}{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}\, dy_{0}\, dx_{0}\right)^{2} + \left(\int\limits_{x_{0min}}^{x_{0max}}\int\limits_{y_{0min}}^{y_{0max}} \frac{z \operatorname{im}{\left(E_{i}{\left(x_{0},y_{0} \right)} U_{apr}{\left(x_{0},y_{0} \right)} e^{i k \sqrt{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}}\right)}}{z^{2} + \left(x - x_{0}\right)^{2} + \left(y - y_{0}\right)^{2}}\, dy_{0}\, dx_{0}\right)^{2}}{\lambda^{2}}
+  '''
+# ---
+# name: test_formulary_snapshot[quantum_mechanics]
+  '''
+  Bell.phi_m = \Phi^{+} = \frac{\sqrt{2} \left({{\left|0A\right\rangle }}\otimes {{\left|0B\right\rangle }} - {{\left|1A\right\rangle }}\otimes {{\left|1B\right\rangle }}\right)}{2}
+  Bell.phi_p = \Phi^{+} = \frac{\sqrt{2} \left({{\left|0A\right\rangle }}\otimes {{\left|0B\right\rangle }} + {{\left|1A\right\rangle }}\otimes {{\left|1B\right\rangle }}\right)}{2}
+  Bell.psi_m = \Psi^{-} = \frac{\sqrt{2} \left({{\left|0A\right\rangle }}\otimes {{\left|1B\right\rangle }} - {{\left|1A\right\rangle }}\otimes {{\left|0B\right\rangle }}\right)}{2}
+  Bell.psi_p = \Psi^{+} = \frac{\sqrt{2} \left({{\left|0A\right\rangle }}\otimes {{\left|1B\right\rangle }} + {{\left|1A\right\rangle }}\otimes {{\left|0B\right\rangle }}\right)}{2}
+  FourierTransform_Psi_t0 = \phi = \frac{\sqrt{2} \int\limits_{-\infty}^{\infty} \Psi{\left(x,y,z,0 \right)} e^{- i k x}\, dk}{2 \sqrt{\pi}}
+  FourierTransform_phi_t0 = \Psi{\left(x,y,z,0 \right)} = \frac{\sqrt{2} \int\limits_{-\infty}^{\infty} \phi e^{i k x}\, dk}{2 \sqrt{\pi}}
+  H = H = \Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} - \frac{\hbar^{2} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}}{2 m}
+  HOp_Psi = H = \Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} + \frac{\hbar^{2} DifferentialOperator\left(\frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)},\Psi{\left(x,y,z,t \right)}\right)^{2}}{2 m}
+  Hamiltonians.e_in_B = H = - \gamma \left(B_{x} S_{x} + B_{y} S_{y} + B_{z} S_{z}\right)
+  Hamiltonians.e_in_magnetic_field = H = - \gamma \left(B_{x} S_{x} + B_{y} S_{y} + B_{z} S_{z}\right)
+  HeisenbergEq_tindep = \frac{d}{d t} \hat{O} = \frac{i \left[\hat{H},\hat{O}\right]}{\hbar}
+  J2Sph = \hat{J}^2 = - \hbar^{2} \left(\frac{\frac{\partial}{\partial \theta} \sin{\left(\theta \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}}{\sin{\left(\theta \right)}} + \frac{\frac{\partial^{2}}{\partial \phi^{2}} \psi{\left(r,\theta,\phi \right)}}{\sin^{2}{\left(\theta \right)}}\right)
+  J2ket = J^2 {\left|j,m\right\rangle } = \hbar^{2} j \left(j {\left|j,m\right\rangle } + {\left|j,m\right\rangle }\right)
+  JmSph = \hat{J}_- = \hbar \left(i \cot{\left(\theta \right)} \frac{\partial}{\partial \phi} \psi{\left(r,\theta,\phi \right)} - \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}\right) e^{- i \phi}
+  Jmket = J_- {\left|j,m\right\rangle } = \hbar \sqrt{j^{2} + j - m^{2} + m} {\left|j,m - 1\right\rangle }
+  JpSph = \hat{J}_+ = \hbar \left(i \cot{\left(\theta \right)} \frac{\partial}{\partial \phi} \psi{\left(r,\theta,\phi \right)} + \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}\right) e^{i \phi}
+  Jpket = J_+ {\left|j,m\right\rangle } = \hbar \sqrt{j^{2} + j - m^{2} - m} {\left|j,m + 1\right\rangle }
+  JxSph = \hat{J}_x = - \hbar i \left(- \sin{\left(\phi \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)} - \cos{\left(\phi \right)} \cot{\left(\theta \right)} \frac{\partial}{\partial \phi} \psi{\left(r,\theta,\phi \right)}\right)
+  JySph = \hat{J}_y = - \hbar i \left(- \sin{\left(\phi \right)} \cot{\left(\theta \right)} \frac{\partial}{\partial \phi} \psi{\left(r,\theta,\phi \right)} + \cos{\left(\phi \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}\right)
+  JzSph = \hat{J}_z = - \hbar i \frac{\partial}{\partial \phi} \psi{\left(r,\theta,\phi \right)}
+  Jzket = J_z {\left|j,m\right\rangle } = \hbar m {\left|j,m\right\rangle }
+  L2 = \hat{L}^2 = \hat{L}_x^{2} + \hat{L}_y^{2} + \hat{L}_z^{2}
+  L2Sph = \hat{J}^2 = - \hbar^{2} \left(\frac{\frac{\partial}{\partial \theta} \sin{\left(\theta \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}}{\sin{\left(\theta \right)}} + \frac{\frac{\partial^{2}}{\partial \phi^{2}} \psi{\left(r,\theta,\phi \right)}}{\sin^{2}{\left(\theta \right)}}\right)
+  Lminus = \hat{L}_- = \hat{L}_x - i \hat{L}_y
+  Lplus = \hat{L}_+ = \hat{L}_x + i \hat{L}_y
+  Px2Op = \hat{p}^2_x = Px^{2}
+  PxOp = \hat{p}_x = Px
+  PxnOp = \hatp^{n}_{x} = Px^{n}
+  SchrodingerEq = \Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} - \frac{\hbar^{2} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}}{2 m} = \hbar i \frac{\partial}{\partial t} \Psi{\left(x,y,z,t \right)}
+  SchrodingerEq_TI = \Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} - \frac{\hbar^{2} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}}{2 m} = E_{n}{\left(n \right)} \Psi{\left(x,y,z,t \right)}
+  SchrodingerEq_Time_Independent = \Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} - \frac{\hbar^{2} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}}{2 m} = E_{n}{\left(n \right)} \Psi{\left(x,y,z,t \right)}
+  SqP = S_{P} = \frac{2 \left(- \frac{\left|{\int\limits_{x_{min}}^{x_{max}} \left(- \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} \left[Px,X\right]\right)\, dx}\right|}{2} + \int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}\right)}{\left|{\int\limits_{x_{min}}^{x_{max}} \left(- \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} \left[Px,X\right]\right)\, dx}\right|}
+  SqX = S_{X} = \frac{2 \left(- \frac{\left|{\int\limits_{x_{min}}^{x_{max}} \left(- \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} \left[Px,X\right]\right)\, dx}\right|}{2} - \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)}{\left|{\int\limits_{x_{min}}^{x_{max}} \left(- \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} \left[Px,X\right]\right)\, dx}\right|}
+  SqXAB = S_X^{AB} = \frac{4 \left(- \frac{\left(\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}\right)^{2}}{2} - \left(\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}\right) \int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} \left(- x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\right)\, dx_{A}\, dx_{B} + \frac{\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A}^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}}{2} - \frac{\left(\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} \left(- x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\right)\, dx_{A}\, dx_{B}\right)^{2}}{2} + \frac{\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{B}^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}}{2} + \int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} \left(- x_{A} x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\right)\, dx_{A}\, dx_{B}\right)}{\hbar \left|{i q_{A}^{n} - i q_{B}^{m}}\right|} - 1
+  Sr = \hat{S}_r = \left[\begin{matrix}\frac{\hbar \cos{\left(\theta \right)}}{2} & \frac{\hbar e^{- i \phi} \sin{\left(\theta \right)}}{2}\\\frac{\hbar e^{i \phi} \sin{\left(\theta \right)}}{2} & - \frac{\hbar \cos{\left(\theta \right)}}{2}\end{matrix}\right]
+  Sx = \hat{S}_x = \frac{\hbar \left[\begin{matrix}0 & 1\\1 & 0\end{matrix}\right]}{2}
+  Sy = \hat{S}_y = \frac{\hbar \left[\begin{matrix}0 & - i\\i & 0\end{matrix}\right]}{2}
+  Sz = \hat{S}_z = \frac{\hbar \left[\begin{matrix}1 & 0\\0 & -1\end{matrix}\right]}{2}
+  Wigner1D = W{\left(x,p \right)} = \frac{\int\limits_{-\infty}^{\infty} \psi{\left(x - \frac{y}{2} \right)} e^{\frac{i p y}{\hbar}} \overline{\psi{\left(x + \frac{y}{2} \right)}}\, dy}{2 \hbar \pi}
+  Wigner2D = W{\left(x_{A},p_{A},x_{B},p_{B} \right)} = \frac{\int\limits_{-\infty}^{\infty}\int\limits_{-\infty}^{\infty} \psi{\left(x_{A} - \frac{y_{A}}{2},x_{B} - \frac{y_{B}}{2} \right)} e^{\frac{i \left(p_{A} y_{A} + p_{B} y_{B}\right)}{\hbar}} \overline{\psi{\left(x_{A} + \frac{y_{A}}{2},x_{B} + \frac{y_{B}}{2} \right)}}\, dy_{A}\, dy_{B}}{4 \hbar^{2} \pi^{2}}
+  XOp = \hat{x} = X
+  cn = c_{n} = \int\limits_{x_{min}}^{x_{max}} f{\left(x \right)} \overline{\psi{\left(x \right)}}\, dx
+  comJ2Ji = \left[J^2,J_x\right] = 0
+  comJpJm = - \left[J_-,J_+\right] = 2 \hbar J_z
+  comJxJy = \left[J_x,J_y\right] = \hbar i J_z
+  comJyJz = \left[J_y,J_z\right] = \hbar i J_x
+  comJzJm = - \left[J_-,J_z\right] = - \hbar J_-
+  comJzJp = - \left[J_+,J_z\right] = \hbar J_+
+  comJzJx = - \left[J_x,J_z\right] = \hbar i J_y
+  comLxLy = \left[\hat{L}_x,\hat{L}_y\right] = \hbar i \hat{L}_z
+  comLyLz = \left[\hat{L}_y,\hat{L}_z\right] = \hbar i \hat{L}_x
+  comLzLx = - \left[\hat{L}_x,\hat{L}_z\right] = \hbar i \hat{L}_y
+  commutator = \left( [A, \  B]\right) = \left[A,B\right]
+  comxpx = - \left[Px,X\right] = \hbar i
+  cov_Op_commuting_re_bk = cov(X_{A},X_{B}) = {\left\langle \psi\right|} X_{A} X_{B} {\left|\psi\right\rangle } - {\left\langle \psi\right|} X_{A} {\left|\psi\right\rangle }{\left\langle \psi\right|} X_{B} {\left|\psi\right\rangle }
+  cov_Op_general_re_bk = cov(X_{A},X_{B}) = \frac{{\left\langle \psi\right|} X_{A} X_{B} {\left|\psi\right\rangle } + {\left\langle \psi\right|} X_{B} X_{A} {\left|\psi\right\rangle }}{2} - {\left\langle \psi\right|} X_{A} {\left|\psi\right\rangle }{\left\langle \psi\right|} X_{B} {\left|\psi\right\rangle }
+  delta_Op2_bk = \langle(\Delta{X})^2\rangle = - \left({\left\langle \psi\right|} X {\left|\psi\right\rangle }\right)^{2} + {\left\langle \psi\right|} X^{2} {\left|\psi\right\rangle }
+  delta_XAB2_bk = \langle(\Delta{X_{AB}})^2\rangle = \frac{- \left({\left\langle \psi\right|} X_{A} {\left|\psi\right\rangle }\right)^{2} - \left({\left\langle \psi\right|} X_{B} {\left|\psi\right\rangle }\right)^{2} + {\left\langle \psi\right|} X_{A}^{2} {\left|\psi\right\rangle } + {\left\langle \psi\right|} X_{B}^{2} {\left|\psi\right\rangle }}{2} - {\left\langle \psi\right|} X_{A} {\left|\psi\right\rangle }{\left\langle \psi\right|} X_{B} {\left|\psi\right\rangle } + {\left\langle \psi\right|} X_{A} X_{B} {\left|\psi\right\rangle }
+  delta_px = \Delta{p_x} = \sqrt{\int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}}
+  delta_px2 = (\Delta{p_x})^2 = \int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}
+  delta_px2op = (\Delta{p_x})^2 = \int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \left(- \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}
+  delta_pxop = \Delta{p_x} = \sqrt{\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \left(- \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}}
+  delta_x = \Delta{x}=x-\langle{x}\rangle = \sqrt{- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx}
+  delta_x2 = (\Delta{x})^2=\langle{x^2}\rangle-\langle{x}\rangle^2 = - \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  delta_x2op = (\Delta{x})^2 = - \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  delta_xop = \Delta{x} = \sqrt{- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx}
+  delta_xop_pxop = \Delta{x}\Delta{p_x} = \left(\sqrt{- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx}\right) \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \left(- \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}\right)
+  delta_xp = \Delta{x}\Delta{p_x} = \left(\sqrt{\int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}}\right) \sqrt{- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx}
+  dqw.En = E = - \frac{\alpha^{2} m}{2 \hbar^{2}}
+  dqw.R = R = \frac{1}{\frac{2 \hbar^{2} E}{\alpha^{2} m} + 1}
+  dqw.T = T = \frac{1}{1 + \frac{\alpha^{2} m}{2 \hbar^{2} E}}
+  dqw.V = V(x) = - \alpha \delta\left(x\right)
+  dqw.psi = psi(x) = \frac{\sqrt{\alpha} \sqrt{m} e^{- \frac{\alpha m \left|{x}\right|}{\hbar^{2}}}}{\hbar}
+  dqw.reflection_coefficient = R = \frac{1}{\frac{2 \hbar^{2} E}{\alpha^{2} m} + 1}
+  dqw.transmission_coefficient = T = \frac{1}{1 + \frac{\alpha^{2} m}{2 \hbar^{2} E}}
+  exp_H = \langle{H}\rangle = \int\limits_{x_{min}}^{x_{max}} \left(\Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} - \frac{\hbar^{2} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}}{2 m}\right) \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  exp_Op_bk = \langle{X}\rangle = {\left\langle \psi\right|} X {\left|\psi\right\rangle }
+  exp_T = \langle{T}\rangle = \frac{\int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx}{2 m}
+  exp_V = \langle{V}\rangle = \int\limits_{x_{min}}^{x_{max}} \Psi{\left(x,y,z,t \right)} V{\left(x,y,z \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  exp_px = \langle{p_x}\rangle = \int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx
+  exp_px2 = \langle{p_x^2}\rangle = \int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx
+  exp_px2op = \langle{\hat{p}_x^2}\rangle = \int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \left(- \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\right)\, dx
+  exp_pxop = \langle{\hat{p}_x}\rangle = \int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx
+  exp_x = \langle{x}\rangle = \int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  exp_x2 = \langle{x^2}\rangle = \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  exp_x2op = \langle{x^2}\rangle = \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  exp_xop = \langle{x}\rangle = \int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx
+  fourier_transform_psix = \phi{\left(k \right)} = \frac{\sqrt{2} \mathcal{F}_{x}\left[\psi{\left(x \right)}\right]\left(\frac{k}{2 \pi}\right)}{2 \sqrt{\pi}}
+  fqw.En = E_{n} = \frac{\hbar^{2} \pi^{2} n^{2}}{2 a^{2} m}
+  fqw.T = T^{-1} = \frac{V_{0}^{2} \sin^{2}{\left(\frac{2 \sqrt{2} a \sqrt{m} \sqrt{V_{0} + E_{n}{\left(n \right)}}}{\hbar} \right)}}{4 \left(V_{0} + E_{n}{\left(n \right)}\right) E_{n}{\left(n \right)}} + 1
+  fqw.psix = \psi_{n} = \frac{\sqrt{2} \sin{\left(\frac{\pi n x}{a} \right)}}{\sqrt{a}}
+  fqw.transmission_coefficient = T^{-1} = \frac{V_{0}^{2} \sin^{2}{\left(\frac{2 \sqrt{2} a \sqrt{m} \sqrt{V_{0} + E_{n}{\left(n \right)}}}{\hbar} \right)}}{4 \left(V_{0} + E_{n}{\left(n \right)}\right) E_{n}{\left(n \right)}} + 1
+  hydrogen.E_nZ_sy = \operatorname{En}{\left(n,Z \right)} = - \frac{Z^{2}}{2 n^{2}}
+  hydrogen.En = E_{n} = - \frac{Z^{2} e^{4} m_{N} m_{e}}{32 \hbar^{2} \pi^{2} n^{2} \varepsilon_{0}^{2} \left(m_{N} + m_{e}\right)}
+  hydrogen.R_nl_sy = R_{nl}{\left(r \right)} = \frac{2 \sqrt{\frac{\left(- l + n - 1\right)!}{\left(l + n\right)!}} \left(\frac{2 r}{n}\right)^{l} e^{- \frac{r}{n}} L_{- l + n - 1}^{\left(2 l + 1\right)}\left(\frac{2 r}{n}\right)}{n^{2}}
+  hydrogen.Rnl = R_{nl}{\left(r \right)} = \frac{2 \sqrt{\frac{\left(- l + n - 1\right)!}{a_{\mu}^{3} \left(l + n\right)!}} \left(\frac{2 r}{a_{\mu} n}\right)^{l} e^{- \frac{r}{a_{\mu} n}} L_{- l + n - 1}^{\left(2 l + 1\right)}\left(\frac{2 r}{a_{\mu} n}\right)}{n^{2}}
+  hydrogen.V = V{\left(r \right)} = - \frac{Z e^{2}}{4 \pi r \varepsilon_{0}}
+  hydrogen.a_mu = a_{\mu} = \frac{4 \hbar^{2} \pi \varepsilon_{0} \left(m_{N} + m_{e}\right)}{e^{2} m_{N} m_{e}} = \frac{a_{0} \left(m_{N} + m_{e}\right)}{m_{N}}
+  hydrogen.psi = \psi_{nlm}{\left(r,\phi,\theta \right)} = \frac{2 \sqrt{\frac{\left(- l + n - 1\right)!}{a_{\mu}^{3} \left(l + n\right)!}} \left(\frac{2 r}{a_{\mu} n}\right)^{l} e^{- \frac{r}{a_{\mu} n}} Y_{l}^{m}\left(\theta,\phi\right) L_{- l + n - 1}^{\left(2 l + 1\right)}\left(\frac{2 r}{a_{\mu} n}\right)}{n^{2}}
+  ibrahim_SqXAB = S_X^{AB} = \frac{4 \left(\left(\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}\right) \int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B} + \frac{\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A}^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}}{2} + \frac{\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{B}^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}}{2} - \int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A} x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}\right)}{\hbar \left|{q_{A}^{n} - q_{B}^{m}}\right|} - 1
+  inverse_fourier_transform_phik = \psi{\left(x \right)} = \frac{\sqrt{2} \mathcal{F}^{-1}_{k}\left[\phi{\left(k \right)} e^{- \frac{\hbar i k^{2} t}{2 m}}\right]\left(\frac{x}{2 \pi}\right)}{2 \sqrt{\pi}}
+  iqw.En = E_{n} = \frac{\hbar^{2} \pi^{2} n^{2}}{2 a^{2} m}
+  iqw.psix = \psi_{n(x)} = \frac{\sqrt{2} \sin{\left(\frac{\pi n x}{a} \right)}}{\sqrt{a}}
+  laplacian_spherical = \nabla^{2} = \frac{\frac{\partial}{\partial r} r^{2} \frac{\partial}{\partial r} \psi{\left(r,\theta,\phi \right)}}{r^{2}} + \frac{\frac{\partial}{\partial \theta} \sin{\left(\theta \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}}{r^{2} \sin{\left(\theta \right)}} + \frac{\frac{\partial^{2}}{\partial \phi^{2}} \psi{\left(r,\theta,\phi \right)}}{r^{2} \sin^{2}{\left(\theta \right)}}
+  nabla2Sph = \nabla^{2} = \frac{\frac{\partial}{\partial r} r^{2} \frac{\partial}{\partial r} \psi{\left(r,\theta,\phi \right)}}{r^{2}} + \frac{\frac{\partial}{\partial \theta} \sin{\left(\theta \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}}{r^{2} \sin{\left(\theta \right)}} + \frac{\frac{\partial^{2}}{\partial \phi^{2}} \psi{\left(r,\theta,\phi \right)}}{r^{2} \sin^{2}{\left(\theta \right)}}
+  normalization = \int\limits_{x_{min}}^{x_{max}} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx = 1
+  normalizationXP = \int\limits_{p_{min}}^{p_{max}}\int\limits_{x_{min}}^{x_{max}} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\, dp = 1
+  p2Sph = \hat{p^2} = - \frac{\hbar^{2} \left(\frac{\frac{\partial}{\partial \theta} \sin{\left(\theta \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}}{\sin{\left(\theta \right)}} + \frac{\frac{\partial^{2}}{\partial \phi^{2}} \psi{\left(r,\theta,\phi \right)}}{\sin^{2}{\left(\theta \right)}}\right)}{r^{2}} - \frac{\hbar^{2} \psi{\left(r,\theta,\phi \right)} \left(\frac{\partial}{\partial r} r \psi{\left(r,\theta,\phi \right)}\right)^{2}}{r^{2}}
+  p2Sph2 = \hat{p^2} = - \hbar^{2} \left(\frac{\frac{\partial}{\partial r} r^{2} \frac{\partial}{\partial r} \psi{\left(r,\theta,\phi \right)}}{r^{2}} + \frac{\frac{\partial}{\partial \theta} \sin{\left(\theta \right)} \frac{\partial}{\partial \theta} \psi{\left(r,\theta,\phi \right)}}{r^{2} \sin{\left(\theta \right)}} + \frac{\frac{\partial^{2}}{\partial \phi^{2}} \psi{\left(r,\theta,\phi \right)}}{r^{2} \sin^{2}{\left(\theta \right)}}\right)
+  perturbation.En1_ND_PT = E_n^1=\langle{\psi_n^0}|H^\prime|\psi_n^0\rangle = \int\limits_{x_{min}}^{x_{max}} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} {H}'\, dx
+  perturbation.En1_ND_PT_bk = E_n^1=\langle{n}|H^\prime|n\rangle = {\left\langle n\right|} {H}' {\left|n\right\rangle }
+  perturbation.nondegenerate_perturbation_theory_En_1ord = E_n^1=\langle{\psi_n^0}|H^\prime|\psi_n^0\rangle = \int\limits_{x_{min}}^{x_{max}} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} {H}'\, dx
+  perturbation.nondegenerate_perturbation_theory_En_1ord_bk = E_n^1=\langle{n}|H^\prime|n\rangle = {\left\langle n\right|} {H}' {\left|n\right\rangle }
+  pr2Sph = \hat{p}_r^2 = - \frac{\hbar^{2} \psi{\left(r,\theta,\phi \right)} \left(\frac{\partial}{\partial r} r \psi{\left(r,\theta,\phi \right)}\right)^{2}}{r^{2}}
+  prSph = \hat{p}_r = - \frac{\hbar i \frac{\partial}{\partial r} r \psi{\left(r,\theta,\phi \right)}}{r}
+  psicn = \psi{\left(x,t \right)} = \sum_{n=1}^{\infty} f{\left(x \right)} e^{- i t E_{n}{\left(n \right)}} \int\limits_{x_{min}}^{x_{max}} f{\left(x \right)} \overline{\psi{\left(x \right)}}\, dx
+  px = \hat{p}_x = - \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}
+  px2 = \hat{p}_x^2 = - \hbar^{2} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}
+  px2op = \hat{p}^2_x = - \hbar i \frac{\partial}{\partial x} \left(- \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)
+  pxop = \hat{p}_x = - \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}
+  py = \hat{p}_y = - \hbar i \frac{\partial}{\partial y} \Psi{\left(x,y,z,t \right)}
+  pz = \hat{p}_z = - \hbar i \frac{\partial}{\partial z} \Psi{\left(x,y,z,t \right)}
+  qdefho.En = \operatorname{En}{\left(n,q \right)} = \frac{\hbar \omega \sinh{\left(\left(n + \frac{1}{2}\right) \log{\left(q \right)} \right)}}{2 \sinh{\left(\frac{\log{\left(q \right)}}{2} \right)}}
+  qdefho.SqX = S_{X} = -1 + \frac{2 q^{- n} \left(- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)}{\hbar}
+  qdefho.cn = c_{n} = \frac{\sqrt[4]{2} \sqrt[4]{l} q^{\frac{n}{2}} \left(- i\right)^{n}}{\sqrt[4]{\pi} \sqrt{\prod_{k=0}^{n - 1} \left(- q q^{k} + 1\right)}}
+  qdefho.psix = \psi_{n} = \frac{\sqrt[4]{2} \sqrt[4]{l} q^{\frac{n}{2}} \left(- i\right)^{n} e^{- l x^{2}} \sum_{k=0}^{n} \frac{q^{- \frac{k^{2}}{2} + k n} e^{- 2 i k l x \sqrt{- \frac{\log{\left(q \right)}}{l}}} \prod_{k=0}^{k - 1} \left(- q^{k} q^{- n} + 1\right)}{\prod_{k=0}^{k - 1} \left(- q q^{k} + 1\right)}}{\sqrt[4]{\pi} \sqrt{\prod_{k=0}^{n - 1} \left(- q q^{k} + 1\right)}}
+  qdefho.qPochhammer = (a;q)_{n} = \prod_{k=0}^{n - 1} \left(- a q^{k} + 1\right)
+  qdefho.qfactorial = [n]! = \prod_{k=1}^{n} \frac{1 - q^{k}}{1 - q}
+  qdefho.squeezing_coefficient_X = S_{X} = -1 + \frac{2 q^{- n} \left(- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)}{\hbar}
+  qho.En = E_{n} = \hbar w \left(n + \frac{1}{2}\right)
+  qho.H = H = \frac{\hbar w \left(a a^{\dagger} + a^{\dagger} a\right)}{2}
+  qho.Hop = \hat{H} = \hbar w \left(\frac{1}{2} + a^{\dagger} a\right)
+  qho.Hx = H = DifferentialOperator\left(\frac{m w^{2} x^{2} f{\left(x \right)}}{2} - \frac{\hbar^{2} \frac{d^{2}}{d x^{2}} f{\left(x \right)}}{2 m},f{\left(x \right)}\right)
+  qho.N = \hat{N} = a^{\dagger} a
+  qho.V = V{\left(x,y,z \right)} = \frac{\hbar w \left(a + a^{\dagger}\right)^{2}}{4}
+  qho.Vx = V{\left(x,y,z \right)} = \frac{m w^{2} x^{2}}{2}
+  qho.com_a_ad = \left[a,a^{\dagger}\right] = 1
+  qho.p2op = \hat{p}^{2} = - \frac{\hbar m w \left(- a + a^{\dagger}\right)^{2}}{2}
+  qho.pop = \hat{p} = \frac{\sqrt{2} \sqrt{\hbar} i \sqrt{m} \sqrt{w} \left(- a + a^{\dagger}\right)}{2}
+  qho.psi = \psi_{n} = \frac{2^{- \frac{n}{2}} \sqrt[4]{m} \sqrt[4]{w} e^{- \frac{\xi^{2}}{2}} H_{n}\left(\xi\right)}{\sqrt[4]{\hbar} \sqrt[4]{\pi} \sqrt{n!}}
+  qho.psix = \psi_{n} = \frac{2^{- \frac{n}{2}} \sqrt[4]{m} \sqrt[4]{w} e^{- \frac{m w x^{2}}{2 \hbar}} H_{n}\left(\frac{\sqrt{m} \sqrt{w} x}{\sqrt{\hbar}}\right)}{\sqrt[4]{\hbar} \sqrt[4]{\pi} \sqrt{n!}}
+  qho.px = \hat{p}_x = DifferentialOperator\left(- \hbar i \frac{d}{d x} f{\left(x \right)},f{\left(x \right)}\right)
+  qho.x2op = \hat{x}^{2} = \frac{\hbar \left(a + a^{\dagger}\right)^{2}}{2 m w}
+  qho.xi = \xi = \frac{\sqrt{m} \sqrt{w} x}{\sqrt{\hbar}}
+  qho.xop = \hat{x} = \frac{\sqrt{2} \sqrt{\hbar} \left(a + a^{\dagger}\right)}{2 \sqrt{m} \sqrt{w}}
+  sigmax = \sigma_{x} = \left[\begin{matrix}0 & 1\\1 & 0\end{matrix}\right]
+  sigmay = \sigma_{y} = \left[\begin{matrix}0 & - i\\i & 0\end{matrix}\right]
+  sigmaz = \sigma_{z} = \left[\begin{matrix}1 & 0\\0 & -1\end{matrix}\right]
+  squeezing_coefficient_P = S_{P} = \frac{2 \left(- \frac{\left|{\int\limits_{x_{min}}^{x_{max}} \left(- \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} \left[Px,X\right]\right)\, dx}\right|}{2} + \int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}\right)}{\left|{\int\limits_{x_{min}}^{x_{max}} \left(- \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}} \left[Px,X\right]\right)\, dx}\right|}
+  squeezing_coefficient_X = S_X^{AB} = \frac{4 \left(\left(\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}\right) \int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B} + \frac{\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A}^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}}{2} + \frac{\int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{B}^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}}{2} - \int\limits_{x_{Bmin}}^{x_{Bmax}}\int\limits_{x_{Amin}}^{x_{Amax}} x_{A} x_{B} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx_{A}\, dx_{B}\right)}{\hbar \left|{q_{A}^{n} - q_{B}^{m}}\right|} - 1
+  sx_down = |-x\rangle = \frac{\sqrt{2} \left[\begin{matrix}1\\-1\end{matrix}\right]}{2}
+  sx_up = |+x\rangle = \frac{\sqrt{2} \left[\begin{matrix}1\\1\end{matrix}\right]}{2}
+  sy_down = |-y\rangle = \frac{\sqrt{2} \left[\begin{matrix}1\\- i\end{matrix}\right]}{2}
+  sy_up = |+y\rangle = \frac{\sqrt{2} \left[\begin{matrix}1\\i\end{matrix}\right]}{2}
+  sz_down = |-z\rangle = \left[\begin{matrix}0\\1\end{matrix}\right]
+  sz_up = |+z\rangle = \left[\begin{matrix}1\\0\end{matrix}\right]
+  time_evolution_psixt_from_phik = \psi{\left(x,t \right)} = \frac{\sqrt{2} \int\limits_{-\infty}^{\infty} \phi{\left(k \right)} e^{i \left(- \frac{\hbar k^{2}}{2 m} + k x\right)}\, dk}{2 \sqrt{\pi}}
+  time_evolution_psixt_from_psix = \psi{\left(x,t \right)} = \frac{\sqrt{2} \int\limits_{-\infty}^{\infty} \frac{\sqrt{2} \mathcal{F}_{x}\left[\psi{\left(x \right)}\right]\left(\frac{k}{2 \pi}\right) e^{i \left(- \frac{\hbar k^{2}}{2 m} + k x\right)}}{2 \sqrt{\pi}}\, dk}{2 \sqrt{\pi}}
+  uncertainity_xop_pxop = \Delta{x}\Delta{p_x} = \left(\sqrt{- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx}\right) \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \left(- \hbar i \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}\right)
+  uncertainity_xp = \Delta{x}\Delta{p_x} = \left(\sqrt{\int\limits_{x_{min}}^{x_{max}} \left(- \hbar^{2} \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial^{2}}{\partial x^{2}} \Psi{\left(x,y,z,t \right)}\right)\, dx - \left(\int\limits_{x_{min}}^{x_{max}} \left(- \hbar i \overline{\Psi{\left(x,y,z,t \right)}} \frac{\partial}{\partial x} \Psi{\left(x,y,z,t \right)}\right)\, dx\right)^{2}}\right) \sqrt{- \left(\int\limits_{x_{min}}^{x_{max}} x \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx\right)^{2} + \int\limits_{x_{min}}^{x_{max}} x^{2} \Psi{\left(x,y,z,t \right)} \overline{\Psi{\left(x,y,z,t \right)}}\, dx}
+  xop = \hat{x} = x
+  '''
+# ---
+# name: test_formulary_snapshot[quantum_optics]
+  '''
+  Bsingle_mode = B_{y}(z,t) = \frac{\sqrt{2} \sqrt{\epsilon_{0}} \mu_{0} w \cos{\left(k z \right)} \frac{d}{d t} q{\left(t \right)}}{\sqrt{V} k}
+  Bsingle_modeOp = \hat{B}_y(z,t) = - i B_{0} \cos{\left(k z \right)} \left(a - a^{\dagger}\right)
+  Esingle_mode = E_{x}(z,t) = \frac{\sqrt{2} w q{\left(t \right)} \sin{\left(k z \right)}}{\sqrt{V} \sqrt{\epsilon_{0}}}
+  Esingle_modeOp = \hat{E}_x(z,t) = E_{0} \sin{\left(k z \right)} \left(a + a^{\dagger}\right)
+  H = H = \frac{\iiint \left(\epsilon_{0} \left(E_{x}^{2} + E_{y}^{2} + E_{z}^{2}\right) + \frac{B_{x}^{2} + B_{y}^{2} + B_{z}^{2}}{\mu_{0}}\right)\, dx{\left(t \right)}\, dy\, dz}{2}
+  Hsingle_mode = H = \frac{\int\limits_{0}^{L}\int\limits_{0}^{L}\int\limits_{0}^{L} \left(\frac{2 \epsilon_{0} \mu_{0} w^{2} \cos^{2}{\left(k z \right)} \left(\frac{d}{d t} q{\left(t \right)}\right)^{2}}{V k^{2}} + \frac{2 w^{2} q^{2}{\left(t \right)} \sin^{2}{\left(k z \right)}}{V}\right)\, dx{\left(t \right)}\, dy\, dz}{2}
+  '''
+# ---
+# name: test_formulary_snapshot[statistical_physics]
+  '''
+  Cv = C_{v} = \frac{\partial}{\partial T} N T^{2} k_{B} \frac{\partial}{\partial T} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)}
+  F = F = - N T k_{B} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)}
+  M = M = - \frac{\partial}{\partial B} \left(- N T k_{B} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)}\right)
+  S = S = N T k_{B} \frac{\partial}{\partial T} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)} + N k_{B} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)}
+  U = U = N T^{2} k_{B} \frac{\partial}{\partial T} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)}
+  ZN = Z_{N} = \left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}}\right)^{N}
+  Zsp = Z_{sp} = \sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}}
+  magnetization = M = - \frac{\partial}{\partial B} \left(- N T k_{B} \log{\left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}} \right)}\right)
+  partition_function_Np = Z_{N} = \left(\sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}}\right)^{N}
+  partition_function_sp = Z_{sp} = \sum_{i=j}^{n} g{\left(i \right)} e^{- \frac{\varepsilon{\left(i \right)}}{T k_{B}}}
+  '''
+# ---

@@ -49,8 +49,11 @@ from quantum_mechanics import *
 from nuclear_physics import *
 
 import scipy.constants as pc
-import scienceplots
-plt.style.use(['science', 'notebook'])
+try:  # scienceplots only changes plot styling
+    import scienceplots
+    plt.style.use(['science', 'notebook'])
+except ImportError:
+    pass
 
 # Execute jupyter-notebook related commands.
 # exec(open('libnotebook.py').read())
@@ -83,7 +86,9 @@ class sets:
     
     # Execution settings.
     test_all = {0:False, 1:True}[1]
+    test_all = test_all or bool(os.environ.get("LIBPHYSICS_TEST_ALL"))  # set by tests/test_smoke_scripts.py
     dictflow = dict(
+        formulary = {100:"get_formulary", 150:"get_subformulary"},
         ch1 = {1:"p1.1",3:"p1.5",4:"p1.9",5:"p1.17"},
         ch2 = {24:"p2.4",27:"p2.7",29:"p2.9",25:"e2.5",211:"p2.11",212:"p2.12",
                232:"ch2.3.2",26:"e2.6",222:"p2.22",26:"ch2.6",233:"p2.33",241:"p2.41"},
