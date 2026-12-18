@@ -65,7 +65,7 @@ class sets:
     # Execution settings.
     test_all = {0:False, 1:True}[0]
     dictflow = {1:"get_formulary", 2:"get_subformulary",
-                201:"single_mode", 220:"Eq2.20", 242:"Eq2.42-2.48",
+                201:"single_mode", 220:"Eq2.20", 242:"Eq2.42-2.56",
                 256:"Eq2.56"}
     flow = [dictflow[i] for i in [242]]
     if test_all: flow = [dictflow[i] for i in dictflow.keys()]
@@ -146,7 +146,7 @@ if "Eq2.20" in sets.flow:
     pprints("step1=", step1,
             "step2=", step2)
     
-if "Eq2.42-2.55" in sets.flow:
+if "Eq2.42-2.56" in sets.flow:
     a  = oqopt.aop
     ad = oqopt.adop
     eq2_42_1 = oqmec.qho.nb(n-1)*a*oqmec.qho.nk(n)
@@ -163,7 +163,26 @@ if "Eq2.42-2.55" in sets.flow:
     
     eq2_55   = qapply(Commutator(oqopt.X1.rhs, oqopt.X2.rhs)).doit()
     
-    eq2_55   = qapply(oqmec.delta_Op2_bk(oqopt.X1.rhs).xreplace({psib:nb, psik:nk})).doit() # kaldik
+    # 1. Way: pass QHO Fock states SHOBra(n)/SHOKet(n) directly to delta_Op2_bk
+    eq2_56_1   = oqmec.exp_Op_bk(oqopt.X1.rhs, oqopt.X1.lhs, oqmec.qho.nb(n), oqmec.qho.nk(n))
+    eq2_56_2   = oqmec.exp_Op_bk(oqopt.X2.rhs, oqopt.X2.lhs, oqmec.qho.nb(n), oqmec.qho.nk(n))
+    eq2_56_3   = oqmec.delta_Op2_bk(oqopt.X1.rhs, oqopt.X1.lhs, oqmec.qho.nb(n), oqmec.qho.nk(n))
+    eq2_56_4   = oqmec.delta_Op2_bk(oqopt.X2.rhs, oqopt.X2.lhs, oqmec.qho.nb(n), oqmec.qho.nk(n))
+    # 2. Way: xreplace on .rhs (SymPy qapply does not recurse into Eq, and nb/nk are generic Bra/Ket)
+    eq2_56_5 = qapply(oqmec.delta_Op2_bk(oqopt.X1.rhs).rhs.xreplace({psib:oqmec.qho.nb(n), psik:oqmec.qho.nk(n)})).doit()
+    eq2_56_6 = Eq(eq2_56_3.lhs * eq2_56_4.lhs, eq2_56_3.rhs * eq2_56_4.rhs)
+    
+    pprints("eq2_42=", eq2_42_2,
+            "eq2_44=", eq2_44_2,
+            "eq2_45=", eq2_45_2,
+            "eq2_48=", eq2_48_2,
+            "eq2_55=", eq2_55,
+            "eq2_56_1=", eq2_56_1,
+            "eq2_56_2=", eq2_56_2,
+            "eq2_56_3=", eq2_56_3,
+            "eq2_56_4=", eq2_56_4,
+            "eq2_56_5=", eq2_56_5,
+            "eq2_56_6=", eq2_56_6)
     
     
 if "Eq2.56" in sets.flow:  
