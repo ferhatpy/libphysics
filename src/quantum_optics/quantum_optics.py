@@ -100,11 +100,14 @@ class quantum_optics(branch):
             self.H            = Eq(Symbol('H'), S(1)/2*Integral(eps0*vE.dot(vE) + vB.dot(vB)/mu0, (x), (y), (z)))
             self.aop          = oqmec.qho.a
             self.adop         = oqmec.qho.ad
+            self.aop_t        = lambda t=t:Eq(Operator(r'\hat{a}(t)'), self.aop*exp(-I*w*t))        # (2.21)
+            self.adop_t       = lambda t=t:Eq(Operator(r'\hat{a}^\dagger(t)'), self.adop*exp(I*w*t))  # (2.21)
             self.Esingle_modeOp = Eq(Symbol(r'\hat{E}_x(z,t)'), E0*(self.aop + self.adop)*sin(k*z))
             self.Bsingle_modeOp = Eq(Symbol(r'\hat{B}_y(z,t)'), B0*1/I*(self.aop - self.adop)*cos(k*z))
+            self.Esingle_modeOp_t = Eq(Symbol(r'\hat{E}_x(z,t)'), E0*(self.aop_t(t).rhs + self.adop_t(t).rhs)*sin(k*z))
+            self.X1          = Eq(Symbol('Xhat_1'), S(1)/2*(self.aop + self.adop))
+            self.X2          = Eq(Symbol('Xhat_2'), S(1)/(2*I)*(self.aop - self.adop))
             
-            # self.X1 = # todo (2.52) HW
-            # self.X2 = # todo (2.53) HW
             
     @staticmethod
     def __doc__():

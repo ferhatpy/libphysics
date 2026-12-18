@@ -140,12 +140,13 @@ if "Eq2.20" in sets.flow:
     
     subs = {oqmec.OOp:a, oqmec.HOp:oqmec.qho.Hop.rhs}
     step1 = oqmec.HeisenbergEq_tindep.xreplace(subs)
-    step2 = simplify(step1.rhs.doit())
+    # step2 = simplify(step1.rhs.doit()) # Cannot evaluate commutator.
+    step2 = qapply(step1.rhs).doit()
     com = oqmec.qho.com_a_ad
     pprints("step1=", step1,
             "step2=", step2)
     
-if "Eq2.42-2.48" in sets.flow:
+if "Eq2.42-2.55" in sets.flow:
     a  = oqopt.aop
     ad = oqopt.adop
     eq2_42_1 = oqmec.qho.nb(n-1)*a*oqmec.qho.nk(n)
@@ -158,7 +159,12 @@ if "Eq2.42-2.48" in sets.flow:
     eq2_45_2 = simplify(qapply(eq2_45_1))
     
     eq2_48_1 = Commutator(oqmec.qho.N.rhs, oqopt.Esingle_modeOp.rhs)
-    eq2_48_2 = qapply(eq2_28_1).doit().simplify()
+    eq2_48_2 = qapply(eq2_48_1).doit().simplify()
+    
+    eq2_55   = qapply(Commutator(oqopt.X1.rhs, oqopt.X2.rhs)).doit()
+    
+    eq2_55   = qapply(oqmec.delta_Op2_bk(oqopt.X1.rhs).xreplace({psib:nb, psik:nk})).doit() # kaldik
+    
     
 if "Eq2.56" in sets.flow:  
     # todo HW

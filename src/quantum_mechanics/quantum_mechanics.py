@@ -119,6 +119,11 @@ class quantum_mechanics(branch):
         # Object symbols
         global C
         C = CoordSys3D('C') # Cartesian coordinate system.
+        
+        # Operators.
+        global OOp, HOp
+        OOp    = Operator('Ohat')
+        HOp    = Operator('Hhat')
 
         """
         class_type specific global symbols, functions, objects.
@@ -302,10 +307,10 @@ class quantum_mechanics(branch):
             self.cov_Op_commuting_re_bk = lambda OpA=Operator('X_{A}'), OpB=Operator('X_{B}'): \
                 Eq( var(rf'cov({str(OpA)}\,{str(OpB)})'), qapply(psib*(OpA*OpB)*psik) - qapply(psib*OpA*psik)*qapply(psib*OpB*psik) )
 ####----> Generic expectation value calculation routine for a given operator Op in <bra|ket> notation.
-            self.exp_Op_bk = lambda Op=Operator('X'): Eq(var(r'\langle{'+str(Op)+r'}\rangle'), \
-                                                         qapply(psib*Op*psik))
-            self.delta_Op2_bk = lambda Op=Operator('X'): Eq(var(r'\langle(\Delta{'+str(Op)+r'})^2\rangle'), \
-                                                            self.exp_Op_bk(qapply(Op*Op)).rhs - self.exp_Op_bk(Op).rhs**2)
+            self.exp_Op_bk = lambda Op=Operator('Ohat'), name=Symbol('Ohat'): \
+                Eq(Symbol(rf'\langle{latex(name)}\rangle'), qapply(psib*Op*psik))
+            self.delta_Op2_bk = lambda Op=Operator('Ohat'), name=Symbol('Ohat'): \
+                Eq(Symbol(rf'\langle (\Delta{latex(name)})^2 \rangle'), self.exp_Op_bk(qapply(Op*Op)).rhs - self.exp_Op_bk(Op).rhs**2)
             self.delta_XAB2_bk = lambda OpA=XA, OpB=XB: \
                 Eq( var(r'\langle(\Delta{X_{AB}})^2\rangle'), \
                    S(1)/2*(self.delta_Op2_bk(OpA).rhs + self.delta_Op2_bk(OpB).rhs) + self.cov_Op_commuting_re_bk(OpA, OpB).rhs )
@@ -438,7 +443,7 @@ class quantum_mechanics(branch):
 
 
 #### HEISENBERG EQUATION            
-            self.HeisenbergEq_tindep = Eq(D(self.OOp, t), I/hbar*Commutator(self.HOp, self.OOp))
+            self.HeisenbergEq_tindep = Eq(D(OOp, t), I/hbar*Commutator(HOp, OOp))
 
 #### TIME EVOLUTION
             self.time_evolution_psixt_from_phik = Eq(psixt, 1/(sqrt(2*pi))*Integral(phik*exp(I*(k*x-hbar*k**2/(2*m_))) , (k,-oo,oo)))
